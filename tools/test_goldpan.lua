@@ -50,6 +50,7 @@ E.SendNUIMessage = function(m) if m.action == 'aim' then state = m.state end; nu
 E.TriggerEvent = function(k, m) if k == 'vorp:TipRight' then tips[#tips + 1] = m end end
 E.TriggerServerEvent = function(k, ...) local a = table.pack(...); go(function() coroutine.yield(30); server(k, table.unpack(a, 1, a.n)) end) end
 E.RegisterNetEvent = function(k, f) C[k] = f end; E.AddEventHandler = function() end
+local offering; E.exports = setmetatable({}, { __call = function(_, k, f) if k == 'offering' then offering = f end end })
 for _, w in ipairs({ S, E }) do for _, f in ipairs({ 'config.lua', w == S and 'server/main.lua' or 'client/main.lua' }) do go(assert(loadfile(ROOT .. '/' .. f, 't', w))) end end
 local function flakes() return me.items.gold_flakes or 0 end
 

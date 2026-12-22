@@ -104,3 +104,6 @@ end)
 AddEventHandler('onResourceStop', function(r)
     if r == GetCurrentResourceName() and prop then DeleteObject(prop); ClearPedTasks(PlayerPedId()) end
 end)
+
+-- sb_water asks this: when the gold pan offers G in the water, the drink prompt steps aside
+exports('offering', function() return wet and have and not deep and not busy end)
