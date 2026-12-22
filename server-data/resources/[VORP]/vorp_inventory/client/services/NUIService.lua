@@ -104,6 +104,26 @@ local function useWeapon(data)
 		local key = string.format("GetEquippedWeaponData_%d", weapName)
 		LocalPlayer.state:set(key, info, true)
 	end
+	if weapName == `WEAPON_BOW` or weapName == `WEAPON_BOW_IMPROVED` then -- [bowcheck] report what the game does with it
+		CreateThread(function()
+			local N = Citizen.InvokeNative
+			local function say(when)
+				local ped = PlayerPedId()
+				local _, held = GetCurrentPedWeapon(ped, true, 0, true)
+				local places = {}
+				for at = 0, 12 do local _, h = GetCurrentPedWeapon(ped, true, at, true) if h and h ~= 0 and h ~= `WEAPON_UNARMED` then places[#places + 1] = at .. "=" .. h end end
+				print(("[bowcheck] %s: has=%s held=%s inhand=%s ammo=%s belt_arrows=%s gun=%s onehand=%s melee=%s used=%s places=%s"):format(when,
+					tostring(HasPedGotWeapon(ped, weapName, 0, false)), tostring(held == weapName), tostring(GetPedCurrentHeldWeapon(ped) == weapName),
+					tostring(GetAmmoInPedWeapon(ped, weapName)), tostring(GetPedAmmoByType(ped, `AMMO_ARROW`)),
+					tostring(N(0x705BE297EEBDB95D, weapName)), tostring(N(0xD955FEE4B87AFA07, weapName)), tostring(N(0x959383DCD42040DA, weapName)),
+					tostring(weapon:getUsed()), table.concat(places, " ")))
+			end
+			say("equipped")
+			Wait(1500) say("1.5s")
+			SetCurrentPedWeapon(PlayerPedId(), weapName, true, 0, false, false)
+			Wait(1500) say("after draw")
+		end)
+	end
 	TriggerServerEvent("vorpinventory:setUsedWeapon", weaponId, weapon:getUsed(), weapon:getUsed2())
 
 	NUI_SERVICE.WEAPON.UPDATE_ICON(weapon:getId())
