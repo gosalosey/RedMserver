@@ -335,6 +335,17 @@ P.hawk = { label = 'Stuffed Hawk', model = 'p_taxidermyhawk01x', altModels = { '
 P.owl = { label = 'Stuffed Owl', model = 'p_taxidermyowl01x', category = 'decor', cost = { wood = 1, cloth = 1 }, health = 200, material = 'wood', order = 11 }
 P.coyote = { label = 'Stuffed Coyote', model = 'p_taxidermycoyote01x', altModels = { 'p_taxidermycoyote02x' }, category = 'decor', cost = { wood = 2, cloth = 2 }, health = 200, material = 'wood', order = 12 }
 P.bearrug = { label = 'Bearskin Rug', model = 'p_bearskin01x', category = 'living', cost = { cloth = 6 }, health = 200, material = 'wood', order = 11 }
+-- coffee tables and more rugs (the game's own props)
+P.coffeetable = { label = 'Coffee Table (plain)', model = 'p_tablecoffee01x', category = 'living', cost = { wood = 4, nails = 1 }, health = 200, material = 'wood', order = 16 }
+P.coffeetable2 = { label = 'Coffee Table (parlor)', model = 'p_tablecoffee02x', category = 'living', cost = { wood = 4, nails = 1 }, health = 200, material = 'wood', order = 17 }
+P.coffeetable3 = { label = 'Coffee Table (fancy)', model = 'p_tablecoffee04x', altModels = { 'p_cs_tablecoffee04x' }, category = 'living', cost = { hwood = 4, nails = 1 }, health = 200, material = 'wood', order = 18 }
+P.endtable = { label = 'End Table', model = 'p_endtable01x', altModels = { 'p_endtable02x' }, category = 'living', cost = { wood = 3, nails = 1 }, health = 200, material = 'wood', order = 19 }
+P.rug5 = { label = 'Parlor Rug', model = 'p_cs_rug01x', category = 'living', cost = { cloth = 5 }, health = 200, material = 'wood', order = 20 }
+P.rug6 = { label = 'Woven Rug', model = 's_rc_camprug01x', category = 'living', cost = { cloth = 5 }, health = 200, material = 'wood', order = 21 }
+P.rug7 = { label = 'Large Tent Rug', model = 'p_ambtentrug01x', category = 'living', cost = { cloth = 6 }, health = 200, material = 'wood', order = 22 }
+P.rug8 = { label = 'Large Tent Rug (second pattern)', model = 'p_ambtentrug01b', category = 'living', cost = { cloth = 6 }, health = 200, material = 'wood', order = 23 }
+P.rug9 = { label = 'Native Carpet', model = 'mp007_p_nat_carpets01x', category = 'living', cost = { cloth = 6 }, health = 200, material = 'wood', order = 24 }
+P.rug10 = { label = 'Painted Hide Rug', model = 'mp005_s_posse_paintedhide01x', category = 'living', cost = { cloth = 6 }, health = 200, material = 'wood', order = 25 }
 P.coatrack = { label = 'Coat Rack', model = 'p_coatrack01x', altModels = { 'p_coatrack02x' }, category = 'decor', cost = { wood = 3 }, health = 200, material = 'wood', order = 13 }
 for key, p in pairs(P) do p.key = key end
 
