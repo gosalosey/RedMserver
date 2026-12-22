@@ -39,6 +39,7 @@ E.MakePedReload = function() gun.clip = math.min(gun.max, gun.total) reloading =
 E.IsPlayerFreeAiming = function() return false end E.DisableControlAction = function() end E.GetGameTimer = function() time = time + 1 return time end E.Wait = function() end E.SetTimeout = function(_, f) f() end
 local src = cut(read("vorp_inventory/client/services/ammoService.lua"), "    local WEAPONS_UPDATE ", "    CreateThread(function()\n        repeat Wait(5000) until LocalPlayer.state.IsInSession\n\n        local DisableControlAction")
 src = src:gsub("`([^`]*)`", 'joaat("%1")'):gsub("%?%.", ".") .. "\nreturn reloadWeapon, function(k) WEAPONS_UPDATE[5] = k end, function() return isReloading end, beltShow"
+E.AddEventHandler = function(k, f) E["on_" .. k] = f end E.CreateThread = function() end E.HasPedGotWeapon = function() return 1 end E.GetObjectIndexFromEntityIndex = function(e) return e end
 E.IsPedArmed = function() return 1 end E.IsWeaponMeleeWeapon = function() return 0 end E.IsWeaponThrowable = function() return 0 end
 local R_key, shots, stuck, show = assert(load(src, "ammo", "t", E))()
 local function set(kind, clip, b, s) gun = { kind = kind, clip = clip, max = 6, total = clip } belt = b satchel = s rec = { [kind] = clip } E.PLAYER_AMMO_INFO.ammo = {} for k, v in pairs(b) do E.PLAYER_AMMO_INFO.ammo[k] = v end tips = {} end
@@ -76,3 +77,29 @@ show() show() ok(belt.AMMO_REVOLVER == 98, "counted once")
 gun.clip, gun.total = 0, 98 shots({ ammoTypeName = "AMMO_REVOLVER", fired = 6 }) show() R_key() show()
 ok(gun.clip == 6 and belt.AMMO_REVOLVER == 92 and gun.total == 98 and same(), "R after that: no double charge: " .. belt.AMMO_REVOLVER .. " " .. gun.total)
 print(n .. " reload checks passed")
+
+-- an EMPTY bow (it does not say which arrows it takes): loaded from a box of arrows in the satchel when equipped
+do
+  local bowRec = {}
+  local bow = { getUsed = function() return true end, getUsed2 = function() return false end, getName = function() return "WEAPON_BOW" end, getDefaultClipSize = function() return 20 end,
+    addAmmoToClip = function(_, k, a) bowRec[k] = (bowRec[k] or 0) + a belt[k] = math.max(0, (belt[k] or 0) - a) end }
+  E.PLAYER_INVENTORY.WEAPONS[9] = bow
+  E.SHARED_DATA.AMMO_TYPES.G = { AMMO_ARROW = 1, AMMO_ARROW_FIRE = 1, AMMO_ARROW_SMALL_GAME = 1 }
+  E.GetCurrentPedWeapon = function(_, _, at) return true, at == 8 and "WEAPON_BOW" or "WEAPON_UNARMED" end
+  E.GetCurrentPedWeaponEntityIndex = function(_, at) return at == 8 and 88 or 0 end
+  E.GetCurrentPedWeaponAmmoType = function() return gun.kind end
+  local function bowGame(b, s) gun = { kind = nil, clip = 0, max = 20, total = 0 } belt = b satchel = s E.PLAYER_AMMO_INFO.ammo = {} for k, v in pairs(b) do E.PLAYER_AMMO_INFO.ammo[k] = v end bowRec = {} tips = {} end
+  bowGame({}, { ammoarrownormal = 1 })
+  E["on_vorp_inventory:bowEquipped"](9)
+  ok(gun.total == 20 and gun.kind == "AMMO_ARROW" and bowRec.AMMO_ARROW == 20 and satchel.ammoarrownormal == 0, "empty bow, box in satchel: 20 arrows in, box used " .. tostring(gun.total))
+  bowGame({ AMMO_ARROW_FIRE = 5 }, {})
+  E["on_vorp_inventory:bowEquipped"](9)
+  ok(gun.total == 5 and gun.kind == "AMMO_ARROW_FIRE" and (belt.AMMO_ARROW_FIRE or 0) == 0, "empty bow, fire arrows in belt: loaded")
+  bowGame({}, {})
+  E["on_vorp_inventory:bowEquipped"](9)
+  ok(gun.total == 0 and tips[#tips] == "noMoreArrows", "no arrows anywhere: says so")
+  bowGame({ AMMO_ARROW = 50 }, {}) gun.total = 3 gun.kind = "AMMO_ARROW"
+  E["on_vorp_inventory:bowEquipped"](9)
+  ok(gun.total == 3, "a bow that has arrows is left alone on equip")
+end
+print(n .. " reload checks passed (with bows)")
