@@ -190,6 +190,16 @@ function Rules.candidates(key, pieces, dims, placed, opts)
                 if tall and not upper(c) then add(W(c, h, 0, 0, 0), h, 1) end
             elseif CHIMNEY[fam] then
                 if af == 'chimney' or af == 'chimneymid' then add(W(c, h, 0, 0, 3.2), h, 1) end
+            elseif fam == 'counter' then                                  -- kitchen counters: end to end, on a corner, against a wall
+                if af == 'counter' then add(W(c, h, 1.0, 0, 0), h, 1); add(W(c, h, -1.0, 0, 0), h, 1)
+                elseif af == 'countercorner' then add(W(c, h, .81, .31, 0), h, 1); add(W(c, h, -.31, -.81, 0), h + 90.0, 1)
+                elseif WALL[af] then for _, x in ipairs({ -1.32, -.68, -.32, .32, .68, 1.32 }) do add(W(c, h, x, -.1, 0), h, 1); add(W(c, h, x, .1, 0), h + 180.0, 1) end end   -- in line with a corner at either end
+            elseif fam == 'countercorner' then
+                if af == 'counter' then add(W(c, h, .81, -.31, 0), h - 90.0, 1); add(W(c, h, -.81, -.31, 0), h, 1)
+                elseif WALL[af] then                                      -- in the room corners at both ends of a wall (inside the wall across), either side
+                    add(W(c, h, -1.49, -.41, 0), h, 1); add(W(c, h, 1.49, -.41, 0), h - 90.0, 1)
+                    add(W(c, h, 1.49, .41, 0), h + 180.0, 1); add(W(c, h, -1.49, .41, 0), h + 90.0, 1)
+                end
             elseif WALL[fam] then
                 -- on the edge, outer face flush with it: corners close by themselves
                 if square or af == 'stairs' then sides(d.max[2] - me.max[2], top, 1)

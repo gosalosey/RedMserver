@@ -181,9 +181,24 @@ local function ensureInv(id, name, limit, weapons, only)
         ignoreItemStackLimit = true, whitelistItems = only ~= nil, UsePermissions = false, UseBlackList = false, whitelistWeapons = false })
     for _, item in ipairs(only or {}) do Inv:setCustomInventoryItemLimit(id, item, limit) end
 end
+-- what an ice box takes: everything vorp_metabolism knows (food and drink), read once from its config
+local foods
+local function foodList()
+    if foods then return foods end
+    foods = {}
+    local src = LoadResourceFile('vorp_metabolism', 'config.lua') or ''
+    local seen = {}
+    for name in src:gmatch('Name%s*=%s*"([%w_]+)"') do if not seen[name] then seen[name] = true; foods[#foods + 1] = name end end
+    -- and the raw makings: meat, fish, eggs, milk, garden and orchard crops
+    local ok, rows = pcall(MySQL.query.await, [[SELECT item FROM items WHERE item REGEXP 'meat|fish|bass|trout|salmon|perch|pickerel|bluegil|catfish|sturgeon|steak|venison|mutton|pork|beef|chicken|egg|milk|cheese|butter|potato|carrot|corn|wheat|tomato|onion|apple|berr|peach|pear|cabbage|lettuce|pumpkin|flour|bread|pie|stew|soup|honey|crab|lobster|crawfish|bacon|ham|sausage|jerky|cake|grape|lemon|consumable']]
+        .. [[ AND item NOT REGEXP 'seed|bait|fossil|ammo|pearl|hammer|mash|barrel|basket|necklace|medicine|tonic|herbmed|fertilizer|sack|filter']])
+    for _, r in ipairs(ok and rows or {}) do if not seen[r.item] then seen[r.item] = true; foods[#foods + 1] = r.item end end
+    print(('[sb_settlement] the ice box takes %d kinds of food and drink'):format(#foods))
+    return foods
+end
 local function ensureChest(p)
     local conf = Config.Pieces[p.piece]
-    ensureInv(chestId(p.id), conf.label, conf.slots or 100, conf.weapons)
+    ensureInv(chestId(p.id), conf.label, conf.slots or 100, conf.weapons, conf.foodOnly and foodList() or nil)
     return chestId(p.id)
 end
 local function ensureSupply(c)
@@ -413,7 +428,7 @@ local function remove(src, id)
     if not p or not inReach(src, p) then return end
     if not mayUse(cid, p) and not adminBuild[src] then return tell(src, 'That is not yours to take down.') end
     local conf = Config.Pieces[p.piece]
-    local chest = conf.category == 'stash' and ensureChest(p) or nil
+    local chest = (conf.category == 'stash' or conf.stash) and ensureChest(p) or nil
     if chest and (invBusy(chest) or not invEmpty(chest)) then return tell(src, 'Empty it first.') end
     local back = Rules.refund(conf.cost, Config.Refund)
     if not adminBuild[src] and not canCarry(src, back) then return tell(src, 'You cannot carry the materials you would get back.') end
@@ -579,7 +594,7 @@ local function setDoor(p, open)
     all('door', p.id, open)
 end
 local function isDoor(p) local c = Config.Pieces[p.piece]; return c.openAngle ~= nil or c.slide ~= nil end
-local function isChest(p) return Config.Pieces[p.piece].category == 'stash' end
+local function isChest(p) local c = Config.Pieces[p.piece]; return c.category == 'stash' or c.stash == true end
 
 local function door(src, id)
     local p = pieces[id]
@@ -949,6 +964,7 @@ CreateThread(function()
     MySQL.query.await('ALTER TABLE sb_settlement_claims ADD COLUMN IF NOT EXISTS raids TINYINT NULL, ADD COLUMN IF NOT EXISTS raids_at BIGINT NOT NULL DEFAULT 0')
     MySQL.query.await('ALTER TABLE sb_settlement_pieces ADD COLUMN IF NOT EXISTS pen INT NULL')
     MySQL.query.await('ALTER TABLE sb_settlement_pieces ADD COLUMN IF NOT EXISTS paint VARCHAR(16) NULL')
+    foodList()
     local skipped, nc, np = 0, 0, 0
     for _, r in ipairs(MySQL.query.await('SELECT * FROM sb_settlement_claims') or {}) do
         local conf = Config.Pieces[r.piece] or Config.Pieces[Config.Claim.piece]

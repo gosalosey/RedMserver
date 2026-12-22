@@ -3641,6 +3641,48 @@
       <flags value="537001984" />
       <loadFlags value="537001984" />
       <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
       <bbMin x="-2.046" y="-0.115" z="0" />
       <bbMax x="2.046" y="0.152" z="3.002" />
       <bsCentre x="0" y="0.0185" z="1.501" />
@@ -6887,6 +6929,216 @@
       <drawableDictionary />
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>sbst_footingcorner_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.62" z="0" />
+      <bbMax x="0.5" y="0" z="0.92" />
+      <bsCentre x="0" y="-0.31" z="0.46" />
+      <bsRadius value="0.74679" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_counter_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_counter_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_counter_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.31" y="-0.31" z="0" />
+      <bbMax x="0.31" y="0.31" z="0.92" />
+      <bsCentre x="0" y="0" z="0.46" />
+      <bsRadius value="0.63545" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_countercorner_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_countercorner_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_countercorner_green</assetName>
       <extensions />
       <redm_loves_you_a68fd88a5afa0b22 />
     </Item>

@@ -33,6 +33,7 @@ Config.Paint = {
         sbst_barngablemid_plank = true, sbst_barngableup_plank = true, sbst_barngableupb_plank = true, sbst_door_plank = true, sbst_barndoor = true,
         sbst_porchrail = true, sbst_railgap = true, sbst_railend = true, sbst_picket = true, sbst_stall = true, sbst_stallfront = true,
         sbst_halfdoor = true, sbst_foundation_plank = true, sbst_footing_plank = true, sbst_footingporch = true, sbst_footingcorner = true,
+        sbst_counter = true, sbst_countercorner = true,
     },
 }
 
@@ -311,6 +312,9 @@ P.rug4 = { label = 'Rug (fourth pattern)', model = 'p_ambfloorrug07x', altModels
 P.phonograph = { label = 'Phonograph', model = 'p_phonograph01x', category = 'living', cost = { wood = 4, iron = 3 }, health = 200, material = 'wood', order = 15 }
 P.sink = { label = 'Kitchen Sink', model = 'p_sink02x', altModels = { 'p_sink04x' }, category = 'kitchen', cost = { wood = 6, iron = 4 }, health = 200, material = 'wood', use = 'wash', order = 2 }
 P.sink2 = { label = 'Kitchen Sink (another kind)', model = 'p_sink03x', altModels = { 'p_cs_sink03x' }, category = 'kitchen', cost = { wood = 6, iron = 4 }, health = 200, material = 'wood', use = 'wash', order = 3 }
+P.counter = { label = 'Kitchen Counter', model = 'sbst_counter', category = 'kitchen', cost = { wood = 4, nails = 2 }, health = 200, material = 'wood', order = 9 }
+P.countercorner = { label = 'Kitchen Counter (corner)', model = 'sbst_countercorner', category = 'kitchen', cost = { wood = 3, nails = 1 }, health = 200, material = 'wood', order = 10 }
+P.icebox = { label = 'Ice Box', model = 'p_icebox01x', altModels = { 'p_icebox02x' }, category = 'kitchen', stash = true, slots = 100, foodOnly = true, cost = { wood = 6, iron = 2 }, health = 300, material = 'wood', order = 11 }
 P.washstand = { label = 'Washstand', model = 'sbst_washstand', category = 'washroom', cost = { wood = 5, iron = 2 }, health = 200, material = 'wood', use = 'wash', order = 1 }
 P.bathtub = { label = 'Bathtub', model = 'p_bath03x', category = 'washroom', cost = { iron = 10, wood = 4 }, health = 200, material = 'wood', use = 'bath', water = 'sbst_bathwater', order = 2 }
 P.waterpump = { label = 'Water Pump', model = 'p_waterpump01x', altModels = { 'p_wellpumpnbx01x' }, category = 'washroom', cost = { iron = 8 }, health = 200, material = 'wood', use = 'wash', order = 3 }

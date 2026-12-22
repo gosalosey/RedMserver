@@ -875,7 +875,7 @@ local function pieceMenu(key)
     if flag then
         if own then add('flag', 'Settlement ledger'); add('supplies', 'Open the supplies'); add('moveFlag', 'Move the flag'); add('removeFlag', 'Take the flag down', nil, true) end
     else
-        if c.category == 'stash' and #(GetEntityCoords(PlayerPedId()) - v3(p.coords)) < Config.UseDistance + 1.5 then add('chest', 'Open') end
+        if (c.category == 'stash' or c.stash) and #(GetEntityCoords(PlayerPedId()) - v3(p.coords)) < Config.UseDistance + 1.5 then add('chest', 'Open') end
         if own then
             local u = Config.Upgrades[p.piece]
             if u then add('upgrade', 'Rebuild as ' .. Config.Pieces[u.next].label, u.cost) end
@@ -887,7 +887,7 @@ local function pieceMenu(key)
     local land = flag and p or covering(v3(p.coords))
     local raid = Config.Raid.enabled and (not land or land.raids == true)
     if not own and raid then
-        if not flag and Config.Lockpick.enabled and (c.openAngle or c.slide or c.category == 'stash') then add('pick', 'Pick the lock') end
+        if not flag and Config.Lockpick.enabled and (c.openAngle or c.slide or c.category == 'stash' or c.stash) then add('pick', 'Pick the lock') end
         add('dynamite', 'Set dynamite', { [Config.Raid.dynamite.item] = 1 }, true)
     end
     show({ action = 'piece', note = not own and Config.Raid.enabled and not raid and 'This settlement takes no part in raiding.' or nil, key = key, label = c.label, health = p.health, max = p.max, own = own, options = o })
@@ -962,7 +962,7 @@ local function findUse()
                 local d = Dims[c.model]
                 local mid = Rules.toWorld(p.coords, p.heading, (d.min[1] + d.max[1]) / 2, 0, 1.0)
                 offer(#(me - v3(mid)), c.reach or Config.DoorDistance, c.label, p.open and 'Close' or 'Open', function() TriggerServerEvent('sb_settlement:door', id) end)
-            elseif c.category == 'stash' and not mounted then
+            elseif (c.category == 'stash' or c.stash) and not mounted then
                 offer(far, 2.2, c.label, 'Open', function() TriggerServerEvent('sb_settlement:chest', id) end)
             elseif c.use and not mounted then
                 local text = ({ bed = 'Lie down', seat = 'Sit down', bath = 'Take a bath', piano = 'Play', wash = 'Wash up and drink' })[c.use]
