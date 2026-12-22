@@ -15,6 +15,7 @@ server-data/resources/\[addons\]/sb_restart/kick.txt
 server-data/resources/\[addons\]/rsg-roulette/data.json
 server-data/resources/\[addons\]/sb_parlour/pianos.json
 server-data/resources/\[addons\]/sb_saloon/spots.json
+server-data/resources/\[addons\]/sb_shows/spots.json
 server-data/resources/\[addons\]/Nt_BlackJack/proptest_props.json
 server-data/resources/\[VORP\]/vorp_core/server/services/dbupdater/status.json
 # each computer has its own copy of these
