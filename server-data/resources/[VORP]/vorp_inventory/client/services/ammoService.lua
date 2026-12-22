@@ -239,14 +239,33 @@ else
             return 0
         end
 
-        local object <const>, weaponHash <const> = getObjectIndexFromPed()
-        if object == 0 then return print("object not found") end
+        local object <const>, found <const> = getObjectIndexFromPed()
+        local weaponHash <const> = found or (weapon and joaat(weapon:getName()))
+        if not weaponHash then return end
 
-        local ammoType <const> = GetCurrentPedWeaponAmmoType(CACHE.Ped, object)
-        if not ammoType then return print("ammo type not found") end
-
-        local ammoTypeName <const> = SHARED_DATA.AMMO_TYPE_HASH[ammoType]
-        if not ammoTypeName then return print("ammo type not found") end
+        -- an EMPTY bow does not say which arrows it takes: then use any arrows it takes that are in the belt,
+        -- or open a box of them from the satchel. Without this an empty bow could never be loaded.
+        local ammoType <const> = object ~= 0 and GetCurrentPedWeaponAmmoType(CACHE.Ped, object) or nil
+        local ammoTypeName = ammoType and SHARED_DATA.AMMO_TYPE_HASH[ammoType]
+        local inBow <const> = GetAmmoInPedWeapon(CACHE.Ped, weaponHash)
+        if inBow <= 0 and (not ammoTypeName or getAmmoFromGunbelt(ammoTypeName) <= 0) then
+            local kinds = {}
+            for kind in pairs(SHARED_DATA.AMMO_TYPES[GetWeapontypeGroup(weaponHash)] or {}) do kinds[#kinds + 1] = kind end
+            table.sort(kinds, function(x, y) if #x ~= #y then return #x < #y end return x < y end) -- plain arrows first
+            local function pick() for _, kind in ipairs(kinds) do if getAmmoFromGunbelt(kind) > 0 then return kind end end end
+            ammoTypeName = pick()
+            if not ammoTypeName then
+                local ok <const>, opened <const> = pcall(CORE.Callback.TriggerAwait, "vorp_weapons:openBox", kinds)
+                if ok and opened then
+                    CORE.NotifyRightTip("A box of arrows went into your gunbelt.", 2000)
+                    local till <const> = GetGameTimer() + 3000
+                    repeat Wait(100) until getAmmoFromGunbelt(opened) > 0 or GetGameTimer() > till
+                    ammoTypeName = pick()
+                end
+            end
+            if ammoTypeName then SetAmmoTypeForPedWeapon(CACHE.Ped, weaponHash, joaat(ammoTypeName)) end
+        end
+        if not ammoTypeName then return CORE.NotifyRightTip(LANG.noMoreArrows, 2000) end
 
         local ammoInBelt <const> = getAmmoFromGunbelt(ammoTypeName)
 
@@ -270,6 +289,30 @@ else
             CORE.NotifyRightTip(LANG.noMoreArrows, 2000)
         end
     end
+
+    AddEventHandler("vorp_inventory:bowEquipped", function(id)
+        Wait(800)
+        local weapon <const> = PLAYER_INVENTORY.WEAPONS[id]
+        if weapon and weapon:getUsed() and GetAmmoInPedWeapon(CACHE.Ped, joaat(weapon:getName())) <= 0 then reloadBow(id) end
+    end)
+
+    CreateThread(function() -- a bow that was shot empty goes back on the shoulder by itself: fill it from the belt
+        local bowTried = {} -- one try every 10 s at most
+        repeat Wait(5000) until LocalPlayer.state.IsInSession
+        while true do
+            Wait(1000)
+            if not CACHE.IsDead and not IS_INV_OPEN and not isReloading then
+                for id, weapon in pairs(PLAYER_INVENTORY.WEAPONS) do
+                    local hash <const> = joaat(weapon:getName())
+                    if BOWS[hash] and weapon:getUsed() and HasPedGotWeapon(CACHE.Ped, hash, 0, false) == 1 and GetAmmoInPedWeapon(CACHE.Ped, hash) <= 0 then
+                        local any = false
+                        for kind in pairs(SHARED_DATA.AMMO_TYPES[GetWeapontypeGroup(hash)] or {}) do if getAmmoFromGunbelt(kind) > 0 then any = true break end end
+                        if any and GetGameTimer() >= (bowTried[id] or 0) then bowTried[id] = GetGameTimer() + 10000 isReloading = true reloadBow(id) isReloading = false end
+                    end
+                end
+            end
+        end
+    end)
 
     local function reloadKnives(id)
         local weapon <const> = PLAYER_INVENTORY.WEAPONS[id]
