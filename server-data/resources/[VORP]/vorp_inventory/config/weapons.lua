@@ -203,6 +203,7 @@ SHARED_DATA.WEAPONS                      = {
         Desc = "A Simple but effective weapon",
         AttachPoint = "",
         HashName = "WEAPON_BOW",
+        LongWeapon = true, -- the bow takes one of the two places on the back
         Weight = 0.85,
         -- for bows we need to change this because they only have one arrow in clip and we cant even hold it
         DefaultClipSize = 20, -- for bow you can change this is how many arrows it will be allowd to be added, vorp wepons register ammo items and decide how many they add to gunbelt
@@ -1249,6 +1250,7 @@ SHARED_DATA.WEAPONS                      = {
         Desc = "a bow with better accuracy",
         AttachPoint = "",
         HashName = "WEAPON_BOW_IMPROVED",
+        LongWeapon = true, -- the bow takes one of the two places on the back
         Weight = 1.10,
         DefaultClipSize = 30, -- THESE ARE DEFAULT CLIPSIZES YOU CANNOT CHANGE THEM THIS IS FOR SECURITY PURPOSES
         NoSerialNumber = true,
