@@ -155,17 +155,26 @@ local function despawn(key)
     objects[key] = nil
     if o then idOf[o] = nil; if DoesEntityExist(o) then DeleteObject(o) end end
 end
+local painted = {}
+-- the model a piece shows: its painted copy (sbst_<piece>_<color>) if it has paint, else its own
+local function looks(p)
+    local c = conf(p)
+    if not p.paint or not Config.Paint.models[c.model] then return c end
+    local k = c.model .. '_' .. p.paint
+    painted[k] = painted[k] or { model = k, altModels = { c.model } }
+    return painted[k]
+end
 local function dataOf(key) local id = tonumber(key:sub(2)); if key:sub(1, 1) == 'p' then return pieces[id] end return claims[id] end
 local function spawn(key)
     if objects[key] or spawning[key] then return end
     local p = dataOf(key)
     if not p or not conf(p) then return end
     spawning[key] = true
-    local h = load(conf(p))
+    local h = load(looks(p))
     p = dataOf(key)                                              -- it may be gone or changed after the wait
     spawning[key] = nil
     if not h or not p or objects[key] then return end
-    h = modelOf(conf(p))
+    h = modelOf(looks(p))
     if not HasModelLoaded(h) then return end
     local at, head = pose(p)
     local o = CreateObjectNoOffset(h, at.x, at.y, at.z, false, false, false, false)
@@ -828,6 +837,33 @@ local function lookedAt()
     end
     return best
 end
+
+---------------------------------------------------------------------------
+-- paint: use a paint can, look at your plank wall (gable, door, rail ...) and press G; Backspace stops
+---------------------------------------------------------------------------
+local painting = nil
+RegisterNetEvent('sb_settlement:paintMode', function(color)
+    local c = Config.Paint.colors[color]
+    if not c then return end
+    painting = color
+    tip(c.label .. ': look at one of your plank walls, gables, doors or rails and press G to paint it. Backspace to stop.')
+end)
+CreateThread(function()
+    while true do
+        if painting and not placing and not uiOpen then
+            if IsRawKeyPressed(0x08) then painting = nil; tip('You put the paint away.')
+            elseif IsRawKeyPressed(0x47) then
+                local key = lookedAt()
+                local p = key and key:sub(1, 1) == 'p' and dataOf(key)
+                if p and Config.Paint.models[conf(p).model] then TriggerServerEvent('sb_settlement:paint', p.id, painting)
+                elseif p then tip('That piece does not take paint (plank walls, gables, doors, rails and pickets do).')
+                else tip('Look right at the wall you want to paint.') end
+                Wait(350)
+            end
+            Wait(0)
+        else Wait(300) end
+    end
+end)
 
 local function pieceMenu(key)
     local p = dataOf(key)

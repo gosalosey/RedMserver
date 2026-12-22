@@ -143,7 +143,7 @@ end
 ---------------------------------------------------------------------------
 -- what clients know
 ---------------------------------------------------------------------------
-local function pub(p) return { id = p.id, piece = p.piece, coords = p.coords, heading = p.heading, open = p.open, health = p.health, max = p.max, owner = p.owner, pen = p.pen } end
+local function pub(p) return { id = p.id, piece = p.piece, coords = p.coords, heading = p.heading, open = p.open, health = p.health, max = p.max, owner = p.owner, pen = p.pen, paint = p.paint } end
 local function pubClaim(c)
     return { id = c.id, piece = c.piece, coords = c.coords, heading = c.heading, radius = c.radius, health = c.health, max = c.max, raids = c.raids }
 end
@@ -948,6 +948,7 @@ CreateThread(function()
     -- raids: NULL until the owner chooses (then Config.Raid.choice.startsIn counts)
     MySQL.query.await('ALTER TABLE sb_settlement_claims ADD COLUMN IF NOT EXISTS raids TINYINT NULL, ADD COLUMN IF NOT EXISTS raids_at BIGINT NOT NULL DEFAULT 0')
     MySQL.query.await('ALTER TABLE sb_settlement_pieces ADD COLUMN IF NOT EXISTS pen INT NULL')
+    MySQL.query.await('ALTER TABLE sb_settlement_pieces ADD COLUMN IF NOT EXISTS paint VARCHAR(16) NULL')
     local skipped, nc, np = 0, 0, 0
     for _, r in ipairs(MySQL.query.await('SELECT * FROM sb_settlement_claims') or {}) do
         local conf = Config.Pieces[r.piece] or Config.Pieces[Config.Claim.piece]
@@ -964,7 +965,7 @@ CreateThread(function()
         if conf then
             pieces[r.id] = { id = r.id, claim = r.claim_id, owner = r.owner, piece = r.piece, coords = spot(r), heading = r.heading + 0.0,
                 open = r.is_open == 1 or r.is_open == true, health = math.min(r.health, conf.health), max = conf.health, material = conf.material,
-                created = tonumber(r.created) or 0, pen = r.pen }
+                created = tonumber(r.created) or 0, pen = r.pen, paint = Config.Paint.colors[r.paint or ''] and r.paint ~= 'natural' and r.paint or nil }
             np = np + 1
         else skipped = skipped + 1 end
     end
@@ -985,6 +986,12 @@ CreateThread(function()
         Inv:closeInventory(data.source)
         openBook(data.source)
     end)
+    for color, c in pairs(Config.Paint.colors) do
+        Inv:registerUsableItem(c.item, function(data)
+            Inv:closeInventory(data.source)
+            TriggerClientEvent('sb_settlement:paintMode', data.source, color)
+        end)
+    end
     ready = true
     print(('[sb_settlement] %d claims and %d pieces loaded'):format(nc, np))
     for _, s in ipairs(GetPlayers()) do if cidOf(tonumber(s)) then sync(tonumber(s)) end end
@@ -1029,6 +1036,28 @@ local function withSpot(fn)
 end
 
 on('hello', 2, 0.1, function(src) if cidOf(src) then sync(src) end end)
+-- paint one piece: the can is taken on the first coat, then it covers Config.Paint.coats pieces (kept while the server runs)
+local coats = {}
+on('paint', 6, 3, locked(withId(function(src, id, color)
+    local p, c = pieces[id], type(color) == 'string' and Config.Paint.colors[color]
+    if not p or not c or not inReach(src, p) then return end
+    local pc = Config.Pieces[p.piece]
+    if not pc or not Config.Paint.models[pc.model] then return tell(src, 'That piece does not take paint.') end
+    local cid = cidOf(src)
+    if not mayUse(cid, p) and not adminBuild[src] then return tell(src, 'That is not yours to paint.') end
+    local want = color ~= 'natural' and color or nil
+    if p.paint == want then return end
+    local mine = coats[cid] or {}; coats[cid] = mine
+    if (mine[color] or 0) < 1 then
+        if not Inv:subItem(src, c.item, 1) then return tell(src, 'You are out of ' .. c.label .. '.') end
+        mine[color] = Config.Paint.coats
+    end
+    mine[color] = mine[color] - 1
+    p.paint = want
+    write('UPDATE sb_settlement_pieces SET paint = NULLIF(?, \'\') WHERE id = ?', { want or '', id })
+    all('changed', pub(p))
+    tell(src, ('%s: %d more piece%s from this can.'):format(c.label, mine[color], mine[color] == 1 and '' or 's'))
+end)))
 -- the book again while building: needs the plans in the satchel, like using them
 on('openBook', 3, 1, function(src)
     if adminBuild[src] or (cidOf(src) and countOf(src)(Config.PlansItem) > 0) then openBook(src) end

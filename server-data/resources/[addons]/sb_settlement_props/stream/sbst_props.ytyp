@@ -3635,6 +3635,3261 @@
       <extensions />
       <redm_loves_you_a68fd88a5afa0b22 />
     </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="3.002" />
+      <bsCentre x="0" y="0.0185" z="1.501" />
+      <bsRadius value="2.54105" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_wall_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_wall_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_wall_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="3.002" />
+      <bsCentre x="0" y="0.0185" z="1.501" />
+      <bsRadius value="2.54105" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_wall_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_wall_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_wall_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="3.002" />
+      <bsCentre x="0" y="0.0185" z="1.501" />
+      <bsRadius value="2.54105" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_wall_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_wall_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_wall_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="3.002" />
+      <bsCentre x="0" y="0.0185" z="1.501" />
+      <bsRadius value="2.54105" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_wall_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_wall_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_wall_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="3.002" />
+      <bsCentre x="0" y="0.0185" z="1.501" />
+      <bsRadius value="2.54105" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_wall_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_wall_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_wall_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.178" z="3.002" />
+      <bsCentre x="0" y="0.0265" z="1.501" />
+      <bsRadius value="2.54206" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_doorway_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_doorway_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_doorway_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.178" z="3.002" />
+      <bsCentre x="0" y="0.0265" z="1.501" />
+      <bsRadius value="2.54206" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_doorway_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_doorway_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_doorway_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.178" z="3.002" />
+      <bsCentre x="0" y="0.0265" z="1.501" />
+      <bsRadius value="2.54206" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_doorway_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_doorway_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_doorway_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.178" z="3.002" />
+      <bsCentre x="0" y="0.0265" z="1.501" />
+      <bsRadius value="2.54206" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_doorway_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_doorway_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_doorway_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.178" z="3.002" />
+      <bsCentre x="0" y="0.0265" z="1.501" />
+      <bsRadius value="2.54206" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_doorway_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_doorway_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_doorway_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_window_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_window_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_window_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_window_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_window_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_window_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_window_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_window_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_window_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_window_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_window_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_window_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_window_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_window_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_window_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="1.113" />
+      <bsCentre x="0" y="0.0185" z="0.5565" />
+      <bsRadius value="2.12453" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfwall_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfwall_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfwall_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="1.113" />
+      <bsCentre x="0" y="0.0185" z="0.5565" />
+      <bsRadius value="2.12453" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfwall_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfwall_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfwall_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="1.113" />
+      <bsCentre x="0" y="0.0185" z="0.5565" />
+      <bsRadius value="2.12453" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfwall_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfwall_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfwall_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="1.113" />
+      <bsCentre x="0" y="0.0185" z="0.5565" />
+      <bsRadius value="2.12453" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfwall_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfwall_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfwall_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="1.113" />
+      <bsCentre x="0" y="0.0185" z="0.5565" />
+      <bsRadius value="2.12453" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfwall_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfwall_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfwall_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.23" z="3.002" />
+      <bsCentre x="0" y="0.0525" z="1.501" />
+      <bsRadius value="2.54374" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barnframe_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barnframe_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barnframe_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.23" z="3.002" />
+      <bsCentre x="0" y="0.0525" z="1.501" />
+      <bsRadius value="2.54374" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barnframe_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barnframe_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barnframe_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.23" z="3.002" />
+      <bsCentre x="0" y="0.0525" z="1.501" />
+      <bsRadius value="2.54374" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barnframe_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barnframe_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barnframe_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.23" z="3.002" />
+      <bsCentre x="0" y="0.0525" z="1.501" />
+      <bsRadius value="2.54374" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barnframe_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barnframe_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barnframe_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.23" z="3.002" />
+      <bsCentre x="0" y="0.0525" z="1.501" />
+      <bsRadius value="2.54374" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barnframe_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barnframe_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barnframe_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="2.002" />
+      <bsCentre x="0" y="0.0185" z="1.001" />
+      <bsRadius value="2.28165" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableriser_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableriser_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableriser_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="2.002" />
+      <bsCentre x="0" y="0.0185" z="1.001" />
+      <bsRadius value="2.28165" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableriser_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableriser_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableriser_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="2.002" />
+      <bsCentre x="0" y="0.0185" z="1.001" />
+      <bsRadius value="2.28165" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableriser_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableriser_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableriser_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="2.002" />
+      <bsCentre x="0" y="0.0185" z="1.001" />
+      <bsRadius value="2.28165" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableriser_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableriser_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableriser_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.115" z="0" />
+      <bbMax x="2.046" y="0.152" z="2.002" />
+      <bsCentre x="0" y="0.0185" z="1.001" />
+      <bsRadius value="2.28165" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableriser_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableriser_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableriser_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.15" z="0" />
+      <bbMax x="2.046" y="0.38" z="2.41" />
+      <bsCentre x="0" y="0.115" z="1.205" />
+      <bsRadius value="2.38922" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_falsefront_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_falsefront_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_falsefront_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.15" z="0" />
+      <bbMax x="2.046" y="0.38" z="2.41" />
+      <bsCentre x="0" y="0.115" z="1.205" />
+      <bsRadius value="2.38922" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_falsefront_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_falsefront_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_falsefront_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.15" z="0" />
+      <bbMax x="2.046" y="0.38" z="2.41" />
+      <bsCentre x="0" y="0.115" z="1.205" />
+      <bsRadius value="2.38922" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_falsefront_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_falsefront_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_falsefront_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.15" z="0" />
+      <bbMax x="2.046" y="0.38" z="2.41" />
+      <bsCentre x="0" y="0.115" z="1.205" />
+      <bsRadius value="2.38922" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_falsefront_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_falsefront_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_falsefront_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.15" z="0" />
+      <bbMax x="2.046" y="0.38" z="2.41" />
+      <bsCentre x="0" y="0.115" z="1.205" />
+      <bsRadius value="2.38922" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_falsefront_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_falsefront_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_falsefront_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gable_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gable_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gable_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gable_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gable_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gable_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gable_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gable_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gable_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gable_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gable_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gable_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gable_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gable_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gable_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableb_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableb_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableb_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableb_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableb_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableb_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableb_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableb_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableb_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableb_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableb_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableb_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.1325" z="-0.11261" />
+      <bbMax x="2.0313" y="0.1605" z="2.01261" />
+      <bsCentre x="0" y="0.014" z="0.95" />
+      <bsRadius value="2.29713" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableb_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableb_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableb_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.138" z="-0.11261" />
+      <bbMax x="2.0313" y="0.168" z="1.03" />
+      <bsCentre x="0" y="0.015" z="0.4587" />
+      <bsRadius value="2.11566" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablepeak_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablepeak_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablepeak_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.138" z="-0.11261" />
+      <bbMax x="2.0313" y="0.168" z="1.03" />
+      <bsCentre x="0" y="0.015" z="0.4587" />
+      <bsRadius value="2.11566" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablepeak_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablepeak_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablepeak_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.138" z="-0.11261" />
+      <bbMax x="2.0313" y="0.168" z="1.03" />
+      <bsCentre x="0" y="0.015" z="0.4587" />
+      <bsRadius value="2.11566" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablepeak_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablepeak_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablepeak_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.138" z="-0.11261" />
+      <bbMax x="2.0313" y="0.168" z="1.03" />
+      <bsCentre x="0" y="0.015" z="0.4587" />
+      <bsRadius value="2.11566" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablepeak_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablepeak_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablepeak_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.0313" y="-0.138" z="-0.11261" />
+      <bbMax x="2.0313" y="0.168" z="1.03" />
+      <bsCentre x="0" y="0.015" z="0.4587" />
+      <bsRadius value="2.11566" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablepeak_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablepeak_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablepeak_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_shopwindow_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_shopwindow_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_shopwindow_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_shopwindow_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_shopwindow_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_shopwindow_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_shopwindow_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_shopwindow_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_shopwindow_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_shopwindow_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_shopwindow_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_shopwindow_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="3.002" />
+      <bsCentre x="0" y="0.034" z="1.501" />
+      <bsRadius value="2.5435" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_shopwindow_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_shopwindow_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_shopwindow_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="2.002" />
+      <bsCentre x="0" y="0.034" z="1.001" />
+      <bsRadius value="2.28438" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablewin_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablewin_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablewin_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="2.002" />
+      <bsCentre x="0" y="0.034" z="1.001" />
+      <bsRadius value="2.28438" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablewin_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablewin_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablewin_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="2.002" />
+      <bsCentre x="0" y="0.034" z="1.001" />
+      <bsRadius value="2.28438" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablewin_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablewin_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablewin_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="2.002" />
+      <bsCentre x="0" y="0.034" z="1.001" />
+      <bsRadius value="2.28438" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablewin_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablewin_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablewin_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.14" z="0" />
+      <bbMax x="2.046" y="0.208" z="2.002" />
+      <bsCentre x="0" y="0.034" z="1.001" />
+      <bsRadius value="2.28438" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gablewin_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gablewin_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gablewin_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.85" z="2.002" />
+      <bsCentre x="0" y="0.3625" z="1.001" />
+      <bsRadius value="2.32933" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableloft_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableloft_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableloft_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.85" z="2.002" />
+      <bsCentre x="0" y="0.3625" z="1.001" />
+      <bsRadius value="2.32933" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableloft_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableloft_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableloft_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.85" z="2.002" />
+      <bsCentre x="0" y="0.3625" z="1.001" />
+      <bsRadius value="2.32933" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableloft_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableloft_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableloft_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.85" z="2.002" />
+      <bsCentre x="0" y="0.3625" z="1.001" />
+      <bsRadius value="2.32933" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableloft_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableloft_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableloft_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.046" y="-0.125" z="0" />
+      <bbMax x="2.046" y="0.85" z="2.002" />
+      <bsCentre x="0" y="0.3625" z="1.001" />
+      <bsRadius value="2.32933" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gableloft_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gableloft_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gableloft_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05906" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.02513" y="0.1605" z="3.21533" />
+      <bsCentre x="-0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngable_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngable_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngable_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05906" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.02513" y="0.1605" z="3.21533" />
+      <bsCentre x="-0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngable_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngable_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngable_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05906" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.02513" y="0.1605" z="3.21533" />
+      <bsCentre x="-0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngable_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngable_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngable_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05906" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.02513" y="0.1605" z="3.21533" />
+      <bsCentre x="-0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngable_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngable_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngable_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.05906" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.02513" y="0.1605" z="3.21533" />
+      <bsCentre x="-0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngable_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngable_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngable_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.05906" y="0.1605" z="3.21533" />
+      <bsCentre x="0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableb_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableb_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableb_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.05906" y="0.1605" z="3.21533" />
+      <bsCentre x="0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableb_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableb_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableb_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.05906" y="0.1605" z="3.21533" />
+      <bsCentre x="0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableb_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableb_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableb_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.05906" y="0.1605" z="3.21533" />
+      <bsCentre x="0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableb_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableb_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableb_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="-0.08758" />
+      <bbMax x="2.05906" y="0.1605" z="3.21533" />
+      <bsCentre x="0.01696" y="0.014" z="1.56388" />
+      <bsRadius value="2.63038" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableb_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableb_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableb_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="3.98456" />
+      <bsCentre x="0" y="0.014" z="1.99228" />
+      <bsRadius value="2.84461" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngablemid_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngablemid_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngablemid_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="3.98456" />
+      <bsCentre x="0" y="0.014" z="1.99228" />
+      <bsRadius value="2.84461" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngablemid_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngablemid_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngablemid_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="3.98456" />
+      <bsCentre x="0" y="0.014" z="1.99228" />
+      <bsRadius value="2.84461" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngablemid_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngablemid_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngablemid_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="3.98456" />
+      <bsCentre x="0" y="0.014" z="1.99228" />
+      <bsRadius value="2.84461" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngablemid_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngablemid_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngablemid_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="3.98456" />
+      <bsCentre x="0" y="0.014" z="1.99228" />
+      <bsRadius value="2.84461" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngablemid_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngablemid_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngablemid_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableup_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableup_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableup_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableup_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableup_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableup_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableup_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableup_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableup_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableup_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableup_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableup_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableup_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableup_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableup_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableupb_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableupb_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableupb_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableupb_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableupb_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableupb_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableupb_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableupb_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableupb_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableupb_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableupb_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableupb_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2.02513" y="-0.1325" z="0" />
+      <bbMax x="2.02513" y="0.1605" z="4.7538" />
+      <bsCentre x="0" y="0.014" z="2.3769" />
+      <bsRadius value="3.12606" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barngableupb_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barngableupb_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barngableupb_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.1" z="0.02" />
+      <bbMax x="1.24" y="0.1" z="2.3" />
+      <bsCentre x="0.62" y="0" z="1.16" />
+      <bsRadius value="1.30154" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.1" z="0.02" />
+      <bbMax x="1.24" y="0.1" z="2.3" />
+      <bsCentre x="0.62" y="0" z="1.16" />
+      <bsRadius value="1.30154" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.1" z="0.02" />
+      <bbMax x="1.24" y="0.1" z="2.3" />
+      <bsCentre x="0.62" y="0" z="1.16" />
+      <bsRadius value="1.30154" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.1" z="0.02" />
+      <bbMax x="1.24" y="0.1" z="2.3" />
+      <bsCentre x="0.62" y="0" z="1.16" />
+      <bsRadius value="1.30154" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.1" z="0.02" />
+      <bbMax x="1.24" y="0.1" z="2.3" />
+      <bsCentre x="0.62" y="0" z="1.16" />
+      <bsRadius value="1.30154" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.8" y="0.19" z="0.05" />
+      <bbMax x="1.8" y="0.27" z="2.78" />
+      <bsCentre x="0" y="0.23" z="1.415" />
+      <bsRadius value="2.25939" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barndoor_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barndoor_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barndoor_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.8" y="0.19" z="0.05" />
+      <bbMax x="1.8" y="0.27" z="2.78" />
+      <bsCentre x="0" y="0.23" z="1.415" />
+      <bsRadius value="2.25939" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barndoor_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barndoor_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barndoor_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.8" y="0.19" z="0.05" />
+      <bbMax x="1.8" y="0.27" z="2.78" />
+      <bsCentre x="0" y="0.23" z="1.415" />
+      <bsRadius value="2.25939" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barndoor_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barndoor_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barndoor_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.8" y="0.19" z="0.05" />
+      <bbMax x="1.8" y="0.27" z="2.78" />
+      <bsCentre x="0" y="0.23" z="1.415" />
+      <bsRadius value="2.25939" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barndoor_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barndoor_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barndoor_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.8" y="0.19" z="0.05" />
+      <bbMax x="1.8" y="0.27" z="2.78" />
+      <bsCentre x="0" y="0.23" z="1.415" />
+      <bsRadius value="2.25939" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_barndoor_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_barndoor_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_barndoor_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_porchrail_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_porchrail_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_porchrail_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_porchrail_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_porchrail_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_porchrail_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_porchrail_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_porchrail_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_porchrail_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_porchrail_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_porchrail_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_porchrail_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_porchrail_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_porchrail_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_porchrail_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railgap_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railgap_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railgap_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railgap_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railgap_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railgap_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railgap_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railgap_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railgap_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railgap_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railgap_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railgap_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.06" z="0" />
+      <bbMax x="2" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="2.0699" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railgap_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railgap_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railgap_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-0.06" z="0" />
+      <bbMax x="1" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="1.13336" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railend_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railend_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railend_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-0.06" z="0" />
+      <bbMax x="1" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="1.13336" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railend_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railend_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railend_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-0.06" z="0" />
+      <bbMax x="1" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="1.13336" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railend_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railend_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railend_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-0.06" z="0" />
+      <bbMax x="1" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="1.13336" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railend_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railend_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railend_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-0.06" z="0" />
+      <bbMax x="1" y="0.06" z="1.06" />
+      <bsCentre x="0" y="0" z="0.53" />
+      <bsRadius value="1.13336" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_railend_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_railend_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_railend_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.05" z="-1.2" />
+      <bbMax x="2" y="0.11" z="1.12" />
+      <bsCentre x="0" y="0.03" z="-0.04" />
+      <bsRadius value="2.31344" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_picket_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_picket_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_picket_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.05" z="-1.2" />
+      <bbMax x="2" y="0.11" z="1.12" />
+      <bsCentre x="0" y="0.03" z="-0.04" />
+      <bsRadius value="2.31344" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_picket_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_picket_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_picket_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.05" z="-1.2" />
+      <bbMax x="2" y="0.11" z="1.12" />
+      <bsCentre x="0" y="0.03" z="-0.04" />
+      <bsRadius value="2.31344" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_picket_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_picket_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_picket_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.05" z="-1.2" />
+      <bbMax x="2" y="0.11" z="1.12" />
+      <bsCentre x="0" y="0.03" z="-0.04" />
+      <bsRadius value="2.31344" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_picket_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_picket_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_picket_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.05" z="-1.2" />
+      <bbMax x="2" y="0.11" z="1.12" />
+      <bsCentre x="0" y="0.03" z="-0.04" />
+      <bsRadius value="2.31344" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_picket_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_picket_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_picket_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stall_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stall_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stall_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stall_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stall_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stall_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stall_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stall_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stall_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stall_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stall_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stall_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stall_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stall_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stall_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stallfront_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stallfront_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stallfront_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stallfront_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stallfront_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stallfront_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stallfront_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stallfront_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stallfront_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stallfront_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stallfront_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stallfront_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-0.065" z="0" />
+      <bbMax x="2" y="0.065" z="1.6" />
+      <bsCentre x="0" y="0" z="0.8" />
+      <bsRadius value="2.15505" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_stallfront_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_stallfront_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_stallfront_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.06" z="0.1" />
+      <bbMax x="1.24" y="0.06" z="1.25" />
+      <bsCentre x="0.62" y="0" z="0.675" />
+      <bsRadius value="0.84772" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfdoor_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfdoor_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfdoor_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.06" z="0.1" />
+      <bbMax x="1.24" y="0.06" z="1.25" />
+      <bsCentre x="0.62" y="0" z="0.675" />
+      <bsRadius value="0.84772" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfdoor_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfdoor_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfdoor_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.06" z="0.1" />
+      <bbMax x="1.24" y="0.06" z="1.25" />
+      <bsCentre x="0.62" y="0" z="0.675" />
+      <bsRadius value="0.84772" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfdoor_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfdoor_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfdoor_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.06" z="0.1" />
+      <bbMax x="1.24" y="0.06" z="1.25" />
+      <bsCentre x="0.62" y="0" z="0.675" />
+      <bsRadius value="0.84772" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfdoor_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfdoor_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfdoor_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="0" y="-0.06" z="0.1" />
+      <bbMax x="1.24" y="0.06" z="1.25" />
+      <bsCentre x="0.62" y="0" z="0.675" />
+      <bsRadius value="0.84772" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_halfdoor_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_halfdoor_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_halfdoor_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-1.2" />
+      <bbMax x="2" y="2" z="0.5" />
+      <bsCentre x="0" y="0" z="-0.35" />
+      <bsRadius value="2.95339" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_foundation_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_foundation_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_foundation_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-1.2" />
+      <bbMax x="2" y="2" z="0.5" />
+      <bsCentre x="0" y="0" z="-0.35" />
+      <bsRadius value="2.95339" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_foundation_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_foundation_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_foundation_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-1.2" />
+      <bbMax x="2" y="2" z="0.5" />
+      <bsCentre x="0" y="0" z="-0.35" />
+      <bsRadius value="2.95339" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_foundation_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_foundation_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_foundation_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-1.2" />
+      <bbMax x="2" y="2" z="0.5" />
+      <bsCentre x="0" y="0" z="-0.35" />
+      <bsRadius value="2.95339" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_foundation_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_foundation_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_foundation_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-1.2" />
+      <bbMax x="2" y="2" z="0.5" />
+      <bsCentre x="0" y="0" z="-0.35" />
+      <bsRadius value="2.95339" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_foundation_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_foundation_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_foundation_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-2.16" />
+      <bbMax x="2" y="2" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="3.03299" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footing_plank_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footing_plank_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footing_plank_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-2.16" />
+      <bbMax x="2" y="2" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="3.03299" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footing_plank_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footing_plank_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footing_plank_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-2.16" />
+      <bbMax x="2" y="2" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="3.03299" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footing_plank_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footing_plank_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footing_plank_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-2.16" />
+      <bbMax x="2" y="2" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="3.03299" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footing_plank_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footing_plank_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footing_plank_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-2" z="-2.16" />
+      <bbMax x="2" y="2" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="3.03299" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footing_plank_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footing_plank_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footing_plank_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-1" z="-2.16" />
+      <bbMax x="2" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="2.48978" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingporch_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingporch_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingporch_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-1" z="-2.16" />
+      <bbMax x="2" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="2.48978" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingporch_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingporch_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingporch_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-1" z="-2.16" />
+      <bbMax x="2" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="2.48978" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingporch_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingporch_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingporch_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-1" z="-2.16" />
+      <bbMax x="2" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="2.48978" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingporch_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingporch_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingporch_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-2" y="-1" z="-2.16" />
+      <bbMax x="2" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="2.48978" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingporch_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingporch_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingporch_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-1" z="-2.16" />
+      <bbMax x="1" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="1.78858" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingcorner_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingcorner_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingcorner_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-1" z="-2.16" />
+      <bbMax x="1" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="1.78858" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingcorner_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingcorner_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingcorner_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-1" z="-2.16" />
+      <bbMax x="1" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="1.78858" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingcorner_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingcorner_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingcorner_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-1" z="-2.16" />
+      <bbMax x="1" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="1.78858" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingcorner_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingcorner_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingcorner_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1" y="-1" z="-2.16" />
+      <bbMax x="1" y="1" z="0.03" />
+      <bsCentre x="0" y="0" z="-1.065" />
+      <bsRadius value="1.78858" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_footingcorner_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_footingcorner_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_footingcorner_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
   </archetypes>
   <name>sbst_props</name>
   <dependencies />

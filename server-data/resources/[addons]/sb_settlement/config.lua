@@ -13,6 +13,29 @@ Config = {}
 
 Config.PlansItem = 'settlement_plans'
 
+-- Paint: use a paint can, look at one of your plank walls (or gable, door, rail, picket ...) and press G.
+-- One can covers Config.Paint.coats pieces. 'natural' (the stripper) takes the paint off again.
+-- The painted models are sbst_<piece>_<color> (tools/settlement_props/paint.py makes them).
+Config.Paint = {
+    coats = 10,
+    colors = {
+        walnut  = { label = 'Dark Walnut Stain', item = 'paint_walnut' },
+        red     = { label = 'Barn Red',          item = 'paint_red' },
+        white   = { label = 'Whitewash',         item = 'paint_white' },
+        gray    = { label = 'Weathered Gray',    item = 'paint_gray' },
+        green   = { label = 'Deep Green',        item = 'paint_green' },
+        natural = { label = 'Natural Wood (paint stripper)', item = 'paint_stripper' },
+    },
+    models = {   -- the pieces that take paint
+        sbst_wall_plank = true, sbst_doorway_plank = true, sbst_window_plank = true, sbst_halfwall_plank = true, sbst_barnframe_plank = true,
+        sbst_gableriser_plank = true, sbst_falsefront_plank = true, sbst_gable_plank = true, sbst_gableb_plank = true, sbst_gablepeak_plank = true,
+        sbst_shopwindow_plank = true, sbst_gablewin_plank = true, sbst_gableloft_plank = true, sbst_barngable_plank = true, sbst_barngableb_plank = true,
+        sbst_barngablemid_plank = true, sbst_barngableup_plank = true, sbst_barngableupb_plank = true, sbst_door_plank = true, sbst_barndoor = true,
+        sbst_porchrail = true, sbst_railgap = true, sbst_railend = true, sbst_picket = true, sbst_stall = true, sbst_stallfront = true,
+        sbst_halfdoor = true, sbst_foundation_plank = true, sbst_footing_plank = true, sbst_footingporch = true, sbst_footingcorner = true,
+    },
+}
+
 Config.Claim = {
     piece = 'claimflag',
     radius = 40.0,          -- metres the flag claims
