@@ -106,9 +106,6 @@ local function useWeapon(data)
 	end
 	if weapName == `WEAPON_BOW` or weapName == `WEAPON_BOW_IMPROVED` then
 		TriggerEvent("vorp_inventory:bowEquipped", weaponId) -- an empty bow is loaded from the belt, or it goes straight back
-		SetTimeout(4000, function()
-			print(("[bowcheck] after equip: arrows in bow=%s, in hand or on back=%s"):format(tostring(GetAmmoInPedWeapon(PlayerPedId(), weapName)), tostring(HasPedGotWeapon(PlayerPedId(), weapName, 0, false))))
-		end)
 	end
 	TriggerServerEvent("vorpinventory:setUsedWeapon", weaponId, weapon:getUsed(), weapon:getUsed2())
 
