@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:15vh;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem;white-space:nowrap;display:none}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+</style></head><body><div id="ask"></div><script>
+const a = document.getElementById('ask');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.addEventListener('message', e => {
+  const d = e.data; if (d.action !== 'ask') return;
+  if (!d.text) { a.style.display = 'none'; return; }
+  a.innerHTML = (d.key ? '<kbd>' + esc(d.key) + '</kbd>' : '') + esc(d.text);
+  a.style.display = 'block';
+});
+</script></body></html>

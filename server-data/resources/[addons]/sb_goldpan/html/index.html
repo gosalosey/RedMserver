@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+.box{position:fixed;left:50%;bottom:19vh;transform:translateX(-50%);text-align:center;padding:.6rem 1.2rem;border-radius:.45rem;background:rgba(27,18,12,.82);border:1px solid rgba(215,165,83,.45);font-size:1.1rem;white-space:nowrap}
+.box kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .3rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1.05rem 'Segoe UI',sans-serif}
+#aim.no{border-color:rgba(255,255,255,.15);color:#c9b48f}
+#work{width:16rem}
+#bar{height:.5rem;margin:.5rem 0 .2rem;border-radius:1rem;background:rgba(255,236,200,.16);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8702a,#f0c373)}
+#work small{font-size:.9rem;color:#c9b48f}
+#got{position:fixed;left:50%;bottom:28vh;transform:translateX(-50%);display:flex;gap:.5rem;justify-content:center}
+#got span{padding:.4rem .9rem;border-radius:.4rem;background:rgba(27,18,12,.88);border:1px solid #d7a553;font-size:1.1rem;white-space:nowrap}
+#got b{color:#f3d48f;margin-right:.35rem}
+</style></head><body>
+<div id="aim" class="box hide"></div>
+<div id="work" class="box hide">Panning for gold<div id="bar"><i></i></div><small>Walk away to stop</small></div>
+<div id="got"></div>
+<script>
+'use strict';
+const $ = i => document.getElementById(i);
+let anim, gotT;
+const end = () => { if (anim) anim.cancel(); $('work').classList.add('hide'); };
+const on = {
+  aim(m) {
+    const a = $('aim'); a.classList.toggle('hide', m.state === 'off'); a.classList.toggle('no', m.state === 'deep');
+    a.innerHTML = m.state === 'deep' ? 'Too deep to pan here' : 'Press<kbd>G</kbd>to pan for gold';
+  },
+  work(m) { $('work').classList.remove('hide'); anim = $('bar').firstChild.animate([{ width: '0%' }, { width: '100%' }], { duration: m.ms, fill: 'forwards' }); },
+  stop: end,
+  done(m) {
+    end(); $('got').innerHTML = '';
+    const list = Array.isArray(m.got) ? m.got : [];
+    for (const [l, n] of list) { const s = document.createElement('span'), b = document.createElement('b'); b.textContent = '+' + n; s.append(b, l); $('got').append(s); }
+    if (m.empty) { const s = document.createElement('span'); s.textContent = 'Nothing but gravel this time'; $('got').append(s); }
+    clearTimeout(gotT); gotT = setTimeout(() => { $('got').innerHTML = ''; }, 3500);
+  },
+};
+addEventListener('message', ({ data: m }) => { if (m && on[m.action]) on[m.action](m); });
+</script></body></html>

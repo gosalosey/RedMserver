@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+.box{position:fixed;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem;white-space:nowrap}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#ask{left:50%;transform:translateX(-50%);bottom:19vh}
+#c{right:2vw;top:44vh;min-width:14rem}
+#c h3{margin:0 0 .3rem;font-size:1rem;color:#f3d48f}
+#c small{font-size:.9rem;color:#c9b48f;line-height:1.6}
+</style></head><body>
+<div id="ask" class="box hide"></div>
+<div id="c" class="box hide"><h3>Hunting contract</h3><div id="what"></div><small id="info"></small></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.addEventListener('message', e => {
+  const d = e.data; if (d.action !== 'show') return;
+  $('ask').classList.toggle('hide', !d.ask);
+  if (d.ask) $('ask').innerHTML = '<kbd>Y</kbd>' + esc(d.ask);
+  const c = d.c; $('c').classList.toggle('hide', !c);
+  if (c) {
+    $('what').textContent = `${c.got} / ${c.need} ${c.what.replace(/^\d+ /, '')}`;
+    $('info').innerHTML = (c.good ? 'Good or perfect pelts, or whole<br>' : '') + `Sell at any butcher · bonus $${c.bonus} · ${c.mins} min left`;
+  }
+});
+</script></body></html>

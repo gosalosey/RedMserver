@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none}
+.hide{display:none!important}
+#box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:30rem;padding:1.2rem 1.5rem;border-radius:.5rem;background:rgba(27,18,12,.93);border:1px solid rgba(215,165,83,.5)}
+h2{margin:0 0 .8rem;font-size:1.4rem;color:#f3d48f;font-weight:600}
+.s{margin:.7rem 0}
+.top{display:flex;justify-content:space-between;font-size:1.05rem}
+.top b{color:#f3d48f}
+.bar{height:.5rem;margin:.3rem 0;border-radius:.3rem;background:rgba(255,236,200,.14);overflow:hidden}
+.bar i{display:block;height:100%;background:#d7a553}
+small{color:#c9b48f;font-size:.88rem}
+.foot{margin-top:1rem;text-align:center;color:#c9b48f;font-size:.9rem}
+kbd{padding:.05rem .4rem;border-radius:.25rem;background:#d7a553;color:#24170d;font-weight:700}
+</style></head><body>
+<div id="box" class="hide"><h2>Skills</h2><div id="list"></div><div class="foot">Skills grow as you work. <kbd>Esc</kbd> close</div></div>
+<script>
+const box = document.getElementById('box'), list = document.getElementById('list');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.addEventListener('message', e => {
+  if (e.data.action !== 'show') return;
+  list.innerHTML = e.data.list.map(s => {
+    const pct = s.to ? Math.min(100, 100 * (s.xp - s.from) / (s.to - s.from)) : 100;
+    const next = s.to ? `${s.xp} / ${s.to} xp` : 'Mastered';
+    return `<div class="s"><div class="top"><span>${esc(s.label)}</span><b>Level ${s.level}</b></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <small>${next} · +${s.bonus}% ${esc(s.perk)}</small></div>`;
+  }).join('');
+  box.classList.remove('hide');
+});
+function close(){ box.classList.add('hide'); fetch(`https://${GetParentResourceName()}/close`, {method:'POST', body:'{}'}); }
+window.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Backspace') close(); });
+</script></body></html>

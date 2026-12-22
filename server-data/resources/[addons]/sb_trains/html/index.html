@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none}
+.hide{display:none!important}
+.box{position:fixed;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .35rem 0 0;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#ask{left:50%;transform:translateX(-50%);bottom:29vh;white-space:nowrap}
+#job{right:2vw;top:32vh;width:16rem}
+h3{margin:0 0 .3rem;font-size:1rem;color:#f3d48f}
+#n{color:#c9b48f;font-size:.95rem}
+#win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:44rem;max-width:94vw;max-height:84vh;display:flex;flex-direction:column;background:#1d140d;border:1px solid #8a6a38;border-radius:.6rem}
+#win header{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.3rem;border-bottom:1px solid #4d3a22}
+#win h2{margin:0;font-size:1.45rem;color:#f3d48f}
+#main{overflow-y:auto;padding:1rem 1.3rem 1.3rem}
+.row{display:flex;align-items:center;gap:1rem;padding:.5rem .2rem;border-bottom:1px solid #35281a}
+.row b{flex:1;font-weight:600}
+small{color:#c9b48f;font-size:.95rem}
+.row small{flex:1.6}
+button{font:600 1rem 'Segoe UI',sans-serif;color:#24170d;background:#d7a553;border:0;border-radius:.35rem;padding:.4rem .9rem;cursor:pointer;min-width:6.5rem}
+button:hover,button:focus-visible{background:#f0c274}
+button:disabled{background:#4d3f2d;color:#a3937a;cursor:default}
+button.x{background:none;color:#f1e4cb;border:1px solid #6b5433}
+section{margin-bottom:1.2rem}
+section>small{display:block;margin-top:.6rem}
+</style></head><body><div id="ask" class="box hide"></div>
+<div id="job" class="box hide"><h3 id="t"></h3><div id="w"></div><div id="n"></div></div>
+<div id="win" class="hide"><header><h2 id="name"></h2><button class="x" id="close">Close</button></header><div id="main"></div></div>
+<script>
+const $=i=>document.getElementById(i)
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+const post=(n,d)=>fetch(`https://${typeof GetParentResourceName=='function'?GetParentResourceName():'sb_trains'}/${n}`,{method:'POST',body:JSON.stringify(d||{})}).catch(()=>{})
+const mins=s=>Math.max(1,Math.ceil(s/60))+' min'
+const arr=v=>Array.isArray(v)?v:[]
+const act=(x,d,c)=>{const b=el('button',x,c);b.onclick=()=>post('do',d);return b}
+const sec=t=>{const s=el('section');s.append(el('h3',t));$('main').append(s);return s}
+const row=(s,...k)=>{const r=el('div',null,'row');r.append(...k);s.append(r)}
+function open(d){
+  $('main').replaceChildren()
+  $('name').textContent=!d.station?'Conductor':d.name.includes('Station')?d.name:d.name+' Station'
+  if(d.ticket){
+    const k=[el('b','To '+d.ticket.to)]
+    if(d.station)k.push(act('Next train for it',{what:'again'}),act(d.ticket.back?'Money back $'+d.ticket.back.toFixed(2):'Throw it away',{what:'refund'},'x'))
+    row(sec('Your ticket'),...k)
+  }
+  if(d.station){
+    const s=sec('Next trains'),l=arr(d.coming)
+    if(!l.length)s.append(el('small','No stop is planned here yet. Buy a ticket and a train will stop for you.'))
+    for(const t of l)row(s,el('b',t.here?'At the platform':'In about '+mins(t.secs)),el('small','then '+(arr(t.to).join(', ')||'on down the line')))
+  }
+  const s=sec('Tickets')
+  for(const t of arr(d.list)){
+    const b=act('$'+t.fare.toFixed(2),{what:'buy',to:t.i});b.disabled=!!d.ticket||d.money<t.fare
+    row(s,el('b',t.name),el('small',(t.board==null?'':t.board<45?'train now, ':'train in '+mins(t.board)+', ')+'ride '+mins(t.ride)),b)
+  }
+  s.append(el('small','A train always stops where a ticket holder gets on or off. Times are close, not exact.'))
+  $('win').classList.remove('hide');$('main').scrollTop=0
+}
+$('close').onclick=()=>post('shut')
+addEventListener('keydown',e=>{if(e.key=='Escape')post('shut')})
+addEventListener('message',({data:d})=>{
+  if(d.open)return open(d.open)
+  if(d.shut)return $('win').classList.add('hide')
+  if('ask' in d){
+    $('ask').classList.toggle('hide',!d.ask);if(d.ask)$('ask').replaceChildren(el('kbd',d.ask[0]),d.ask[1])
+    $('job').classList.toggle('hide',!d.box);if(d.box)for(const k of 'twn')$(k).textContent=d.box[k]
+  }
+})
+</script></body></html>

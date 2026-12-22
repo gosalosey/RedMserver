@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body { font-family: Georgia, "Times New Roman", serif; background: transparent; overflow: hidden; }
+.hidden { display: none !important; }
+#board {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(1100px, 92vw); padding: 28px 34px 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 120px),
+    linear-gradient(180deg, #5b3a22, #4a2e1a 40%, #3d2514);
+  border: 10px solid #2c1a0e; border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.75), inset 0 0 40px rgba(0,0,0,.55);
+}
+.title { text-align: center; margin-bottom: 18px; }
+.title span {
+  display: inline-block; padding: 6px 26px; background: #d8c7a0; color: #2a1a0c;
+  font-size: 26px; letter-spacing: 4px; text-transform: uppercase; font-weight: bold;
+  border: 2px solid #2a1a0c; box-shadow: 0 3px 8px rgba(0,0,0,.6);
+}
+#posters { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; min-height: 380px; align-items: flex-start; }
+.poster {
+  position: relative; width: 300px; padding: 22px 20px 18px; cursor: pointer;
+  background: radial-gradient(ellipse at 40% 30%, #efe2c0, #d9c697 70%, #c4ad7a);
+  color: #26180b; text-align: center;
+  box-shadow: 0 8px 18px rgba(0,0,0,.6); transition: transform .15s, box-shadow .15s;
+  clip-path: polygon(0 2%, 4% 0, 30% 1%, 60% 0, 96% 1%, 100% 4%, 99% 40%, 100% 75%, 98% 100%, 70% 99%, 35% 100%, 3% 99%, 0 96%, 1% 50%);
+}
+.poster:nth-child(1) { transform: rotate(-2deg); }
+.poster:nth-child(2) { transform: rotate(1.5deg); }
+.poster:nth-child(3) { transform: rotate(-1deg); }
+.poster:hover { transform: rotate(0) scale(1.05); box-shadow: 0 14px 28px rgba(0,0,0,.8); }
+.pin { position: absolute; top: 8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bbb, #444); box-shadow: 0 2px 3px rgba(0,0,0,.6); }
+.wanted { font-size: 46px; font-weight: bold; letter-spacing: 6px; margin-top: 6px; }
+.doa { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; border-top: 2px solid #26180b; border-bottom: 2px solid #26180b; padding: 3px 0; margin: 6px 0 12px; }
+.sketch { height: 120px; margin: 0 auto 10px; width: 110px; border: 2px solid #4a3520; background:
+  radial-gradient(circle at 50% 38%, #6b5235 0 22px, transparent 23px),
+  radial-gradient(ellipse at 50% 110%, #6b5235 0 52px, transparent 53px), #cdb98a; opacity: .85; }
+.name { font-size: 24px; font-weight: bold; text-transform: uppercase; }
+.crime { font-style: italic; font-size: 15px; margin: 4px 0 10px; }
+.reward { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+.amount { font-size: 38px; font-weight: bold; }
+.dead { font-size: 13px; margin-top: 2px; }
+.tier { position: absolute; bottom: 10px; right: 14px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .7; }
+.gang { position: absolute; bottom: 10px; left: 14px; font-size: 11px; opacity: .7; }
+.empty { color: #d8c7a0; font-size: 20px; margin-top: 140px; font-style: italic; }
+.hint { text-align: center; color: #d8c7a0; margin-top: 18px; font-size: 14px; letter-spacing: 1px; }
+.busy .poster { cursor: not-allowed; filter: grayscale(.5); }

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+#b{position:fixed;left:50%;transform:translateX(-50%);bottom:12vh;display:flex;gap:1.6rem;white-space:nowrap;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .35rem 0 0;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#l{color:#c9b48f}
+</style></head><body><div id="b" class="hide"><span><kbd>Click</kbd><span id="v"></span></span><span><kbd>F</kbd><span id="a"></span></span><span id="l"></span></div>
+<script>
+const $=i=>document.getElementById(i)
+addEventListener('message',({data:d})=>{
+  $('b').classList.toggle('hide',!!d.off)
+  if(!d.off){$('v').textContent=d.verb;$('a').textContent=d.away;$('l').textContent=d.left+' left'}
+})
+</script></body></html>

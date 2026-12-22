@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+.box{position:fixed;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .35rem 0 0;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#ask{left:50%;transform:translateX(-50%);bottom:24vh;white-space:nowrap}
+#job{right:2vw;top:44vh;width:16rem}
+#job h3{margin:0 0 .3rem;font-size:1rem;color:#f3d48f}
+#job small{display:block;font-size:.9rem;color:#c9b48f;line-height:1.5}
+</style></head><body><div id="ask" class="box hide"></div>
+<div id="job" class="box hide"><h3 id="t"></h3><div id="w"></div><small id="n"></small><small id="m"></small></div>
+<script>
+const $=i=>document.getElementById(i)
+addEventListener('message',({data:d})=>{
+  $('ask').classList.toggle('hide',!d.ask);if(d.ask)$('ask').innerHTML=d.ask
+  const b=d.box;$('job').classList.toggle('hide',!b)
+  if(b){$('t').textContent=b.title;$('w').textContent=b.what;$('n').textContent=b.note||'';$('m').textContent=b.more||''}
+})
+</script></body></html>

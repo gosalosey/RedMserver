@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+#work{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);width:22rem;text-align:center;padding:.8rem 1.1rem .7rem;border-radius:.5rem;background:rgba(27,18,12,.82);border:1px solid rgba(215,165,83,.35)}
+#name{font:600 1.25rem Georgia,serif}
+#bar{height:.55rem;margin:.5rem 0 .65rem;border-radius:1rem;background:rgba(255,236,200,.16);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8702a,#f0c373);transition:width .2s}
+#time{position:relative;height:.7rem;border-radius:.2rem;background:rgba(0,0,0,.5)}
+#zone{position:absolute;right:0;top:0;bottom:0;width:30%;background:#9cbf72;border-radius:0 .2rem .2rem 0;opacity:.75}
+#mark{position:absolute;top:-.2rem;bottom:-.2rem;width:.22rem;margin-left:-.11rem;background:#fff;border-radius:.1rem;left:0}
+#tip{margin-top:.5rem;font-size:.92rem;color:#c9b48f}
+#work.clean{border-color:#9cbf72;box-shadow:0 0 1.2rem rgba(156,191,114,.45)}
+#work.clean #tip{color:#b9dc8e}
+#got{position:fixed;left:50%;bottom:24vh;transform:translateX(-50%);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;width:50rem}
+#got span{padding:.4rem .9rem;border-radius:.4rem;background:rgba(27,18,12,.88);border:1px solid #d7a553;font-size:1.1rem}
+#got b{color:#f3d48f;margin-right:.35rem}
+#aim{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);text-align:center;padding:.6rem 1.2rem;border-radius:.45rem;background:rgba(27,18,12,.82);border:1px solid rgba(215,165,83,.45)}
+#aim b{display:block;font:600 1.25rem Georgia,serif}
+#aim.no span{color:#c9b48f}#aim.no{border-color:rgba(255,255,255,.15)}
+#aim em{display:block;font:italic .9rem Georgia,serif;color:#d9bd86;margin-top:.25rem}#aim em:empty{display:none}
+#got .gem{border-color:#9fe3f0;box-shadow:0 0 1rem rgba(159,227,240,.55)}
+#hint{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);padding:.4rem .9rem;border-radius:.35rem;background:rgba(27,18,12,.7)}
+</style></head><body>
+<div id="work" class="hide"><div id="name"></div><div id="bar"><i></i></div><div id="time"><div id="zone"></div><div id="mark"></div></div><div id="tip"></div></div>
+<div id="aim" class="hide"><b></b><span></span><em></em></div><div id="got"></div><div id="hint" class="hide"></div>
+<script>
+'use strict';
+const $ = i => document.getElementById(i), TIP = 'Click in the green for a clean strike. Walk away to stop.';
+let anim, gotT, hintT, ctx;
+const left = (l, n) => { $('bar').firstChild.style.width = 100 * (1 - Math.max(0, l) / n) + '%'; };
+function thud(kind, vol) {                       // a chop in wood or a ring on stone, made here: no sound files
+  if (!vol) return;
+  ctx = ctx || new AudioContext();
+  const t = ctx.currentTime, out = ctx.createGain(), rock = kind === 'rock';
+  out.gain.value = vol; out.connect(ctx.destination);
+  const b = ctx.createBuffer(1, ctx.sampleRate * (rock ? .07 : .11), ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const n = ctx.createBufferSource(), f = ctx.createBiquadFilter();
+  n.buffer = b; f.type = 'bandpass'; f.frequency.value = rock ? 3200 : 900; f.Q.value = .8;
+  n.connect(f); f.connect(out); n.start(t);
+  const tone = (hz, end, dur, g, type) => {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(end, t + dur);
+    a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(a); a.connect(out); o.start(t); o.stop(t + dur);
+  };
+  const r = .95 + Math.random() * .1;
+  if (rock) { tone(2350 * r, 2250 * r, .22, .16); tone(3710 * r, 3600 * r, .14, .08); tone(170, 90, .07, .5); }
+  else { tone(190 * r, 70, .13, .9); tone(420 * r, 240, .05, .35, 'triangle'); }
+}
+const on = {
+  aim(m) {
+    const a = $('aim'); a.classList.toggle('hide', !m.text); a.classList.toggle('no', !m.free);
+    if (m.text) { $('hint').classList.add('hide'); a.children[0].textContent = m.name; a.children[1].textContent = (m.free ? 'Left click to ' + m.text.toLowerCase() : m.text); a.children[2].textContent = m.glint || ''; }
+  },
+  hint(m) { $('hint').textContent = m.text; $('hint').classList.remove('hide'); clearTimeout(hintT); hintT = setTimeout(() => $('hint').classList.add('hide'), 4000); },
+  work(m) { $('hint').classList.add('hide'); $('aim').classList.add('hide'); $('name').textContent = m.verb + ': ' + m.name; $('tip').textContent = TIP; left(m.left, m.need); $('work').classList.remove('hide', 'clean'); },
+  left(m) { left(m.left, m.need); },
+  swing(m) {
+    if (anim) anim.cancel();
+    const end = m.ms + m.window;
+    $('zone').style.width = 100 * Math.min(.7, 2 * m.window / end) + '%';
+    $('work').classList.remove('clean'); $('tip').textContent = TIP;
+    anim = $('mark').animate([{ left: '0%' }, { left: '100%' }], { duration: end, fill: 'forwards' }); anim.currentTime = m.at || 0;
+  },
+  hit(m) { thud(m.kind, m.volume); },
+  clean() { $('work').classList.add('clean'); $('tip').textContent = 'Clean strike!'; },
+  done(m) {
+    left(0, 1); setTimeout(() => $('work').classList.add('hide'), 500);
+    $('got').innerHTML = '';
+    for (const [l, n] of Array.isArray(m.got) ? m.got : []) { const s = document.createElement('span'), b = document.createElement('b'); b.textContent = '+' + n; if (l === 'Diamond' || l === 'Emerald') s.className = 'gem'; s.append(b, l); $('got').append(s); }
+    clearTimeout(gotT); gotT = setTimeout(() => { $('got').innerHTML = ''; }, 4500);
+  },
+  rest() { $('work').classList.add('hide'); },
+  off() { $('aim').classList.add('hide'); $('work').classList.add('hide'); $('hint').classList.add('hide'); },
+};
+addEventListener('message', ({ data: m }) => { if (m && on[m.action]) on[m.action](m); });
+</script></body></html>

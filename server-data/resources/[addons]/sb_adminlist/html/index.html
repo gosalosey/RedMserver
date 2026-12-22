@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;font-family:Georgia,serif;color:#f1e4cb;user-select:none}
+.hidden{display:none!important}
+#win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1060px,92vw);height:min(760px,86vh);display:flex;flex-direction:column;background:#1b120c;border:1px solid #8a6a37;border-radius:8px;padding:18px 20px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}h1{font-size:24px;margin:0;color:#e6bf74;font-weight:normal}
+input{background:#2b1e14;border:1px solid #6b5230;border-radius:5px;color:#fff3da;font:17px Georgia,serif;padding:9px 12px;outline:none}input:focus{border-color:#e6bf74}
+#q{flex:1}button{background:#3a291b;border:1px solid #6b5230;border-radius:5px;color:#f1e4cb;font:16px Georgia,serif;padding:8px 14px;cursor:pointer}button:hover{background:#553c25}
+button.on,button.ok{background:#b98a3c;border-color:#e6bf74;color:#1b120c}button.ok:hover{background:#d3a24e}button:disabled{opacity:.5}
+#count{font-size:14px;color:#c3ad88;margin:0 0 8px}
+#grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));grid-auto-rows:146px;gap:8px;padding-right:6px}
+#grid::-webkit-scrollbar{width:10px}#grid::-webkit-scrollbar-thumb{background:#8a6a37;border-radius:5px}
+.it{background:#281b12;border:1px solid #46351f;border-radius:6px;padding:8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.it:hover{border-color:#e6bf74;background:#35251a}.it img{width:60px;height:60px;object-fit:contain}.it b{font-weight:normal;font-size:15px;line-height:1.15;margin-top:5px;max-height:35px;overflow:hidden}
+.it small{font:11px Consolas,monospace;color:#a8936f;margin-top:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+#box{width:370px;background:#21160e;border:1px solid #e6bf74;border-radius:8px;padding:20px;text-align:center}#box img{width:84px;height:84px;object-fit:contain}
+#box h2{margin:6px 0 2px;font-size:21px;font-weight:normal;color:#e6bf74}#box small{font:12px Consolas,monospace;color:#a8936f}
+#n{width:130px;text-align:center;font-size:24px}.row{display:flex;justify-content:center;gap:8px;margin-top:14px}.row button{min-width:52px}
+#msg{min-height:22px;margin-top:12px;font-size:15px}.good{color:#a9d77f}.bad{color:#f09a7c}
+</style></head><body>
+<div id="win" class="hidden"><header><h1>Item List</h1><input id="q" placeholder="Type to search, like wood or revolver" spellcheck="false"><button data-tab="all" class="on">All</button><button data-tab="items">Items</button><button data-tab="weapons">Weapons</button><button id="x">Close</button></header>
+<p id="count"></p><div id="grid"></div></div>
+<div id="ask" class="hidden"><div id="box"><img id="pic" alt=""><h2 id="name"></h2><small id="code"></small>
+<div class="row"><button data-step="-1">&minus;</button><input id="n" type="text" inputmode="numeric" maxlength="4"><button data-step="1">+</button></div>
+<div class="row" id="quick"></div><div id="msg"></div><div class="row"><button id="back">Back</button><button id="give" class="ok">OK</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id),IMG='https://cfx-nui-vorp_inventory/html/img/items/'
+const res=typeof GetParentResourceName==='function'?GetParentResourceName():'sb_adminlist'
+const post=(n,d={})=>fetch(`https://${res}/${n}`,{method:'POST',body:JSON.stringify(d)}).catch(()=>{})
+let list=[],tab='all',pick=null,maxI=1000,maxW=5,wait=null
+const picture=(img,i)=>{img.style.visibility='visible';img.onerror=()=>{img.onerror=null;img.style.visibility='hidden'};img.src=(window.IMGBASE||IMG)+encodeURIComponent(i.n)+'.png'}
+function draw(){
+  const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean)
+  const show=list.filter(i=>(tab==='all'||(tab==='weapons')===!!i.w)&&w.every(t=>i.s.includes(t)))
+  $('count').textContent=show.length?`${show.length} found. Click one to give it to yourself.`:'Nothing found. Try a shorter word.'
+  const f=document.createDocumentFragment()
+  for(const i of show){const d=document.createElement('div');d.className='it';const im=document.createElement('img');im.loading='lazy';im.alt='';picture(im,i)
+    const b=document.createElement('b');b.textContent=i.l;const s=document.createElement('small');s.textContent=i.n;d.append(im,b,s);d.onclick=()=>ask(i);f.append(d)}
+  $('grid').replaceChildren(f);$('grid').scrollTop=0
+}
+const top_=()=>pick&&pick.w?maxW:maxI
+const say=(t,c)=>{$('msg').textContent=t||'';$('msg').className=c||''}
+function ask(i){pick=i;picture($('pic'),i);$('name').textContent=i.l;$('code').textContent=i.n;$('n').value=1;say()
+  $('quick').replaceChildren(...(i.w?[1,2]:[1,5,10,50,100]).map(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('n').value=n;say()};return b}))
+  $('ask').classList.remove('hidden');$('n').focus();$('n').select()}
+function back(){clearTimeout(wait);$('give').disabled=false;pick=null;$('ask').classList.add('hidden');$('q').focus()}
+function give(){
+  if(!pick||$('give').disabled)return
+  const t=$('n').value.trim(),n=/^\d+$/.test(t)?+t:0
+  if(n<1||n>top_())return say(`Choose a number from 1 to ${top_()}.`,'bad')
+  $('give').disabled=true;say('Giving...');wait=setTimeout(()=>{$('give').disabled=false;say('No answer from the server. Check your satchel before trying again.','bad')},6000)
+  post('give',{name:pick.n,n,weapon:!!pick.w})
+}
+function shut(){pick=null;clearTimeout(wait);$('give').disabled=false;$('ask').classList.add('hidden');$('win').classList.add('hidden');$('grid').replaceChildren()}
+$('q').oninput=draw;$('x').onclick=()=>{shut();post('close')};$('back').onclick=back;$('give').onclick=give
+$('n').oninput=()=>{$('n').value=$('n').value.replace(/\D/g,'');say()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(o=>o.classList.toggle('on',o===b));draw()})
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{$('n').value=Math.max(1,Math.min(top_(),(+$('n').value||0)+ +b.dataset.step));say()})
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(pick)back();else{shut();post('close')}}else if(e.key==='Enter'&&pick){e.preventDefault();give()}})
+addEventListener('message',({data:d})=>{
+  if(d.action==='open'){list=d.list;maxI=d.maxItems;maxW=d.maxWeapons;for(const i of list)i.s=(i.l+' '+i.n).toLowerCase();$('ask').classList.add('hidden');pick=null;$('win').classList.remove('hidden');$('q').value='';draw();$('q').focus()}
+  else if(d.action==='close')shut()
+  else if(d.action==='answer'&&pick){clearTimeout(wait);$('give').disabled=false;say(d.msg,d.ok?'good':'bad')}
+})
+</script></body></html>

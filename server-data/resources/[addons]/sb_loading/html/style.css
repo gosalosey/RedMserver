@@ -1,0 +1,43 @@
+@font-face { font-family: "Rye"; src: url("fonts/Rye-Regular.ttf"); }
+@font-face { font-family: "Fell"; src: url("fonts/IMFeENrm28P.ttf"); }
+@font-face { font-family: "Fell"; font-style: italic; src: url("fonts/IMFeENit28P.ttf"); }
+/* plain, easy to read digits */
+@font-face { font-family: "Fell"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); unicode-range: U+30-39; }
+
+:root { --bone: #eee3cd; --rust: #c8743c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0806; color: var(--bone); font-family: "Fell", Georgia, serif; font-size: clamp(13px, 1.85vh, 34px); }
+
+#reel, #haze, #shade, #dust, #grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#reel div { position: absolute; inset: 0; background-size: cover; opacity: 0; transition: opacity 2.6s ease-in-out; will-change: transform, opacity; }
+#reel div.on { opacity: 1; }
+@keyframes zin { from { transform: scale(1.02); } to { transform: scale(1.15); } }
+@keyframes zout { from { transform: scale(1.15); } to { transform: scale(1.02); } }
+
+/* slow dust drifting along the ground */
+#haze { inset: auto -60% 0 -60%; width: auto; height: 55%; opacity: .34; mix-blend-mode: screen;
+  background: radial-gradient(30% 48% at 18% 78%, #a87a4c, transparent), radial-gradient(26% 40% at 46% 88%, #8f6840, transparent), radial-gradient(34% 46% at 78% 80%, #a1744a, transparent);
+  animation: haze 46s ease-in-out infinite alternate; }
+@keyframes haze { from { transform: translateX(-14%); } to { transform: translateX(14%) scaleY(1.2); } }
+#shade { background:
+  linear-gradient(to top, rgba(10,6,4,.9) 0, rgba(10,6,4,.42) 17%, transparent 46%),
+  radial-gradient(78% 74% at 8% 100%, rgba(10,6,4,.86) 20%, rgba(10,6,4,.5) 58%, transparent 100%),
+  radial-gradient(120% 110% at 55% 42%, transparent 48%, rgba(8,4,2,.72)); }
+#grain { opacity: .13; mix-blend-mode: overlay; }
+
+main { position: absolute; left: 5.5vw; right: 5.5vw; bottom: 6.4vh; }
+h1 { font-family: "Rye", Georgia, serif; font-weight: 400; font-size: min(8vh, 5.6vw); line-height: 1.02; text-shadow: 0 .03em .12em rgba(0,0,0,.75), 0 0 .6em rgba(0,0,0,.45); }
+#bottom { color: var(--rust); }
+#tagline { font-style: italic; font-size: 1.75em; margin-top: 1vh; text-shadow: 0 1px 8px #000; }
+#tip { font-size: 1.35em; line-height: 1.35; margin: 4.2vh 0 1.5vh; color: #d9caae; transition: opacity .6s; text-shadow: 0 1px 6px #000; }
+.row { display: flex; align-items: center; gap: 1.2em; }
+.track { flex: 1; height: 3px; background: rgba(238,227,205,.22); }
+#fill { height: 100%; width: 0; background: var(--rust); transition: width .5s ease-out; }
+#pct { font-size: 1.25em; min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+
+#credit { position: absolute; left: 5.5vw; bottom: 2.4vh; font-size: .92em; color: rgba(238,227,205,.62); }
+#corner { position: absolute; right: 5.5vw; top: 4vh; display: flex; align-items: center; gap: 1.4em; font-size: 1.1em; text-shadow: 0 1px 6px #000; }
+button { font: inherit; color: var(--bone); background: rgba(12,8,6,.5); border: 1px solid rgba(238,227,205,.4); padding: .35em .9em; cursor: pointer; }
+button:hover { background: rgba(12,8,6,.85); }
+button:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #haze, #reel div { animation: none !important; } #dust { display: none; } }

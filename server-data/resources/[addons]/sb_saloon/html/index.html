@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+#aim{position:fixed;left:50%;bottom:17vh;transform:translateX(-50%);text-align:center;padding:.7rem 1.4rem;border-radius:.45rem;background:rgba(27,18,12,.84);border:1px solid rgba(215,165,83,.45);white-space:nowrap}
+#aim b{display:block;font:600 1.3rem Georgia,serif;margin-bottom:.3rem}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .3rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1.05rem 'Segoe UI',sans-serif}
+#aim small{display:block;margin-top:.35rem;color:#c9b48f;font-size:.85rem}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;transition:height .7s}
+#top{top:0}#bot{bottom:0}.on .bar{height:11vh}
+#line{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;font:italic 1.5rem Georgia,serif;text-shadow:0 0 .5rem #000,0 0 .2rem #000;opacity:0;transition:opacity .5s;white-space:nowrap}
+#line b{display:block;font:600 1rem Georgia,serif;color:#e0b872}
+#line i{display:block;font:600 1.1rem 'Segoe UI',sans-serif;color:#e6a08a;margin-top:.3rem}
+#offer{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);text-align:center;padding:.8rem 1.5rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);white-space:nowrap}
+#offer b{display:block;font:600 1.1rem Georgia,serif;color:#e0b872}#offer p{margin:.3rem 0 .6rem;font:italic 1.45rem Georgia,serif}
+#offer span{margin:0 .8rem}
+#card{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:italic 2.6rem Georgia,serif;opacity:0;transition:opacity .8s}
+.show{opacity:1!important}
+</style></head><body>
+<div class="bar" id="top"></div><div class="bar" id="bot"></div>
+<div id="aim" class="hide"><b></b><span></span><small>Type /saloonscene to show or skip the scene</small></div>
+<div id="offer" class="hide"><b></b><p></p><span></span><span></span></div>
+<div id="line"><b></b><span></span><i></i></div><div id="card"></div>
+<script>
+'use strict';
+const $ = i => document.getElementById(i); let t;
+const on = {
+  aim(m) {
+    $('aim').classList.toggle('hide', !m.name); if (!m.name) return;
+    $('aim').children[0].textContent = m.name;
+    const s = $('aim').children[1], k = document.createElement('kbd'); k.textContent = 'G';
+    s.replaceChildren('Press', k, (m.up ? 'to go upstairs with her' : 'to go in the back with her') + '  ·  $' + m.price);
+  },
+  offer(m) {
+    $('offer').classList.toggle('hide', !m.text); if (!m.text) return;
+    const c = $('offer').children; c[0].textContent = m.name; c[1].textContent = m.text;
+    const y = document.createElement('kbd'), n = document.createElement('kbd'); y.textContent = 'Y'; n.textContent = 'N';
+    c[2].replaceChildren(y, (m.up ? 'Lead the way upstairs' : 'Lead the way') + '  ·  $' + m.price); c[3].replaceChildren(n, 'Not tonight');
+    $('line').classList.remove('show');
+  },
+  bars(m) { document.body.classList.toggle('on', !!m.on); },
+  line(m) {
+    const l = $('line').children; l[0].textContent = m.who || ''; l[1].textContent = m.text; l[2].textContent = m.paid ? '-$' + m.paid : '';
+    $('line').classList.add('show'); clearTimeout(t); t = setTimeout(() => $('line').classList.remove('show'), 4500);
+  },
+  card(m) { if (m.text) { $('line').classList.remove('show'); $('card').textContent = m.text; } $('card').classList.toggle('show', !!m.text); },
+};
+addEventListener('message', ({ data: m }) => { if (m && on[m.action]) on[m.action](m); });
+</script></body></html>

@@ -1,0 +1,10 @@
+Extra inventory icons added 2026-12-15 (html/img/items). Some were resized, recoloured or combined.
+
+- PW-RedM-core-team/VORP_images (GitHub) - GPL-3.0
+- CptNoHand/redm_images (GitHub) - GPL-3.0
+- RexShack/redm-images (GitHub) - GPL-3.0
+- SwisserDev/redm-icons-photoreal (GitHub) - CC0
+- game-icons.net, by Lorc, Delapouite and contributors - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Themaingoaliscyber "VALENTINE REDM SR" (GitHub) - no licence stated; a few food icons (bacon, candy)
+- Bait and lure icons from vorp_fishing
+- A few simple shapes were drawn for this server.

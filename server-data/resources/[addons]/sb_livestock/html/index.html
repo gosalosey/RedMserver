@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none}
+#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:15vh;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem;white-space:nowrap;display:none;pointer-events:none}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#menu{position:fixed;right:6vw;top:50%;transform:translateY(-50%);width:24rem;padding:1rem 1.2rem;border-radius:.6rem;background:rgba(27,18,12,.93);border:1px solid rgba(215,165,83,.5);display:none}
+h2{margin:0 0 .2rem;font-size:1.4rem;color:#e6bf74}
+.sub{font-size:.85rem;opacity:.75;margin-bottom:.8rem}
+.row{display:flex;align-items:center;justify-content:space-between;padding:.45rem .6rem;margin:.25rem 0;border-radius:.35rem;background:rgba(255,255,255,.05)}
+.row b{font-size:1.05rem}.row small{display:block;opacity:.7;font-size:.8rem}
+button{font:600 .95rem 'Segoe UI',sans-serif;border:0;border-radius:.3rem;padding:.35rem .8rem;background:#d7a553;color:#24170d;cursor:pointer}
+button:hover{background:#efc06b}
+#box{position:fixed;left:57%;top:46%;padding:.6rem 1rem;border-radius:.45rem;background:rgba(27,18,12,.88);border:1px solid rgba(215,165,83,.5);display:none;pointer-events:none;min-width:12rem}
+#box h3{margin:0 0 .35rem;font-size:1.1rem;color:#e6bf74}#box div{margin:.25rem 0;font-size:1rem}
+#close{margin-top:.7rem;width:100%;background:rgba(255,255,255,.12);color:#f1e4cb}
+</style></head><body><div id="ask"></div><div id="box"></div>
+<div id="menu"><h2>Livestock Dealer</h2><div class="sub">Animals follow you home on a lead. Hold right-click on one for orders.</div><div id="list"></div><button id="close">Close (Esc)</button></div>
+<script>
+const a = document.getElementById('ask'), menu = document.getElementById('menu'), list = document.getElementById('list');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const post = (n, d) => fetch(`https://${GetParentResourceName()}/${n}`, { method: 'POST', body: JSON.stringify(d || {}) });
+function close() { menu.style.display = 'none'; post('close'); }
+document.getElementById('close').onclick = close;
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.style.display === 'block') close(); });
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (d.action === 'ask') {
+    if (!d.text) { a.style.display = 'none'; return; }
+    a.innerHTML = (d.key ? '<kbd>' + esc(d.key) + '</kbd>' : '') + esc(d.text);
+    a.style.display = 'block';
+  } else if (d.action === 'box') {
+    const b = document.getElementById('box');
+    if (!d.rows) { b.style.display = 'none'; return; }
+    b.innerHTML = '<h3>' + esc(d.title) + '</h3>' + d.rows.map(r => '<div><kbd>' + esc(r[0]) + '</kbd>' + esc(r[1]) + '</div>').join('');
+    b.style.display = 'block';
+  } else if (d.action === 'menu') {
+    list.innerHTML = d.list.map(x => `<div class="row"><div><b>${esc(x.label)}</b><small>${esc(x.gives)}</small></div><button data-k="${esc(x.key)}">Buy $${x.price}</button></div>`).join('');
+    list.querySelectorAll('button').forEach(b => b.onclick = () => post('buy', { key: b.dataset.k }));
+    menu.style.display = 'block';
+  }
+});
+</script></body></html>

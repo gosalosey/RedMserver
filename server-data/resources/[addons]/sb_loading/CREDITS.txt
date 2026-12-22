@@ -1,0 +1,19 @@
+MUSIC
+"Smoking Gun" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 - https://creativecommons.org/licenses/by/4.0/
+Converted from MP3 to OGG. The credit shown on the loading screen is a condition of the licence.
+
+PHOTOGRAPHS (all from Wikimedia Commons; colours adjusted, some cropped or mirrored)
+rider-storm   Bob Wick, Bureau of Land Management - public domain
+ridge         Bureau of Land Management (mypubliclands) - public domain
+horses        BLM Idaho - public domain
+ghost-town    Bodie, California. Carol M. Highsmith, Library of Congress - public domain
+bodie         Bodie, California. Carol M. Highsmith, Library of Congress - public domain
+cowboys-1887  "Roping gray wolf", John C. H. Grabill, Library of Congress - public domain
+lantern       Priscilla Du Preez - CC0
+dust          "The Cattle Herders", Tobias Keller - CC0
+valley        Robert Murray - CC0
+butte         "Fog Valley", Romain Guy - CC0
+
+FONTS
+Rye and IM Fell English - SIL Open Font License (texts in the fonts folder)

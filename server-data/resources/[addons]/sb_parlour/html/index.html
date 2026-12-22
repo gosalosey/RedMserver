@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.hide{display:none!important}
+.box{position:fixed;left:50%;transform:translateX(-50%);text-align:center;padding:.6rem 1.2rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.1rem;white-space:nowrap}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin:0 .3rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1.05rem 'Segoe UI',sans-serif;text-align:center}
+#aim{bottom:19vh}
+#piano,#knife{bottom:5vh}
+h3{margin:0 0 .5rem;font-size:1.1rem;color:#f3d48f}
+.row{display:flex;gap:1rem;justify-content:center;margin:.45rem 0}
+.row span{padding:.15rem .5rem;border-radius:.3rem}.row .on{background:rgba(215,165,83,.3)}
+#keys{gap:.2rem}#keys b{width:2.1rem;height:3rem;border-radius:0 0 .3rem .3rem;background:#f4ead6;color:#3a281a;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.25rem;box-sizing:border-box}
+#keys .down{background:#d7a553}
+small{font-size:.92rem;color:#c9b48f;line-height:1.6}
+#stake{font-size:1.2rem}#stake b{display:inline-block;min-width:8rem;color:#f3d48f}
+#play{left:auto;right:6vw;transform:none;bottom:30vh;min-width:13rem}
+#ring i{position:absolute;right:-2.6rem;top:50%;transform:translateY(-50%);font:700 1.6rem 'Segoe UI',sans-serif;opacity:.5}
+#say{height:1.5rem;font-weight:700;color:#f3d48f}#say.bad{color:#e0705c}
+#ring{width:7rem;height:7rem;margin:.4rem auto;position:relative}
+#ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ring circle{fill:none;stroke-width:8}#ring .bg{stroke:rgba(255,236,200,.16)}#ring .fg{stroke:#f0c373;stroke-dasharray:264}
+#ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.1rem}
+#ring.good b{color:#9fd08a}#ring.bad b{color:#e0705c}
+#ring.bad .fg,#ring.good .fg{stroke:transparent}
+.cut{display:inline-block;width:.8rem;height:.8rem;margin:0 .2rem;border-radius:50%;border:1px solid #e0705c}.cut.on{background:#c9412f}
+</style></head><body>
+<div id="aim" class="box hide"></div>
+<div id="piano" class="box hide"><h3>Piano</h3><div id="tunes" class="row hide"></div><div id="keys" class="row hide"></div><small>Folks in a saloon may tip the piano player &nbsp;·&nbsp;<kbd>G</kbd>stand up</small></div>
+<div id="knife" class="box hide"><h3>Five Finger Fillet</h3><div id="stake"><kbd>Q</kbd><b></b><kbd>E</kbd></div><div id="levels" class="row"></div><small>The knife keeps its own beat. Hit each key before the point lands, right as it lands is best.<br>The small letter is the next one. Three cuts and you lose your bet.<br><span id="best"></span><kbd>G</kbd>stand up</small></div>
+<div id="play" class="box hide"><div id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><b></b><i></i></div><div id="say"></div><div id="cuts"></div><small id="far"></small></div>
+<script src="piano.js"></script>
+<script>
+'use strict';
+const $ = i => document.getElementById(i), show = (i, v) => $(i).classList.toggle('hide', !v);
+let ac, out, ring; const going = new Map();
+function audio() {
+  if (!ac) { ac = new AudioContext(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function halt(who) { const g = going.get(who); if (!g) return; clearInterval(g.timer); g.bus.gain.setTargetAtTime(0, ac.currentTime, .08); setTimeout(() => g.bus.disconnect(), 700); going.delete(who); }
+function start(who, tune, since, gain) {
+  halt(who); if (!TUNES[tune - 1]) return;
+  const a = audio(), s = score(TUNES[tune - 1]), bus = a.createGain(), loop = s.total + 1.2, into = since % loop;
+  bus.gain.value = gain; bus.connect(out);
+  let t0 = a.currentTime + .12 - into, i = s.notes.findIndex(n => n[0] >= into);
+  if (i < 0) { i = 0; t0 += loop; }
+  const g = { bus, gain };
+  const feed = () => {
+    while (t0 + s.notes[i][0] < a.currentTime + .6) {
+      const n = s.notes[i], w = t0 + n[0];
+      if (w > a.currentTime - .05 && g.gain > .004) strike(a, bus, Math.max(w, a.currentTime), n[1], n[2], n[3]);
+      if (++i >= s.notes.length) { i = 0; t0 += loop; }
+    }
+  };
+  g.timer = setInterval(feed, 150); going.set(who, g); feed();
+}
+const C = [60, 62, 64, 65, 67, 69, 71, 72], LET = 'QWERTYUI';
+$('keys').innerHTML = [...LET].map(c => `<b>${c}</b>`).join('');
+const list = (id, names) => { $(id).textContent = ''; names.forEach((n, i) => { const s = document.createElement('span'), k = document.createElement('kbd'); k.textContent = i + 1; s.append(k, n); $(id).append(s); }); };
+const cash = v => '$' + Number(v).toFixed(2);
+const on = {
+  aim(m) { show('aim', m.kind); if (m.kind) $('aim').innerHTML = 'Press<kbd>G</kbd>to play ' + (m.kind === 'piano' ? 'the piano' : 'Five Finger Fillet'); },
+  piano(m) { show('piano', m.tunes); if (m.tunes) list('tunes', m.tunes); },
+  now(m) { [...$('tunes').children].forEach((s, i) => s.classList.toggle('on', i + 1 === m.tune)); },
+  key(m) { const k = $('keys').children[m.key - 1]; k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 160); },
+  note(m) { const a = audio(), g = a.createGain(); g.gain.value = m.gain; g.connect(out); strike(a, g, a.currentTime, C[m.key - 1], 1, .6); setTimeout(() => g.disconnect(), 3500); },
+  start(m) { start(m.who, m.tune, m.since, m.gain); },
+  halt(m) { halt(m.who); },
+  gain(m) { const g = going.get(m.who); if (g) { g.gain = m.gain; g.bus.gain.setTargetAtTime(m.gain, ac.currentTime, .12); } },
+  bet(m) { $('stake').querySelector('b').textContent = m.bet ? `Bet $${m.bet}` : 'Just for fun'; },
+  knife(m) { show('knife', m.levels); show('play', false); if (m.levels) { list('levels', m.levels); on.bet(m); $('best').textContent = m.best ? 'Your best win: ' + m.best + ' stabs. ' : ''; } },
+  count(m) { show('knife', false); show('play', true); $('ring').className = ''; if (ring) ring.cancel(); $('ring').querySelector('b').textContent = m.n; $('cuts').textContent = ''; $('say').textContent = ''; $('ring').querySelector('i').textContent = ''; $('far').textContent = 'Hand on the table...'; },
+  ask(m) {
+    $('ring').className = ''; $('ring').querySelector('b').textContent = m.key; $('ring').querySelector('i').textContent = m.next || '';
+    if (ring) ring.cancel();
+    ring = $('ring').querySelector('.fg').animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 264 }], { duration: m.ms, fill: 'forwards' });
+    $('cuts').innerHTML = Array.from({ length: m.max }, (_, i) => `<i class="cut${i < m.cuts ? ' on' : ''}"></i>`).join('');
+    $('far').textContent = `${m.done} of ${m.stabs}`;
+  },
+  hit(m) {
+    $('ring').className = m.good ? 'good' : 'bad';
+    $('say').className = m.good ? '' : 'bad';
+    $('say').textContent = !m.good ? (m.late ? 'Too slow!' : 'Wrong key!') : m.sharp ? (m.streak > 1 ? `Perfect x${m.streak}` : 'Perfect') : '';
+    if (!m.good) { $('ring').querySelector('i').textContent = ''; if (ring) ring.cancel(); [...$('cuts').children].forEach((c, i) => c.classList.toggle('on', i < m.cuts)); }
+  },
+  thunk(m) {
+    const a = audio(), g = a.createGain(), o = a.createOscillator(); o.frequency.setValueAtTime(m.cut ? 120 : 260, a.currentTime); o.frequency.exponentialRampToValueAtTime(60, a.currentTime + .07);
+    g.gain.setValueAtTime(.35, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .1); o.connect(g); g.connect(out); o.start(); o.stop(a.currentTime + .12);
+  },
+  over(m) {
+    $('say').textContent = ''; $('ring').querySelector('i').textContent = '';
+    $('ring').className = m.won ? 'good' : 'bad'; $('ring').querySelector('b').textContent = m.won ? '✓' : '✕'; $('cuts').textContent = '';
+    $('far').textContent = m.won ? (m.money > 0 ? `You won ${cash(m.money)} on top of your bet` : 'Every finger still on')
+      : `Out after ${m.done} of ${m.stabs}` + (m.money < 0 ? `. You lost ${cash(-m.money)}` : '');
+  },
+};
+addEventListener('message', ({ data: m }) => { if (m && on[m.action]) on[m.action](m); });
+</script></body></html>

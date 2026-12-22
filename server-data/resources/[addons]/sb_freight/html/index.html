@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.48vh,24px)}*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:#33230f;overflow:hidden;user-select:none}
+.hide{display:none!important}
+#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:24vh;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);color:#f1e4cb;font:1.05rem 'Segoe UI',sans-serif}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
+#page{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:46rem;max-width:94vw;max-height:92vh;overflow:auto;padding:2.4rem 3rem;background:#e9d9b6;border:1px solid #8d6d3c;box-shadow:inset 0 0 5rem rgba(120,80,30,.35),0 1rem 3rem rgba(0,0,0,.6)}
+#page header{text-align:center;border-bottom:2px solid #6d4d24;padding-bottom:.8rem}
+#num{font-size:1rem;color:#6d522b}h1{font-size:2.1rem;margin:.2rem 0 0;font-weight:normal}
+#text{font-size:1.22rem;line-height:1.6;margin:1.3rem 0 .4rem}#by{text-align:right;font-style:italic;margin:0 0 1.2rem}
+.g{display:flex;align-items:center;gap:.8rem;margin:.55rem 0;font-size:1.08rem}.g span{flex:1}.g b{min-width:4rem;text-align:right}
+.bar{width:11rem;height:.65rem;background:#cdb888;border:1px solid #8d6d3c}.bar i{display:block;height:100%;background:#6f8233}
+#prize{margin:1.2rem 0;font-size:1.1rem;line-height:1.5}
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem}footer small{font-size:1rem;color:#6d522b}
+button{font:1.1rem Georgia,serif;padding:.6rem 1.3rem;border:1px solid #6d4d24;background:#d8c192;color:#33230f;cursor:pointer}button:hover{background:#e5d1a5}
+#claim{background:#6b3a1c;color:#fbeed2}#claim:hover{background:#84491f}#claim:disabled{opacity:.6}
+</style></head><body><div id="ask" class="hide"><kbd>K</kbd>The Long Haul</div>
+<div id="page" class="hide"><header><div id="num"></div><h1 id="title"></h1></header><p id="text"></p><p id="by">Eliza Thorne, freight agent</p>
+<div id="goals"></div><div id="prize"></div><footer><small id="total"></small><div><button id="claim">Take the reward</button> <button id="x">Close</button></div></footer></div>
+<script>
+const $=i=>document.getElementById(i),res=typeof GetParentResourceName==='function'?GetParentResourceName():'sb_freight'
+const post=n=>fetch(`https://${res}/${n}`,{method:'POST',body:'{}'}).catch(()=>{})
+const shut=()=>{$('page').classList.add('hide');post('close')}
+$('x').onclick=shut
+$('claim').onclick=()=>{$('claim').disabled=true;setTimeout(()=>$('claim').disabled=false,3000);post('claim')}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('page').classList.contains('hide'))shut()})
+addEventListener('message',({data:d})=>{
+  if('ask'in d)$('ask').classList.toggle('hide',!d.ask)
+  if(!('page'in d))return
+  const p=d.page;$('page').classList.toggle('hide',!p);if(!p)return
+  $('num').textContent=p.number?`The Long Haul, chapter ${p.number} of ${p.of}`:'The Long Haul'
+  $('title').textContent=p.title;$('text').textContent=p.text
+  $('goals').replaceChildren(...p.goals.map(g=>{const r=document.createElement('div');r.className='g'
+    const s=document.createElement('span');s.textContent=g.text;const b=document.createElement('div');b.className='bar';const i=document.createElement('i');i.style.width=100*g.have/g.need+'%';b.append(i)
+    const n=document.createElement('b');n.textContent=`${g.have} / ${g.need}`;r.append(s,b,n);return r}))
+  $('prize').textContent='Reward: '+p.prize.join(', ')
+  $('total').textContent=`${p.total} ${p.total===1?'delivery':'deliveries'} so far`
+  $('claim').classList.toggle('hide',!p.done);$('claim').disabled=false;$('page').scrollTop=0
+})
+</script></body></html>
