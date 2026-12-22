@@ -328,7 +328,7 @@ local function tryHandIn()
     local reply = Core.Callback.TriggerAwait('sb_bounties:handIn')
     if type(reply) == "table" and reply.ok then
         local res = reply.data
-        Core.NotifySimpleTop("Bounty Collected", ("%s - %s - $%.2f"):format(res.name, res.alive and "Alive" or "Dead", res.amount), 6000)
+        Core.NotifySimpleTop("Bounty Collected", ("%s - %s - $%.2f"):format(res.name, res.alive and "Alive" or "Dead", res.amount) .. ((res.gold or 0) > 0 and (" + %.2f gold"):format(res.gold) or ""), 6000)
         cleanupMission(false)
         return true
     end
@@ -610,7 +610,7 @@ RegisterNetEvent('sb_bounties:client:where', function(x, y, z)
 end)
 RegisterNetEvent('sb_bounties:client:paid', function(res)
     if not Mission then return end
-    if res.amount > 0 then Core.NotifySimpleTop("Bounty Collected", ("%s - %s - your share: $%.2f"):format(res.name, res.alive and "Alive" or "Dead", res.amount), 6000)
+    if res.amount > 0 then Core.NotifySimpleTop("Bounty Collected", ("%s - %s - your share: $%.2f"):format(res.name, res.alive and "Alive" or "Dead", res.amount) .. ((res.gold or 0) > 0 and (" + %.2f gold"):format(res.gold) or ""), 6000)
     else Core.NotifySimpleTop("Bounty Collected", res.name .. " was handed in. You were too far from the sheriff to be paid.", 6000) end
     cleanupMission(false)
 end)

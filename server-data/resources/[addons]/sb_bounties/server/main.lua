@@ -70,6 +70,7 @@ local function makePoster(boardKey)
         tier = tier.label,
         reward = reward,
         deadReward = math.floor(reward * Config.DeadRewardFactor),
+        gold = tier.gold or 0,
         hideout = hideout,
         gang = gang,
         behaviour = behaviour,
@@ -350,16 +351,19 @@ Core.Callback.Register('sb_bounties:handIn', function(source, cb)
     end
     local total = (alive and c.poster.reward or c.poster.deadReward) * (1 + Config.Posse.bonusPerRider * (#paid - 1))
     local amount = #paid == 1 and math.floor(total) or math.floor(total / #paid * 100) / 100
+    local goldAll = (c.poster.gold or 0) * (alive and 1 or Config.DeadRewardFactor) * (1 + Config.Posse.bonusPerRider * (#paid - 1))
+    local gold = math.floor(goldAll / #paid * 100) / 100   -- each rider's share, in hundredths of a bar
     local name, got = c.poster.name, {}
     cleanupContract(source, true)                          -- first, so it can never be paid twice
     for _, s in ipairs(paid) do
         got[s] = true
         Core.getUser(s).getUsedCharacter.addCurrency(0, amount)
-        if s ~= source then TriggerClientEvent('sb_bounties:client:paid', s, { alive = alive, amount = amount, name = name }) end
+        if gold > 0 then Core.getUser(s).getUsedCharacter.addCurrency(1, gold) end
+        if s ~= source then TriggerClientEvent('sb_bounties:client:paid', s, { alive = alive, amount = amount, gold = gold, name = name }) end
     end
     for _, s in ipairs(all) do if not got[s] then TriggerClientEvent('sb_bounties:client:paid', s, { alive = alive, amount = 0, name = name }) end end
-    print(('[sb_bounties] %s (char %s) handed in %s %s for $%.2f each, %d paid'):format(GetPlayerName(source), tostring(char.charIdentifier), name, alive and "alive" or "dead", amount, #paid))
-    cb({ ok = true, data = { alive = alive, amount = amount, name = name } })
+    print(('[sb_bounties] %s (char %s) handed in %s %s for $%.2f and %.2f gold each, %d paid'):format(GetPlayerName(source), tostring(char.charIdentifier), name, alive and "alive" or "dead", amount, gold, #paid))
+    cb({ ok = true, data = { alive = alive, amount = amount, gold = gold, name = name } })
 end)
 
 -- give up / fail ----------------------------------------------------------

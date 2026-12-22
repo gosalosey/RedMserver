@@ -27,10 +27,12 @@ Config.Posse = {
 }
 
 -- reward ranges (cash). Gang size and behaviour push the price up.
+-- gold: a little gold on top (in gold bars, like the gold the bank keeps); dead pays DeadRewardFactor of it too,
+-- and a posse splits it like the cash.
 Config.Tiers = {
-    { label = "Petty",     min = 15,  max = 35,  gang = { 0, 0 }, weight = 40 },
-    { label = "Wanted",    min = 35,  max = 75,  gang = { 1, 2 }, weight = 40 },
-    { label = "Notorious", min = 75,  max = 160, gang = { 2, 4 }, weight = 20 },
+    { label = "Petty",     min = 15,  max = 35,  gold = 0.10, gang = { 0, 0 }, weight = 40 },
+    { label = "Wanted",    min = 35,  max = 75,  gold = 0.25, gang = { 1, 2 }, weight = 40 },
+    { label = "Notorious", min = 75,  max = 160, gold = 0.50, gang = { 2, 4 }, weight = 20 },
 }
 
 -- how a target reacts when they spot you (chance weights)
