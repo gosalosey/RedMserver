@@ -158,14 +158,18 @@ end)
 CreateThread(function()
     TriggerServerEvent('sb_shows:hello')
     openUp()
+    local tries = {}
     while true do
         local at = GetEntityCoords(PlayerPedId())
         for _, h in ipairs(Config.Houses) do
             local pos, head = sellerSpot(h)
             local d = #(at - pos)
             local p = sellers[h.id]
-            if d < 50.0 and not (p and DoesEntityExist(p)) then
+            if d < 50.0 and not (p and DoesEntityExist(p)) and (tries[h.id] or 0) < GetGameTimer() then
+                tries[h.id] = GetGameTimer() + 10000
                 local m = load(h.sellerModel)
+                if not m then print(('[sb_shows] ticket man model %s would not load, using a townsman'):format(h.sellerModel)) m = load('a_m_m_valtownfolk_01') or load('a_m_m_middlesdtownfolk_01') end
+                if not m then print('[sb_shows] no ticket man model would load at ' .. h.id) end
                 if m then
                     p = CreatePed(m, pos.x, pos.y, pos.z, head, false, false, false, false)
                     quietPed(p)
@@ -175,6 +179,7 @@ CreateThread(function()
                         TaskPlayAnim(p, 'script_shows@magic_lantern@ig1_ticket_collector', 'base_shopkeeper', 2.0, 2.0, -1, 1, 0.0, false, false, false, '', false)
                     end
                     sellers[h.id] = p
+                    print(('[sb_shows] ticket man at %s: ped %s exists=%s at %.1f %.1f %.1f'):format(h.id, tostring(p), tostring(DoesEntityExist(p)), pos.x, pos.y, pos.z))
                 end
             elseif d > 70.0 and p then
                 if DoesEntityExist(p) then DeletePed(p) end
