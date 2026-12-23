@@ -34,7 +34,7 @@ Config.Houses = {
     },
     {
         id = 'blackwater', kind = 'film', name = 'Imperial Theatre', town = 'Blackwater', price = 0.50,
-        seller = vector4(-789.0, -1362.1, 43.85, 90.0), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(-787.6786, -1360.8623, 43.8722, 177.2614), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-777.5, -1362.5, 43.5), reach = 9.0,
         screen = 'script_rt_bla_theater', draw = { 0.5, 0.5, 0.66, 0.46 },
         projector = vector4(-772.29, -1362.65, 45.32, 90.0),
@@ -51,7 +51,7 @@ Config.Houses = {
     },
     {
         id = 'saintdenis_raleur', kind = 'stage', name = 'Théâtre Râleur', town = 'Saint Denis', price = 1.00,
-        seller = vector4(2540.0, -1281.0, 49.22, 42.0), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(2541.0332, -1281.4014, 49.2680, 41.9285), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(2546.4, -1299.5, 48.5), reach = 11.0,
         stage = vector4(2546.41, -1303.55, 46.9, 40.0),   -- the stage scene's own origin and turn, from the game's cancan show
         curtain = 's_theatercurtain01x',
