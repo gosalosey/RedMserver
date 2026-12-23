@@ -28,7 +28,7 @@ Config.Houses = {
         id = 'valentine', kind = 'film', name = "J.J. Riggins' Magic Lantern Show", town = 'Valentine', price = 0.50,
         seller = vector4(-356.159, 706.614, 116.965, 303.37), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-348.45, 697.24, 118.46), reach = 5.5,
-        screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.5, 1.0, 1.0 }, shift = { 0.25, -0.7 },   -- shift = { toward the seats, up } in metres
+        screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.51, 1.0, 0.76 }, shift = { 0.25, -0.7 },   -- shift = { toward the seats, up } in metres
         projector = vector4(-346.89737, 692.44116, 119.3474, 18.68),
         doors = {},
     },
@@ -36,7 +36,7 @@ Config.Houses = {
         id = 'blackwater', kind = 'film', name = 'Imperial Theatre', town = 'Blackwater', price = 0.50,
         seller = vector4(-787.6786, -1360.8623, 43.8722, 177.2614), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-777.5, -1362.5, 43.5), reach = 9.0,
-        screen = 'script_rt_bla_theater', draw = { 0.5, 0.5, 0.66, 0.46 },
+        screen = 'script_rt_bla_theater', draw = { 0.5, 0.5, 1.0, 0.69 },
         projector = vector4(-772.29, -1362.65, 45.32, 90.0),
         doors = { 1373799284, 1735175816, 1225606581, 3126765654 },
     },

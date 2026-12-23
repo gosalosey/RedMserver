@@ -132,6 +132,10 @@ local function startStage(h)
     local st = h.stage
     local c = GetClosestObjectOfType(st.x, st.y, st.z, 20.0, joaat(h.curtain), false, false, false)
     if c and c ~= 0 then SetEntityVisible(c, false); s.curtain = c end                 -- the curtain is raised (on your screen)
+    for _, name in ipairs({ h.curtain, 'p_new_theater_curtain' }) do                    -- and the map's own curtain is hidden too
+        N(0x069848B3FB3C4426, st.x, st.y, st.z, 15.0, joaat(name), true)                -- CREATE_MODEL_HIDE
+    end
+    print(('[sb_shows] curtain object found: %s'):format(tostring(c and c ~= 0)))
     if yes(N(0x1F1F957154EC51DF, 'Curtain_Open_Music', '3160317806_action')) then     -- LOAD_STREAM: the game's curtain music
         local id = N(0x0556C784FA056628, 'Curtain_Open_Music', '3160317806_action', Citizen.ResultAsInteger())
         if id and id ~= -1 then N(0x21442F412E8DE56B, 2548.749, -1305.2666, 50.01453, id); s.music = id end
@@ -145,6 +149,10 @@ end
 local function stopStage(s)
     for _, p in pairs(s.peds) do if DoesEntityExist(p) then DeletePed(p) end end
     if s.curtain and DoesEntityExist(s.curtain) then SetEntityVisible(s.curtain, true) end
+    local st = s.house.stage
+    for _, name in ipairs({ s.house.curtain, 'p_new_theater_curtain' }) do
+        N(0x3F38A98576F6213A, st.x, st.y, st.z, 15.0, joaat(name), true)                -- REMOVE_MODEL_HIDE
+    end
     if s.music then N(0xA4718A1419D18151, s.music) end
 end
 
