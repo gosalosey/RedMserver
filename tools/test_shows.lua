@@ -105,7 +105,7 @@ local function client()
     E.DoesEntityExist = function(e) return g.peds[e] ~= nil or g.objs[e] ~= nil or e == 900 end
     E.DeletePed = function(e) g.peds[e] = nil g.deleted = g.deleted + 1 end
     E.DeleteObject = function(e) g.objs[e] = nil end
-    E.PlaceEntityOnGroundProperly = function() end E.SetEntityHeading = function() end E.FreezeEntityPosition = function() end E.SetEntityInvincible = function() end
+    E.PlaceEntityOnGroundProperly = function() end E.SetEntityRotation = function() end E.SetBlipSprite = function(b, s) g.blips = (g.blips or 0) + 1 g.blipSprite = s end E.RemoveBlip = function() end E.SetEntityHeading = function() end E.FreezeEntityPosition = function() end E.SetEntityInvincible = function() end
     E.SetBlockingOfNonTemporaryEvents = function() end E.SetPedCanRagdoll = function() end
     E.TaskPlayAnim = function() end E.TaskPlayAnimAdvanced = function(p, d, c) g.lastAnim = c end
     E.GetAnimDuration = function() return 20.0 end
@@ -146,6 +146,7 @@ local g = client()
 g.doorsReg[1373799284] = true   -- the door-lock script manages this one
 g.run(100)
 ok(g.sent("sb_shows:hello"), "the client asks the server where the ticket men stand")
+ok(g.blips == 4 and g.blipSprite == "blip_ambient_theatre", "a theatre marker on the map at all four theatres")
 local unlocked = {} for _, x in ipairs(g.natives) do if x[1] == 0x6BAB9442830C7F53 then unlocked[x[2][1]] = x[2][2] end end
 ok(unlocked[1735175816] == 0 and unlocked[212326452] == 0, "theatre doors are unlocked")
 ok(unlocked[1373799284] == nil, "a door the door-lock script manages is left alone")
@@ -169,14 +170,14 @@ g.me = v3(vh.hall.x, vh.hall.y, vh.hall.z) g.run(1500)
 local pl for _, x in ipairs(g.natives) do if x[1] == 0xDEC6B25F5DC8925B then pl = x[2][2] end end
 ok(pl == g.cfg.Films[2].list, "inside with a ticket: the film on the ticket plays")
 ok(g.count(0xC0A145540254A840) > 50, "the film is drawn every frame")
-local proj = false for _, m in pairs(g.objs) do if m == "s_movieprojection01x" then proj = true end end
-ok(proj, "the projector is set up")
+local proj = false for _, m in pairs(g.objs) do if m == vh.screen then proj = true end end
+ok(proj, "the screen object is made (as the game script does) before the film is linked")
 g.me = v3(vh.hall.x + 40, vh.hall.y, vh.hall.z) g.run(1500)
 ok(g.sent("sb_shows:used"), "walking out uses the ticket up")
 local off = false for i = #g.natives, 1, -1 do local x = g.natives[i] if x[1] == 0x593FAF7FC9401A56 then off = x[2][1] == -1 break end end
 ok(off, "walking out stops the film")
-proj = false for _, m in pairs(g.objs) do if m == "s_movieprojection01x" then proj = true end end
-ok(not proj, "the projector is taken away")
+proj = false for _, m in pairs(g.objs) do if m == vh.screen then proj = true end end
+ok(not proj, "the screen object is taken away")
 local draws = g.count(0xC0A145540254A840) g.run(1000) ok(g.count(0xC0A145540254A840) == draws, "no drawing after the film stopped")
 g.me = v3(vh.hall.x, vh.hall.y, vh.hall.z) g.run(1500)
 ok(g.count(0xDEC6B25F5DC8925B) == 1, "coming back in needs a new ticket")
@@ -186,6 +187,10 @@ g3.fire("sb_shows:ticket", "blackwater", 1800, 1)
 g3.me = v3(H[2].hall.x, H[2].hall.y, H[2].hall.z) g3.run(5000)
 ok(g3.tips[#g3.tips] and g3.tips[#g3.tips]:find("projector will not start"), "screen missing: a plain message, no error")
 ok(g3.count(0xC0A145540254A840) == 0, "screen missing: nothing drawn")
+local said = 0 for _, t in ipairs(g3.tips) do if t:find("projector will not start") then said = said + 1 end end
+ok(said == 1, "screen missing: the message comes once, not over and over (got " .. said .. ")")
+g3.run(65000) said = 0 for _, t in ipairs(g3.tips) do if t:find("projector will not start") then said = said + 1 end end
+ok(said == 2, "and it tries again after a minute")
 -- the stage
 local g4 = client() g4.run(100)
 local rh = H[4]

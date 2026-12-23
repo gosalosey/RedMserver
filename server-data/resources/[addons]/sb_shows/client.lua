@@ -60,15 +60,18 @@ local function openUp()
 end
 
 -- ===== the film =====
+local failedAt = {}                      -- [houseId] = game time to try the projector again
 local function startFilm(h, film)
-    local m = load('s_movieprojection01x')
+    -- the picture surface: the game's script makes this object itself (its own model, at this spot and turn)
+    local m = load(h.screen)
     local proj
     if m then
         proj = CreateObjectNoOffset(m, h.projector.x, h.projector.y, h.projector.z, false, false, false, false)
-        SetEntityHeading(proj, h.projector.w)
+        SetEntityRotation(proj, 0.0, 0.0, h.projector.w, 2, true)
+        SetEntityVisible(proj, true)
         FreezeEntityPosition(proj, true)
         SetModelAsNoLongerNeeded(m)
-    end
+    else print(('[sb_shows] the screen model %s would not load'):format(h.screen)) end
     if not yes(N(0x3EE32F7964C40FE6, RT)) then N(0x98AF2BB6F62BD588, RT, false) end   -- REGISTER_NAMED_RENDERTARGET
     N(0x2F506B8556242DDB, joaat(h.screen))                                            -- LINK_NAMED_RENDERTARGET to the screen model
     local till = GetGameTimer() + 3000
@@ -78,6 +81,7 @@ local function startFilm(h, film)
         if proj then DeleteObject(proj) end
         N(0x0E692EE61761361F, RT)
         TriggerEvent('vorp:TipRight', 'The projector will not start. Come back in a little while.', 4000)
+        failedAt[h.id] = GetGameTimer() + 60000
         return nil
     end
     local rid = N(0xB6762A85EE29AA60, RT, Citizen.ResultAsInteger())                   -- GET_NAMED_RENDERTARGET_RENDER_ID
@@ -148,6 +152,17 @@ local function stopShow(usedUp)
     show = nil
 end
 
+-- ===== map markers: one at each theatre (the game's own theatre icon) =====
+local blips = {}
+CreateThread(function()
+    for _, h in ipairs(Config.Houses) do
+        local b = N(0x554D9D53F696D002, 1664425300, h.hall.x, h.hall.y, h.hall.z, Citizen.ResultAsInteger())   -- BlipAddForCoords
+        SetBlipSprite(b, joaat('blip_ambient_theatre'), true)
+        N(0x9CB1A1623062F402, b, h.name)                              -- the name on the map
+        blips[#blips + 1] = b
+    end
+end)
+
 -- ===== server messages =====
 RegisterNetEvent('sb_shows:spots', function(t) spots = t or {}; for id, p in pairs(sellers) do if DoesEntityExist(p) then DeletePed(p) end sellers[id] = nil end end)
 RegisterNetEvent('sb_shows:ticket', function(id, secs, film)
@@ -208,7 +223,7 @@ CreateThread(function()
             -- inside the hall
             if inHall(h, at) then
                 if haveTicket(h.id) then
-                    if not show then
+                    if not show and (failedAt[h.id] or 0) < GetGameTimer() then
                         show = h.kind == 'film' and startFilm(h, mine[h.id].film) or (h.kind == 'stage' and startStage(h) or nil)
                         if show then show.started = true end
                     end
@@ -258,5 +273,6 @@ end)
 AddEventHandler('onResourceStop', function(r)
     if r ~= GetCurrentResourceName() then return end
     stopShow(false)
+    for _, b in ipairs(blips) do RemoveBlip(b) end
     for _, p in pairs(sellers) do if DoesEntityExist(p) then DeletePed(p) end end
 end)
