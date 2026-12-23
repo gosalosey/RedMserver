@@ -3935,6 +3935,90 @@
       <flags value="537001984" />
       <loadFlags value="537001984" />
       <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
       <bbMin x="-2.046" y="-0.115" z="0" />
       <bbMax x="2.046" y="0.152" z="3.002" />
       <bsCentre x="0" y="0.0185" z="1.501" />
@@ -7391,6 +7475,426 @@
       <drawableDictionary />
       <assetType>ASSET_TYPE_DRAWABLE</assetType>
       <assetName>sbst_countercorner_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_panel_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_panel_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_panel_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_window_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_window_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_window_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_curtain_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_curtain_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_curtain_green</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french_walnut</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french_walnut</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french_walnut</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french_red</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french_red</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french_red</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french_white</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french_white</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french_white</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french_gray</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french_gray</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french_gray</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.01" y="-0.075" z="0" />
+      <bbMax x="1.24" y="0.075" z="2.3" />
+      <bsCentre x="0.615" y="0" z="1.15" />
+      <bsRadius value="1.31101" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_door_french_green</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_door_french_green</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_door_french_green</assetName>
       <extensions />
       <redm_loves_you_a68fd88a5afa0b22 />
     </Item>

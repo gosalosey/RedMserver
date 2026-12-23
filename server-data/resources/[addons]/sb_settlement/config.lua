@@ -34,6 +34,7 @@ Config.Paint = {
         sbst_porchrail = true, sbst_railgap = true, sbst_railend = true, sbst_picket = true, sbst_stall = true, sbst_stallfront = true,
         sbst_halfdoor = true, sbst_foundation_plank = true, sbst_footing_plank = true, sbst_footingporch = true, sbst_footingcorner = true,
         sbst_counter = true, sbst_countercorner = true,
+        sbst_door_panel = true, sbst_door_window = true, sbst_door_curtain = true, sbst_door_french = true,
     },
 }
 
@@ -213,6 +214,10 @@ P.adminflag = { label = 'Admin Claim Flag (no upkeep)', model = 'sbst_claimflag'
 P.door = { label = 'Plank Door', model = 'sbst_door_plank', category = 'door', cost = { wood = 6, nails = 2 }, health = 600, material = 'wood', openAngle = 100.0, order = 1 }
 P.door_iron = { label = 'Iron-Bound Door', model = 'sbst_door_iron', category = 'door', cost = { iron = 6 }, health = 1500, material = 'stone', family = 'door', openAngle = 100.0, hidden = true }
 U.door = { next = 'door_iron', cost = { iron = 6 } }
+P.door_panel = { label = 'Panel Door', model = 'sbst_door_panel', category = 'door', family = 'door', cost = { wood = 7, nails = 2, iron = 1 }, health = 700, material = 'wood', openAngle = 100.0, order = 2 }
+P.door_window = { label = 'Door with Window', model = 'sbst_door_window', category = 'door', family = 'door', cost = { wood = 6, nails = 2, iron = 1 }, health = 600, material = 'wood', openAngle = 100.0, order = 3 }
+P.door_curtain = { label = 'Door with Curtained Window', model = 'sbst_door_curtain', category = 'door', family = 'door', cost = { wood = 6, nails = 2, iron = 1, cloth = 2 }, health = 600, material = 'wood', openAngle = 100.0, order = 4 }
+P.door_french = { label = 'French Door', model = 'sbst_door_french', category = 'door', family = 'door', cost = { wood = 6, nails = 3, iron = 1 }, health = 500, material = 'wood', openAngle = 100.0, order = 5 }
 P.barndoor = { label = 'Sliding Barn Door', model = 'sbst_barndoor', category = 'door', cost = { wood = 12, nails = 4, iron = 1 }, health = 900, material = 'wood', slide = 3.45, reach = 4.0, order = 2 }
 P.gatedoor = { label = 'Stockade Gate', model = 'sbst_gatedoor', category = 'door', cost = { hwood = 10, iron = 2 }, health = 2000, material = 'log', openAngle = 100.0, reach = 6.0, order = 3 }
 P.sash = { label = 'Window Sash', model = 'sbst_sash', category = 'door', fixed = true, cost = { wood = 2, nails = 1 }, health = 200, material = 'wood', order = 4 }
