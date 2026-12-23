@@ -173,6 +173,7 @@ CreateThread(function()
                 if m then
                     p = CreatePed(m, pos.x, pos.y, pos.z, head, false, false, false, false)
                     quietPed(p)
+                    PlaceEntityOnGroundProperly(p, true)
                     FreezeEntityPosition(p, true)
                     SetModelAsNoLongerNeeded(m)
                     if loadDict('script_shows@magic_lantern@ig1_ticket_collector') then

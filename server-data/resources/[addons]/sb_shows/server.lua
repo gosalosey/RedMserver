@@ -74,7 +74,7 @@ RegisterCommand('showseller', function(src)
     if not best or bd > 60.0 then
         return TriggerClientEvent('vorp:TipRight', src, 'No theatre near here.', 3000)
     end
-    spots[best.id] = { x = at.x, y = at.y, z = at.z - 1.0, h = GetEntityHeading(ped) }
+    spots[best.id] = { x = at.x, y = at.y, z = at.z, h = GetEntityHeading(ped) }
     SaveResourceFile(GetCurrentResourceName(), 'spots.json', json.encode(spots), -1)
     sendSpots(-1)
     TriggerClientEvent('vorp:TipRight', src, 'The ticket man for ' .. best.name .. ' now stands here.', 4000)

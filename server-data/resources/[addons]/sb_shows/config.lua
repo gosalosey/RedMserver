@@ -26,7 +26,7 @@ Config.Films = {
 Config.Houses = {
     {
         id = 'valentine', kind = 'film', name = "J.J. Riggins' Magic Lantern Show", town = 'Valentine', price = 0.50,
-        seller = vector4(-346.2, 693.3, 118.46, 18.7), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(-356.159, 706.614, 116.965, 303.37), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-348.45, 697.24, 118.46), reach = 5.5,
         screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.5, 0.47, 0.45 },
         projector = vector4(-346.89737, 692.44116, 119.3474, 18.68),
@@ -34,7 +34,7 @@ Config.Houses = {
     },
     {
         id = 'blackwater', kind = 'film', name = 'Imperial Theatre', town = 'Blackwater', price = 0.50,
-        seller = vector4(-789.0, -1362.1, 42.85, 90.0), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(-789.0, -1362.1, 43.85, 90.0), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-777.5, -1362.5, 43.5), reach = 9.0,
         screen = 'script_rt_bla_theater', draw = { 0.5, 0.5, 0.66, 0.46 },
         projector = vector4(-772.29, -1362.65, 45.32, 90.0),
@@ -42,7 +42,7 @@ Config.Houses = {
     },
     {
         id = 'saintdenis_fontana', kind = 'film', name = 'Fontana Theater', town = 'Saint Denis', price = 0.50,
-        seller = vector4(2691.0, -1359.6, 47.22, 135.0), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(2691.0, -1359.6, 48.22, 135.0), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(2697.2, -1353.5, 49.01), reach = 9.0,
         screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.48, 0.56, 0.49 },
         projector = vector4(2702.49, -1348.78, 49.61, 130.1),
@@ -51,7 +51,7 @@ Config.Houses = {
     },
     {
         id = 'saintdenis_raleur', kind = 'stage', name = 'Théâtre Râleur', town = 'Saint Denis', price = 1.00,
-        seller = vector4(2540.0, -1281.0, 48.22, 42.0), sellerModel = 's_m_m_magiclantern_01',
+        seller = vector4(2540.0, -1281.0, 49.22, 42.0), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(2546.4, -1299.5, 48.5), reach = 11.0,
         stage = vector4(2546.41, -1303.55, 46.9, 40.0),   -- the stage scene's own origin and turn, from the game's cancan show
         curtain = 's_theatercurtain01x',
