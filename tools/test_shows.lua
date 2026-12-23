@@ -105,7 +105,7 @@ local function client()
     E.DoesEntityExist = function(e) return g.peds[e] ~= nil or g.objs[e] ~= nil or e == 900 end
     E.DeletePed = function(e) g.peds[e] = nil g.deleted = g.deleted + 1 end
     E.DeleteObject = function(e) g.objs[e] = nil end
-    E.PlaceEntityOnGroundProperly = function() end E.SetEntityRotation = function() end E.SetBlipSprite = function(b, s) g.blips = (g.blips or 0) + 1 g.blipSprite = s end E.RemoveBlip = function() end E.SetEntityHeading = function() end E.FreezeEntityPosition = function() end E.SetEntityInvincible = function() end
+    E.PlaceEntityOnGroundProperly = function() end E.SetEntityRotation = function() end E.SetBlipSprite = function(b, s) g.blips = (g.blips or 0) + 1 g.blipSprite = s end E.RemoveBlip = function() end E.RegisterCommand = function(n, fn) g.cmds = g.cmds or {} g.cmds[n] = fn end E.SetEntityCoordsNoOffset = function() end E.SetEntityHeading = function() end E.FreezeEntityPosition = function() end E.SetEntityInvincible = function() end
     E.SetBlockingOfNonTemporaryEvents = function() end E.SetPedCanRagdoll = function() end
     E.TaskPlayAnim = function() end E.TaskPlayAnimAdvanced = function(p, d, c) g.lastAnim = c end
     E.GetAnimDuration = function() return 20.0 end

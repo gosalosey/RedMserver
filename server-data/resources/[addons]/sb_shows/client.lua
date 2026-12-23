@@ -60,13 +60,16 @@ local function openUp()
 end
 
 -- ===== the film =====
+local nudge, nudgeSize = {}, {}         -- this player's own screen tweaks (/screennudge)
 local failedAt = {}                      -- [houseId] = game time to try the projector again
 local function startFilm(h, film)
     -- the picture surface: the game's script makes this object itself (its own model, at this spot and turn)
     local m = load(h.screen)
     local proj
     if m then
-        proj = CreateObjectNoOffset(m, h.projector.x, h.projector.y, h.projector.z, false, false, false, false)
+        local sh = nudge[h.id] or h.shift or { 0.0, 0.0 }
+        local r = math.rad(h.projector.w)
+        proj = CreateObjectNoOffset(m, h.projector.x - math.sin(r) * sh[1], h.projector.y + math.cos(r) * sh[1], h.projector.z + sh[2], false, false, false, false)
         SetEntityRotation(proj, 0.0, 0.0, h.projector.w, 2, true)
         SetEntityVisible(proj, true)
         FreezeEntityPosition(proj, true)
@@ -252,7 +255,7 @@ CreateThread(function()
     while true do
         local s = show
         if s and s.rid then
-            local d = s.house.draw
+            local d = nudgeSize[s.house.id] or s.house.draw
             N(0xE550CDE128D56757, s.rid)                                               -- SET_TEXT_RENDER_ID: the theatre screen
             N(0x32DE2BFFDA43E62A)                                                      -- (as the game does before drawing)
             N(0xC0A145540254A840, d[1], d[2], d[3], d[4], 0.0, 255, 255, 255, 255)     -- DRAW_TV_CHANNEL
@@ -276,3 +279,24 @@ AddEventHandler('onResourceStop', function(r)
     for _, b in ipairs(blips) do RemoveBlip(b) end
     for _, p in pairs(sellers) do if DoesEntityExist(p) then DeletePed(p) end end
 end)
+
+-- /screennudge up|down|forward|back|bigger|smaller : line the picture up on your own screen, then tell the admin the numbers
+RegisterCommand('screennudge', function(_, args)
+    local s = show
+    if not (s and s.house.screen) then return TriggerEvent('vorp:TipRight', 'Stand in a picture show while a film plays, then try again.', 5000) end
+    local h, what = s.house, (args[1] or ''):lower()
+    local sh = nudge[h.id] or { (h.shift or {0.0,0.0})[1], (h.shift or {0.0,0.0})[2] }
+    local d = nudgeSize[h.id] or { h.draw[1], h.draw[2], h.draw[3], h.draw[4] }
+    if what == 'up' then sh[2] = sh[2] + 0.1 elseif what == 'down' then sh[2] = sh[2] - 0.1
+    elseif what == 'forward' then sh[1] = sh[1] + 0.1 elseif what == 'back' then sh[1] = sh[1] - 0.1
+    elseif what == 'bigger' then d[3] = math.min(d[3] + 0.05, 1.0); d[4] = math.min(d[4] + 0.05, 1.0)
+    elseif what == 'smaller' then d[3] = math.max(d[3] - 0.05, 0.1); d[4] = math.max(d[4] - 0.05, 0.1)
+    else return TriggerEvent('vorp:TipRight', 'Use: /screennudge up, down, forward, back, bigger or smaller', 5000) end
+    nudge[h.id], nudgeSize[h.id] = sh, d
+    if s.proj and DoesEntityExist(s.proj) then
+        local r = math.rad(h.projector.w)
+        SetEntityCoordsNoOffset(s.proj, h.projector.x - math.sin(r) * sh[1], h.projector.y + math.cos(r) * sh[1], h.projector.z + sh[2], false, false, false)
+    end
+    local msg = ('Screen %s: forward %.2f, up %.2f, size %.2f'):format(h.id, sh[1], sh[2], d[3])
+    print('[sb_shows] ' .. msg); TriggerEvent('vorp:TipRight', msg, 5000)
+end, false)

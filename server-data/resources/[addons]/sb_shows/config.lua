@@ -28,7 +28,7 @@ Config.Houses = {
         id = 'valentine', kind = 'film', name = "J.J. Riggins' Magic Lantern Show", town = 'Valentine', price = 0.50,
         seller = vector4(-356.159, 706.614, 116.965, 303.37), sellerModel = 's_m_m_magiclantern_01',
         hall = vector3(-348.45, 697.24, 118.46), reach = 5.5,
-        screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.5, 0.47, 0.45 },
+        screen = 'script_rt_val_magiclantern', draw = { 0.5, 0.5, 1.0, 1.0 }, shift = { 0.25, -0.7 },   -- shift = { toward the seats, up } in metres
         projector = vector4(-346.89737, 692.44116, 119.3474, 18.68),
         doors = {},
     },
