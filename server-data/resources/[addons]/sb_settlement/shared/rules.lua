@@ -194,6 +194,8 @@ function Rules.candidates(key, pieces, dims, placed, opts)
                 if af == 'counter' then add(W(c, h, 1.0, 0, 0), h, 1); add(W(c, h, -1.0, 0, 0), h, 1)
                 elseif af == 'countercorner' then add(W(c, h, .81, .31, 0), h, 1); add(W(c, h, -.31, -.81, 0), h + 90.0, 1)
                 elseif WALL[af] then for _, x in ipairs({ -1.32, -.68, -.32, .32, .68, 1.32 }) do add(W(c, h, x, -.1, 0), h, 1); add(W(c, h, x, .1, 0), h + 180.0, 1) end end   -- in line with a corner at either end
+            elseif fam == 'fireplace' then                                -- against a wall: middle or a metre to either side, either face
+                if WALL[af] then for _, x in ipairs({ -1.0, 0, 1.0 }) do add(W(c, h, x, -.1, 0), h, 1); add(W(c, h, x, .1, 0), h + 180.0, 1) end end
             elseif fam == 'countercorner' then
                 if af == 'counter' then add(W(c, h, .81, -.31, 0), h - 90.0, 1); add(W(c, h, -.81, -.31, 0), h, 1)
                 elseif WALL[af] then                                      -- in the room corners at both ends of a wall (inside the wall across), either side

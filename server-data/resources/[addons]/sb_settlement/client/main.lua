@@ -148,7 +148,127 @@ local function addWater(key, o, c)                   -- the tub's water: same pl
     SetModelAsNoLongerNeeded(h)
     waters[key] = w
 end
+-- fireplaces: the fire logs (lit or cold), the flames, and the chimney the game stacks up through the floors and roof above
+local hearths = {}             -- 'p12' -> { logs, parts = { entity, ... }, top, fire, smoke }
+local function dataOf(key) return pieces[tonumber(key:sub(2))] end   -- (fireplaces are always pieces)
+local FIRE_AT = { 0.0, -.52, .16 }                   -- the logs in the firebox (piece space)
+local function loadModel(name)
+    local h = joaat(name)
+    if not IsModelValid(h) then return nil end
+    RequestModel(h)
+    local till = GetGameTimer() + 3000
+    while not HasModelLoaded(h) do if GetGameTimer() > till then return nil end Wait(10) end
+    return h
+end
+local function fxStop(h) if h then StopParticleFxLooped(h, false); RemoveParticleFx(h, false) end end
+local function dropParts(f)
+    for _, o in ipairs(f.parts or {}) do if DoesEntityExist(o) then DeleteObject(o) end end
+    f.parts, f.top = {}, nil
+    fxStop(f.smoke); f.smoke = nil
+end
+local function dropHearth(key)
+    local f = hearths[key]
+    hearths[key] = nil
+    if not f then return end
+    if f.logs and DoesEntityExist(f.logs) then DeleteObject(f.logs) end
+    fxStop(f.fire)
+    dropParts(f)
+end
+local function fxCore()
+    RequestNamedPtfxAsset(joaat('core'))
+    local till = GetGameTimer() + 1500
+    while not (HasNamedPtfxAssetLoaded(joaat('core')) == true or HasNamedPtfxAssetLoaded(joaat('core')) == 1) and GetGameTimer() < till do Wait(20) end
+    UseParticleFxAsset('core')
+end
+local function placeAt(name, p, x, y, z, solid)
+    local h = loadModel(name)
+    if not h then return nil end
+    local at = Rules.toWorld(p.coords, p.heading, x, y, z)
+    local o = CreateObjectNoOffset(h, at.x, at.y, at.z, false, false, false, false)
+    if not o or o == 0 then return nil end
+    SetEntityHeading(o, p.heading)
+    FreezeEntityPosition(o, true)
+    if not solid then SetEntityCollision(o, false, false) end
+    SetEntityLodDist(o, 250)
+    SetModelAsNoLongerNeeded(h)
+    return o
+end
+-- the fire: lit logs and flames, or cold logs
+local function setFire(key)
+    local p, f = dataOf(key), hearths[key]
+    if not p or not f then return end
+    if f.logs and DoesEntityExist(f.logs) then DeleteObject(f.logs) end
+    fxStop(f.fire); f.fire = nil
+    f.logs = placeAt(p.open and 'p_fireplacelogs01x' or 'p_fireplacelogs01x_unlit', p, FIRE_AT[1], FIRE_AT[2], FIRE_AT[3], false)
+    if p.open then
+        local at = Rules.toWorld(p.coords, p.heading, FIRE_AT[1], FIRE_AT[2], FIRE_AT[3] + .05)
+        fxCore()
+        f.fire = StartParticleFxLoopedAtCoord('ent_amb_int_fireplace', at.x, at.y, at.z, 0.0, 0.0, 0.0, 1.0, false, false, false, false)
+    end
+    if f.top then                                       -- smoke from the chimney while it burns
+        fxStop(f.smoke); f.smoke = nil
+        if p.open then
+            local at = Rules.toWorld(p.coords, p.heading, 0.0, -.3, f.top + .9)
+            fxCore()
+            f.smoke = StartParticleFxLoopedAtCoord('ent_amb_smoke_chimney', at.x, at.y, at.z, 0.0, 0.0, 0.0, 1.0, false, false, false, false)
+        end
+    end
+end
+-- how high the chimney must go: straight up from the fireplace, past every floor and roof of the building above it
+local function chimneyTop(p)
+    local base = 3.0
+    local from = Rules.toWorld(p.coords, p.heading, 0.0, -.3, base + .05)
+    local top, z = nil, from.z
+    for _ = 1, 12 do
+        local h = StartExpensiveSynchronousShapeTestLosProbe(from.x, from.y, z, from.x, from.y, from.z + 30.0, 1 + 16, 0, 7)
+        local _, hit, at, _, ent = GetShapeTestResult(h)
+        if not (hit == 1 or hit == true) then break end
+        if ent and ent ~= 0 and idOf[ent] then top = at.z end
+        z = at.z + .05
+    end
+    if not top then return base end
+    return base + math.max(0, math.ceil(top + .6 - p.coords.z - base))     -- whole sections, the cap clear of the roof
+end
+local function buildChimney(key)
+    local p, f = dataOf(key), hearths[key]
+    if not p or not f then return end
+    local c = conf(p)
+    local top = chimneyTop(p)
+    if f.top == top then return end
+    dropParts(f)
+    for z = 3.0, top - 1.0, 1.0 do f.parts[#f.parts + 1] = placeAt(c.hearth.part, p, 0, 0, z, false) end
+    f.parts[#f.parts + 1] = placeAt(c.hearth.top, p, 0, 0, top, false)
+    f.top = top
+    setFire(key)
+end
+local function addHearth(key)
+    if hearths[key] then return end
+    hearths[key] = { parts = {} }
+    setFire(key)
+    buildChimney(key)
+end
+CreateThread(function()                                 -- the chimneys follow the building: a new floor or roof raises them
+    while true do
+        Wait(4000)
+        for key in pairs(hearths) do if objects[key] then buildChimney(key) end Wait(0) end
+    end
+end)
+CreateThread(function()                                 -- the firelight
+    while true do
+        local me, any = GetEntityCoords(PlayerPedId()), false
+        for key, f in pairs(hearths) do
+            local p = dataOf(key)
+            if p and p.open and #(me - v3(p.coords)) < 40.0 then
+                any = true
+                local at = Rules.toWorld(p.coords, p.heading, 0.0, -.9, .6)
+                DrawLightWithRange(at.x, at.y, at.z, 255, 140, 60, 7.0, 1.4 + math.random() * .3)
+            end
+        end
+        Wait(any and 0 or 1000)
+    end
+end)
 local function despawn(key)
+    dropHearth(key)
     dropWater(key)
     dropFeet(key)
     local o = objects[key]
@@ -186,7 +306,8 @@ local function spawn(key)
     SetModelAsNoLongerNeeded(h)
     objects[key], idOf[o] = o, key
     if moving == key then SetEntityVisible(o, false); SetEntityCollision(o, false, false)
-    elseif conf(p).water then CreateThread(function() addWater(key, o, conf(p)) end) end
+    elseif conf(p).water then CreateThread(function() addWater(key, o, conf(p)) end)
+    elseif conf(p).hearth then CreateThread(function() addHearth(key) end) end
 end
 local function respawn(key) despawn(key); CreateThread(function() spawn(key) end) end
 
@@ -437,6 +558,7 @@ RegisterNetEvent('sb_settlement:claimHealth', function(id, h) if claims[id] then
 RegisterNetEvent('sb_settlement:door', function(id, open)
     local p = pieces[id]
     if not p then return end
+    if conf(p) and conf(p).hearth then p.open = open; CreateThread(function() setFire('p' .. id) end) return end
     local a0, h0 = pose(p)
     p.open = open
     local a1, h1 = pose(p)
@@ -962,6 +1084,8 @@ local function findUse()
                 local d = Dims[c.model]
                 local mid = Rules.toWorld(p.coords, p.heading, (d.min[1] + d.max[1]) / 2, 0, 1.0)
                 offer(#(me - v3(mid)), c.reach or Config.DoorDistance, c.label, p.open and 'Close' or 'Open', function() TriggerServerEvent('sb_settlement:door', id) end)
+            elseif c.hearth and not mounted then
+                offer(#(me - v3(Rules.toWorld(p.coords, p.heading, 0.0, -1.2, 0.0))), 1.6, c.label, p.open and 'Put out the fire' or 'Light the fire', function() TriggerServerEvent('sb_settlement:door', id) end)
             elseif (c.category == 'stash' or c.stash) and not mounted then
                 offer(far, 2.2, c.label, 'Open', function() TriggerServerEvent('sb_settlement:chest', id) end)
             elseif c.use and not mounted then

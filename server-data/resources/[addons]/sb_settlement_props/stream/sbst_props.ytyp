@@ -3683,6 +3683,258 @@
       <flags value="537001984" />
       <loadFlags value="537001984" />
       <specialAttribute value="0" />
+      <bbMin x="-1.1" y="-1.25" z="0" />
+      <bbMax x="1.1" y="0" z="3" />
+      <bsCentre x="0" y="-0.625" z="1.5" />
+      <bsRadius value="1.9623" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_fireplace_field</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_fireplace_field</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_fireplace_field</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.6" y="-0.6" z="0" />
+      <bbMax x="0.6" y="0" z="1" />
+      <bsCentre x="0" y="-0.3" z="0.5" />
+      <bsRadius value="0.83666" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneypart_field</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneypart_field</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneypart_field</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.68" y="-0.68" z="0" />
+      <bbMax x="0.68" y="0.08" z="0.95" />
+      <bsCentre x="0" y="-0.3" z="0.475" />
+      <bsRadius value="0.91237" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneyend_field</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneyend_field</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneyend_field</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.1" y="-1.25" z="0" />
+      <bbMax x="1.1" y="0" z="3" />
+      <bsCentre x="0" y="-0.625" z="1.5" />
+      <bsRadius value="1.9623" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_fireplace_river</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_fireplace_river</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_fireplace_river</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.6" y="-0.6" z="0" />
+      <bbMax x="0.6" y="0" z="1" />
+      <bsCentre x="0" y="-0.3" z="0.5" />
+      <bsRadius value="0.83666" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneypart_river</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneypart_river</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneypart_river</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.68" y="-0.68" z="0" />
+      <bbMax x="0.68" y="0.08" z="0.95" />
+      <bsCentre x="0" y="-0.3" z="0.475" />
+      <bsRadius value="0.91237" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneyend_river</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneyend_river</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneyend_river</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.1" y="-1.25" z="0" />
+      <bbMax x="1.1" y="0" z="3" />
+      <bsCentre x="0" y="-0.625" z="1.5" />
+      <bsRadius value="1.9623" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_fireplace_block</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_fireplace_block</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_fireplace_block</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.6" y="-0.6" z="0" />
+      <bbMax x="0.6" y="0" z="1" />
+      <bsCentre x="0" y="-0.3" z="0.5" />
+      <bsRadius value="0.83666" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneypart_block</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneypart_block</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneypart_block</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.68" y="-0.68" z="0" />
+      <bbMax x="0.68" y="0.08" z="0.95" />
+      <bsCentre x="0" y="-0.3" z="0.475" />
+      <bsRadius value="0.91237" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneyend_block</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneyend_block</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneyend_block</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-1.1" y="-1.25" z="0" />
+      <bbMax x="1.1" y="0" z="3" />
+      <bsCentre x="0" y="-0.625" z="1.5" />
+      <bsRadius value="1.9623" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_fireplace_slate</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_fireplace_slate</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_fireplace_slate</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.6" y="-0.6" z="0" />
+      <bbMax x="0.6" y="0" z="1" />
+      <bsCentre x="0" y="-0.3" z="0.5" />
+      <bsRadius value="0.83666" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneypart_slate</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneypart_slate</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneypart_slate</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.68" y="-0.68" z="0" />
+      <bbMax x="0.68" y="0.08" z="0.95" />
+      <bsCentre x="0" y="-0.3" z="0.475" />
+      <bsRadius value="0.91237" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_chimneyend_slate</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_chimneyend_slate</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_chimneyend_slate</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
       <bbMin x="-2.046" y="-0.115" z="0" />
       <bbMax x="2.046" y="0.152" z="3.002" />
       <bsCentre x="0" y="0.0185" z="1.501" />

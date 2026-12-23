@@ -73,6 +73,11 @@ Config.CraftingProps = {
         prop = { "p_campfire01x", "p_campfire05x" } -- Can be a table or a string
     },
     {
+        title = "Fireplace",
+        prop = "p_fireplacelogs01x", -- the lit logs in a Settlement Builder fireplace: cooks and crafts like a campfire
+        distance = 2.4
+    },
+    {
         title = "Stove",
         prop = { "p_stove01x", "p_stove04x", "p_woodstove01x" }, -- p_stove01x is the Settlement Builder's
         Categories = { "food" }, -- food only: other crafting needs a campfire

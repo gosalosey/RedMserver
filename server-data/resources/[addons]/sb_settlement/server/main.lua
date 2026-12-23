@@ -598,7 +598,7 @@ local function isChest(p) local c = Config.Pieces[p.piece]; return c.category ==
 
 local function door(src, id)
     local p = pieces[id]
-    if not p or not isDoor(p) or not nearPiece(src, p, (Config.Pieces[p.piece].reach or Config.DoorDistance) + 2.0) then return end
+    if not p or not (isDoor(p) or Config.Pieces[p.piece].hearth) or not nearPiece(src, p, (Config.Pieces[p.piece].reach or Config.DoorDistance) + 2.0) then return end
     if not mayUse(cidOf(src), p) and not adminBuild[src] then return tell(src, 'It is locked.') end
     setDoor(p, not p.open)
 end
