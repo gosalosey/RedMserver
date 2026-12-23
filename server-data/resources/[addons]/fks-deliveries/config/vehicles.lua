@@ -22,7 +22,7 @@ Config.VehicleClasses = {
 --   deposit   $ charged when taking it, given back when it is returned (0 = free)
 --   label     nil = translated name from locales (vehicle_<id>)
 Config.CompanyVehicles = {
-    { id = 'cart',      model = 'cart01',            class = 'light',    capacity = 100, level = 1,  deposit = 5 },
+    { id = 'cart',      model = 'cart01',            class = 'light',    capacity = 300, level = 1,  deposit = 5 },
     { id = 'supply',    model = 'wagon05x',          class = 'cargo',    capacity = 300, level = 3,  deposit = 15 },
     { id = 'freight',   model = 'supplywagon',       class = 'heavy',    capacity = 600, level = 10, deposit = 30 },
     { id = 'armoured',  model = 'stagecoach004_2x',  class = 'armoured', capacity = 250, level = 15, deposit = 60 },
