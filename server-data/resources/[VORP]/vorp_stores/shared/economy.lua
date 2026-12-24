@@ -130,13 +130,29 @@ end
 
 -- (added) farm supplies at every general store: seeds and jugs to buy (sb_farming), crops to sell
 local FarmBuy = {
-    { "potatoseed", "Potato Seed", 0.20, "Use it on your claim to plant potatoes" },
-    { "Wild_Carrot_Seed", "Carrot Seed", 0.20, "Use it on your claim to plant carrots" },
-    { "cornseed", "Corn Seed", 0.25, "Use it on your claim to plant corn" },
-    { "sugarcaneseed", "Sugarcane Seed", 0.30, "Use it on your claim to plant sugarcane" },
+    { "hoe", "Garden Hoe", 3.00, "Use it to lay out a garden plot, then G on each square to work the soil" },
     { "wateringcan_empty", "Empty Water Jug", 2.00, "Use it standing in a river or lake to fill it" },
+    { "fertilizer", "Fertilizer", 0.35, "Use it standing on a bed to feed the plants in it" },
+    { "potatoseed", "Potato Seed", 0.20, "%spotatoes" },
+    { "Wild_Carrot_Seed", "Carrot Seed", 0.20, "%scarrots" },
+    { "cornseed", "Corn Seed", 0.25, "%scorn" },
+    { "tomatoseed", "Tomato Seed", 0.25, "%stomatoes" },
+    { "lettuceseed", "Lettuce Seed", 0.15, "%slettuce" },
+    { "broccoliseed", "Broccoli Seed", 0.20, "%sbroccoli" },
+    { "artichokeseed", "Artichoke Seed", 0.30, "%sartichokes" },
+    { "squashseed", "Squash Seed", 0.25, "%ssquash" },
+    { "pumpkinseed", "Pumpkin Seed", 0.35, "%spumpkins" },
+    { "watermelonseed", "Watermelon Seed", 0.35, "%swatermelons" },
+    { "wheatseed", "Wheat Seed", 0.15, "%swheat" },
+    { "sugarcaneseed", "Sugarcane Seed", 0.30, "%ssugarcane" },
+    { "cottonseed", "Cotton Seed", 0.30, "%scotton" },
+    { "tobaccoseed", "Tobacco Seed", 0.35, "%stobacco" },
 }
+for _, f in ipairs(FarmBuy) do f[4] = f[4]:gsub("%%s", "Use it standing on a worked garden bed to plant ") end
 local FarmSell = { { "potato", "Potato", 0.12 }, { "carrots", "Carrot", 0.12 }, { "corn", "Corn", 0.14 }, { "sugar", "Sugar", 0.18 },
+    { "tomato", "Tomato", 0.12 }, { "lettuce", "Lettuce", 0.10 }, { "broccoli", "Broccoli", 0.12 }, { "artichoke", "Artichoke", 0.18 },
+    { "squash", "Squash", 0.16 }, { "pumpkin", "Pumpkin", 0.45 }, { "watermelon", "Watermelon", 0.45 }, { "wheat", "Wheat", 0.08 },
+    { "cotton", "Cotton", 0.15 }, { "tobacco", "Tobacco Leaf", 0.20 },
     { "egg", "Egg", 0.15 }, { "milk", "Milk", 0.30 }, { "wool", "Wool", 0.40 } }     -- from sb_livestock
 local farmDone = {}
 for _, store in ipairs(GeneralStores) do

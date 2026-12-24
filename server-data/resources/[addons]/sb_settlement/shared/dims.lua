@@ -144,6 +144,8 @@ Dims = {
     sbst_falsefront_plank_walnut = { min = { -2.0, -0.1, 0 }, max = { 2.0, 0.1, 2.4 } },
     sbst_falsefront_plank_white = { min = { -2.0, -0.1, 0 }, max = { 2.0, 0.1, 2.4 } },
     sbst_falsefront_stone = { min = { -2.0, -0.1, 0 }, max = { 2.0, 0.1, 2.4 } },
+    sbst_farmbed = { min = { -0.5, -0.5, -0.14 }, max = { 0.5, 0.5, 0.19 } },
+    sbst_farmbed_wet = { min = { -0.5, -0.5, -0.14 }, max = { 0.5, 0.5, 0.19 } },
     sbst_fireplace_block = { min = { -1.1, -1.25, 0 }, max = { 1.1, 0, 3.0 } },
     sbst_fireplace_field = { min = { -1.1, -1.25, 0 }, max = { 1.1, 0, 3.0 } },
     sbst_fireplace_river = { min = { -1.1, -1.25, 0 }, max = { 1.1, 0, 3.0 } },

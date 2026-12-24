@@ -1,15 +1,75 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 html{font-size:clamp(12px,1.48vh,24px)}
-body{margin:0;font-family:'Segoe UI',sans-serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
-#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:15vh;padding:.55rem 1.1rem;border-radius:.45rem;background:rgba(27,18,12,.86);border:1px solid rgba(215,165,83,.45);font-size:1.05rem;white-space:nowrap;display:none}
-kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 1rem 'Segoe UI',sans-serif;text-align:center}
-</style></head><body><div id="ask"></div><script>
-const a = document.getElementById('ask');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
+.box{background:linear-gradient(180deg,rgba(38,26,17,.93),rgba(24,16,10,.93));border:1px solid rgba(215,165,83,.5);border-radius:.5rem;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.45)}
+#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:15vh;padding:.55rem 1.2rem;text-align:center;display:none}
+#ask .t{font-size:1.1rem;white-space:nowrap}#ask .s{font-size:.82rem;opacity:.7;margin-top:.2rem}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 .95rem 'Segoe UI',sans-serif;text-align:center}
+#card{position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:19rem;padding:1rem 1.2rem;display:none}
+#card h2{margin:0;font-size:1.45rem;color:#f3d79e;font-weight:normal;display:flex;align-items:center;gap:.6rem}
+#card h2 img{width:2.4rem;height:2.4rem;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
+#card .stage{font-size:.95rem;color:#cdb68a;margin:.15rem 0 .7rem;font-style:italic}
+.row{display:flex;align-items:center;margin:.38rem 0;font-size:.9rem}.row span{width:5.2rem;opacity:.85}
+.bar{flex:1;height:.6rem;background:rgba(255,255,255,.1);border-radius:.3rem;overflow:hidden}.bar i{display:block;height:100%;border-radius:.3rem}
+.row b{width:2.8rem;text-align:right;font-weight:normal;font-size:.82rem;opacity:.8}
+.facts{margin-top:.7rem;font-size:.85rem;line-height:1.45;border-top:1px solid rgba(215,165,83,.25);padding-top:.55rem}
+.tips{margin-top:.5rem;font-size:.85rem;color:#f0b37a;line-height:1.4}
+#lay{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;font-size:.9rem;line-height:1.75}
+#lay h3{margin:0 0 .3rem;font-weight:normal;color:#f3d79e;font-size:1.15rem}
+#toast{position:fixed;left:50%;top:22vh;transform:translate(-50%,-1rem);padding:1rem 2rem;text-align:center;opacity:0;transition:opacity .4s,transform .4s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast img{width:5rem;height:5rem;object-fit:contain;filter:drop-shadow(0 0 3px #000)}
+#toast .n{font-size:1.9rem;color:#f3d79e}#toast .q{font-size:1rem;opacity:.85;margin-top:.2rem}
+</style></head><body>
+<div id="ask" class="box"><div class="t"></div><div class="s"></div></div>
+<div id="card" class="box"></div>
+<div id="lay" class="box"></div>
+<div id="toast" class="box"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = item => 'nui://vorp_inventory/html/img/items/' + encodeURIComponent(item) + '.png';
+const bar = (name, v, col, txt) => `<div class="row"><span>${name}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${col}"></i></div><b>${txt ?? Math.round(v) + '%'}</b></div>`;
+const mins = m => m == null ? '' : m >= 60 ? Math.floor(m / 60) + 'h ' + Math.round(m % 60) + 'm' : Math.max(1, Math.round(m)) + 'm';
+let toastT;
 window.addEventListener('message', e => {
-  const d = e.data; if (d.action !== 'ask') return;
-  if (!d.text) { a.style.display = 'none'; return; }
-  a.innerHTML = (d.key ? '<kbd>' + esc(d.key) + '</kbd>' : '') + esc(d.text);
-  a.style.display = 'block';
+  const d = e.data;
+  if (d.action === 'ask') {
+    const a = $('ask');
+    if (!d.text) { a.style.display = 'none'; return; }
+    a.querySelector('.t').innerHTML = (d.key ? '<kbd>' + esc(d.key) + '</kbd>' : '') + esc(d.text);
+    a.querySelector('.s').textContent = d.sub || '';
+    a.style.display = 'block';
+  } else if (d.action === 'card') {
+    const c = $('card');
+    if (!d.show) { c.style.display = 'none'; return; }
+    const p = d.d;
+    const wc = p.water < 25 ? '#c0603d' : '#5b9bd5', fc = p.food < 25 ? '#c0603d' : '#a2844d', hc = p.health < 50 ? '#c0603d' : '#79b35b', kc = p.weeds > 60 ? '#c0603d' : '#8a9a52';
+    let when = '';
+    if (p.stage === 'Ripe') when = 'Ripe. Best picked within ' + mins(p.left);
+    else if (p.stage === 'Overripe') when = 'Overripe: rots in ' + mins(p.left);
+    else if (p.dead) when = 'This plant is dead.';
+    else when = p.eta != null ? 'Ripe in about ' + mins(p.eta) + ' with care like this' : 'Not growing right now';
+    c.innerHTML = `<h2><img src="${img(p.item)}" onerror="this.remove()">${esc(p.crop)}</h2><div class="stage">${esc(p.stage)}</div>`
+      + bar('Growth', p.growth, '#d7a553')
+      + bar('Water', p.water, wc) + bar('Soil food', p.food, fc) + bar('Health', p.health, hc) + bar('Weeds', p.weeds, kc)
+      + `<div class="facts">${esc(when)}<br>Care so far: <b style="font-weight:normal;color:#f3d79e">${esc(p.quality)}</b> &nbsp;(${p.yield[0]}–${p.yield[1]} a plant)<br>`
+      + `A watering lasts about ${p.thirst} h${p.raining ? ' · <span style="color:#8fc3ee">rain is watering it</span>' : ''}`
+      + (p.times > 1 ? `<br>Bears ${p.times} times (picked ${p.picks})` : '') + `</div>`
+      + (p.tips && p.tips.length ? `<div class="tips">${p.tips.map(esc).join('<br>')}</div>` : '');
+    c.style.display = 'block';
+  } else if (d.action === 'layout') {
+    const l = $('lay');
+    if (!d.show) { l.style.display = 'none'; return; }
+    l.innerHTML = `<h3>Lay out a garden plot · ${d.w} × ${d.l} m</h3>`
+      + '<kbd>Wheel</kbd>bigger / smaller<br><kbd>Shift</kbd>+<kbd>Wheel</kbd>longer rows only<br><kbd>Ctrl</kbd>+<kbd>Wheel</kbd>more rows only<br>'
+      + '<kbd>Q</kbd><kbd>E</kbd>turn &nbsp; walk to move it<br><kbd>Enter</kbd>stake it out &nbsp; <kbd>Backspace</kbd>cancel'
+      + (d.level ? '<br><kbd>Delete</kbd>level the plot you stand in' : '');
+    l.style.display = 'block';
+  } else if (d.action === 'toast') {
+    const t = $('toast'), p = d.d;
+    t.innerHTML = `<img src="${img(p.item)}" onerror="this.remove()"><div class="n">+${p.n} ${esc(p.label)}</div><div class="q">${esc(p.quality)} harvest${p.overripe ? ' · overripe' : ''}</div>`;
+    t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4500);
+  }
 });
 </script></body></html>

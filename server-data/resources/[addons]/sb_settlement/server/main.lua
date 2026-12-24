@@ -1237,6 +1237,19 @@ exports('ClaimAccess', function(src, at)                 -- -> claim id if the s
     if c and hasAccess(cid, c) then return c.id end
     return nil
 end)
+exports('FarmLand', function(src, at)                  -- -> ok, claim id or nil / false, reason: may this player lay out a garden here
+    local cid = cidOf(src)
+    if not cid or type(at) ~= 'table' and type(at) ~= 'vector3' then return false, 'Not now.' end
+    local p = { x = at.x, y = at.y, z = at.z }
+    local town = Rules.inTown(Config.NoBuild, p)
+    if town then return false, 'You cannot farm this close to ' .. tostring(town) .. '.' end
+    local c = claimAt(p)
+    if c then
+        if hasAccess(cid, c) then return true, c.id end
+        return false, 'This land is claimed by someone else.'
+    end
+    return true, nil
+end)
 exports('PieceNear', function(src, key, reach)           -- -> piece id, owner of the nearest such piece the player may use
     local cid, at = cidOf(src), posOf(src)
     if not cid or not at then return nil end
