@@ -1,6 +1,6 @@
 -- Farming (from Wasteland Core's farm plots, rewritten for RedM).
 -- Buy a garden plot (small, medium, large) and place it: a see-through copy follows where you look.
--- Hold your look on the plot and press Left Alt to open it: every spot, what grows there, how far along,
+-- Hold your look on the plot and press G to open it: every spot, what grows there, how far along,
 -- the plot's water, and buttons to plant, water, harvest, pull up and pick the plot up.
 -- Plants only grow while the plot has water; a full water jug or rain waters it.
 Config = {}
@@ -10,7 +10,7 @@ Config.Stream = 150.0            -- plots are shown this close (metres)
 Config.MaxPlots = 8              -- plots one character may have placed
 Config.MaxWater = 180            -- a plot holds at most this much water (minutes of growing)
 Config.SeedBack = 0.6            -- chance a harvest also gives 1 - 2 seeds back
-Config.Reach = 3.0               -- Left Alt opens a plot this close
+Config.Reach = 3.0               -- G opens a plot this close
 Config.Water = { full = 'wateringcan', empty = 'wateringcan_empty', uses = 8 }   -- a full jug pours 8 times
 Config.Rain = { rain = true, drizzle = true, shower = true, thunderstorm = true, hurricane = true, sleet = true }   -- weathersync weather that waters plots
 

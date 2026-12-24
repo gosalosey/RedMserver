@@ -119,7 +119,7 @@ RegisterNetEvent('sb_farming:placed', function(key, x, y, z, h, zs)
     plots[id] = p
     broadcast(p)
     skillAdd(src, 3)
-    tell(src, kind.label .. ' placed. Look at it and press Left Alt to plant seeds and water it.', 7000)
+    tell(src, kind.label .. ' placed. Walk up to it and press G to plant seeds and water it.', 7000)
 end)
 
 ---------------------------------------------------------------------------

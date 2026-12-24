@@ -1,12 +1,12 @@
 -- Farming (client): draws garden plots (mounded beds and plants, spawned here only), places a plot from its item
--- (a see-through copy follows where you look), and Left Alt at a plot opens its screen.
+-- (a see-through copy follows where you look), and G at a plot opens its screen.
 local plots, spawned = {}, {}            -- id -> info from the server; id -> { beds = {}, plants = {}, veg = {}, sig }
 local placing, uiOpen = false, false
 local function Yes(v) return v == true or v == 1 end
 local K = { ENTER = 0xC7B5340A, BACK = 0x156F7119, WHEEL_UP = 0xCC1075A7, WHEEL_DOWN = 0xFD0F0C2C, WHEEL_UP2 = 0xF78D7337, WHEEL_DOWN2 = 0xD0842EDF,
-    ATTACK = 0x07CE1E61, AIM = 0xF84FA74F, MELEE = 0xB2F377E8, ALT = 0x8AAA0AD4 }
+    ATTACK = 0x07CE1E61, AIM = 0xF84FA74F, MELEE = 0xB2F377E8, G = 0x760A9C6F }
 local BLOCK = { K.ENTER, K.BACK, K.WHEEL_UP, K.WHEEL_DOWN, K.WHEEL_UP2, K.WHEEL_DOWN2, K.ATTACK, K.AIM, K.MELEE }
-local VK_ALT = 0x12
+local VK_G = 0x47
 local PLANTS_VEG = 1 + 2 + 4 + 8 + 16 + 32 + 256
 local function tapped(k) return Yes(IsDisabledControlJustPressed(0, k)) or Yes(IsControlJustPressed(0, k)) end
 local function tip(msg, ms) TriggerEvent('vorp:TipRight', msg, ms or 4000) end
@@ -184,7 +184,7 @@ RegisterNetEvent('sb_farming:place', function(key)
 end)
 
 ---------------------------------------------------------------------------
--- Left Alt at a plot: its screen
+-- G at a plot: its screen
 ---------------------------------------------------------------------------
 local openId
 local function nearestPlot()
@@ -235,8 +235,7 @@ CreateThread(function()
         local id = (not placing and not uiOpen and not Yes(IsPedOnMount(ped)) and not Yes(IsPedInAnyVehicle(ped, false))) and nearestPlot() or nil
         if id ~= hintShown then hintShown = id SendNUIMessage({ action = 'hint', show = id ~= nil }) end
         if id then
-            DisableControlAction(0, K.ALT, true)
-            if Yes(IsRawKeyPressed(VK_ALT)) then TriggerServerEvent('sb_farming:open', id) Wait(500) end
+            if Yes(IsRawKeyPressed(VK_G)) or tapped(K.G) then TriggerServerEvent('sb_farming:open', id) Wait(500) end
             Wait(0)
         else
             if uiOpen and openId and plots[openId] then
