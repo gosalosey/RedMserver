@@ -9,6 +9,64 @@ Config.Wagons = {
     chuckwagon000x = { job = 'chuck',  plates = { 5, 8 },  tip = 'Chuck wagon: stop in a town (on the map) and press K to find a hungry crew. It can haul freight too.' },
     chuckwagon002x = { job = 'chuck',  plates = { 8, 14 }, tip = 'Large chuck wagon: stop in a town (on the map) and press K to find a bigger hungry crew. It can haul freight too.' },
     cart06         = { job = 'market', tip = 'Market cart: fill it (U), park in a town (on the map), step down and press K to open your stall. It can haul freight too.' },
+    wagon03x       = { job = 'crew',   party = 4, tip = 'Work wagon: stop in a town (blue on the map) and press K to pick up workers for a work site.' },
+    supplywagon    = { job = 'supply', tip = 'Supply wagon: stop in a town (purple on the map) and press K to load supplies for an outpost. Drive gently.' },
+    wagon02x       = { job = 'heavy',  tip = 'Large wagon: stop at an oil field, mine or quarry (aqua on the map) and press K to load a heavy haul for town.' },
+    cart01         = { job = 'store',  tip = 'Farm cart: stop at a train station (brown on the map) and press K to carry freight to a general store.' },
+    cart02         = { job = 'store',  tip = 'Hand cart: stop at a train station (brown on the map) and press K to carry freight to a general store.' },
+    cart03         = { job = 'store',  tip = 'Long cart: stop at a train station (brown on the map) and press K to carry freight to a general store.' },
+    cart05         = { job = 'store',  tip = 'Small cart: stop at a train station (brown on the map) and press K to carry freight to a general store.' },
+}
+-- how each kind of work shows on the map while you have that wagon out: where to start, its icon and its color
+Config.Map = {
+    coach  = { list = 'Stops',    name = 'Coach stop',     sprite = 'blip_player_coach',             color = 'BLIP_MODIFIER_MP_COLOR_6' },   -- yellow
+    chuck  = { list = 'Stops',    name = 'Hungry crews',   sprite = 'blip_mp_travelling_saleswoman', color = 'BLIP_MODIFIER_MP_COLOR_4' },   -- orange
+    market = { list = 'Stops',    name = 'Market place',   sprite = 'blip_mp_travelling_saleswoman', color = 'BLIP_MODIFIER_MP_COLOR_8' },   -- green
+    hunt   = { list = 'Butchers', name = 'Butcher',        sprite = 'blip_shop_animal_trapper',      color = 'BLIP_MODIFIER_MP_COLOR_2' },   -- red
+    crew   = { list = 'Stops',    name = 'Workers wanted', sprite = 'blip_mp_base',                  color = 'BLIP_MODIFIER_MP_COLOR_1' },   -- blue
+    supply = { list = 'Stops',    name = 'Supply depot',   sprite = 'blip_post_office',              color = 'BLIP_MODIFIER_MP_COLOR_3' },   -- purple
+    heavy  = { list = 'Yards',    name = 'Heavy haul',     sprite = 'blip_mp_base',                  color = 'BLIP_MODIFIER_MP_COLOR_5' },   -- aqua
+    store  = { list = 'Stations', name = 'Station freight', sprite = 'blip_ambient_train',           color = 'BLIP_MODIFIER_MP_COLOR_9' },   -- brown
+}
+Config.DestColor = 'BLIP_MODIFIER_MP_COLOR_32'   -- where you are headed: white
+
+-- the new wagon jobs: pick up at a place of 'from', drop at one of 'to'. Pay = base + perKm, at most max, and decided by the server
+Config.Hauls = {
+    crew   = { from = 'Stops', to = 'Sites', minTrip = 800.0, base = 2.00, perKm = 1.30, perHead = 0.15, max = 22.0, rest = 20, people = true,
+               ask = 'Look for workers', drop = 'Let the workers off', what = 'Workers', done = 'The workers jumped down and went to work. They paid $%.2f.' },
+    supply = { from = 'Stops', to = 'Outposts', minTrip = 800.0, base = 3.00, perKm = 1.60, max = 30.0, rest = 30, care = 10,
+               ask = 'Load supplies', drop = 'Unload the supplies', what = 'Supplies', done = 'The supplies are in. %s You were paid $%.2f.' },
+    heavy  = { from = 'Yards', to = 'Stops', minTrip = 800.0, base = 4.00, perKm = 1.90, max = 35.0, rest = 30, care = 8,
+               ask = 'Load the heavy haul', drop = 'Unload the haul', what = 'Heavy haul', done = 'The load is off. %s You were paid $%.2f.' },
+    store  = { from = 'Stations', to = 'Stores', minTrip = 100.0, maxTrip = 2500.0, base = 1.50, perKm = 1.50, max = 8.0, rest = 15, care = 12,
+               ask = 'Load station freight', drop = 'Deliver to the store', what = 'Store goods', done = 'The storekeeper signed for it. %s You were paid $%.2f.' },
+}
+-- places for them (the train stations' own spots, the stores' doors)
+Config.Sites = {
+    { name = 'Heartland Oil Fields', at = vector3(511.73, 654.95, 115.68) },  { name = 'Annesburg coal mine', at = vector3(2962.68, 1293.74, 43.91) },
+    { name = 'Bacchus bridge works', at = vector3(572.01, 1713.87, 187.76) }, { name = 'Flatneck quarry', at = vector3(-318.58, -339.57, 89.84) },
+    { name = 'Wallace lumber camp', at = vector3(-1319.96, 388.26, 95.49) },  { name = 'Emerald Ranch', at = vector3(1529.37, 422.22, 90.36) },
+    { name = 'Riggs Station', at = vector3(-1090.56, -588.42, 81.37) },
+}
+Config.Outposts = {
+    { name = 'Wapiti', at = vector3(482.06, 2215.17, 247.16) },              { name = 'Wallace Station', at = vector3(-1319.96, 388.26, 95.49) },
+    { name = 'Riggs Station', at = vector3(-1090.56, -588.42, 81.37) },      { name = 'Emerald Station', at = vector3(1529.37, 422.22, 90.36) },
+    { name = 'Bacchus Station', at = vector3(572.01, 1713.87, 187.76) },     { name = 'Flatneck Station', at = vector3(-318.58, -339.57, 89.84) },
+}
+Config.Yards = {
+    { name = 'Heartland Oil Fields', at = vector3(511.73, 654.95, 115.68) },  { name = 'Annesburg coal mine', at = vector3(2962.68, 1293.74, 43.91) },
+    { name = 'Flatneck quarry', at = vector3(-318.58, -339.57, 89.84) },      { name = 'Bacchus timber', at = vector3(572.01, 1713.87, 187.76) },
+}
+Config.Stations = {
+    { name = 'Valentine Station', at = vector3(-158.18, 635.39, 113.52) },    { name = 'Rhodes Station', at = vector3(1226.74, -1310.03, 76.47) },
+    { name = 'Saint Denis Station', at = vector3(2732.33, -1445.62, 45.77) }, { name = 'Van Horn Station', at = vector3(2895.65, 645.07, 57.12) },
+    { name = 'Annesburg Station', at = vector3(2962.68, 1293.74, 43.91) },    { name = 'Emerald Station', at = vector3(1529.37, 422.22, 90.36) },
+    { name = 'Riggs Station', at = vector3(-1090.56, -588.42, 81.37) },       { name = 'Wallace Station', at = vector3(-1319.96, 388.26, 95.49) },
+}
+Config.Stores = {
+    { name = 'Valentine General Store', at = vector3(-324.63, 803.98, 116.88) },  { name = 'Rhodes General Store', at = vector3(1330.23, -1293.41, 76.02) },
+    { name = 'Strawberry General Store', at = vector3(-1789.66, -387.92, 159.32) }, { name = 'Blackwater General Store', at = vector3(-784.74, -1321.73, 42.88) },
+    { name = 'Saint Denis General Store', at = vector3(2824.86, -1319.74, 45.76) }, { name = 'Van Horn General Store', at = vector3(3025.42, 561.79, 43.72) },
 }
 Config.FreightTip = 'This wagon can haul freight: talk to a freight clerk in any town.'
 

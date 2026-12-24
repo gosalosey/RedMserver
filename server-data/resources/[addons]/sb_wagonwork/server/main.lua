@@ -19,7 +19,8 @@ local function wagon(src, job)                             -- the player's own w
     if dist(w.at, me) > 15.0 then return end
     return w
 end
-local function stopAt(p) for i, s in ipairs(Config.Stops) do if dist(p, s.at) < Config.StopReach then return i end end end
+local function at(s) return s.at or s end                    -- a place: { name, at } (or a bare vector)
+local function stopAt(p, list) for i, s in ipairs(Config[list or 'Stops']) do if dist(p, at(s)) < Config.StopReach then return i end end end
 local function locked(src, f) if busy[src] then return end busy[src] = true; local ok, e = pcall(f); busy[src] = nil; if not ok then print('[sb_wagonwork] ' .. tostring(e)) end end
 
 local function room(cid)
@@ -140,7 +141,8 @@ RegisterNetEvent('sb_wagonwork:ask', function()
     local src = source
     if soon(src, 'ask', 1200) then return end
     local w, c = wagon(src), character(src)
-    local from = w and stopAt(w.at)
+    local H = w and Config.Hauls[w.kind.job]
+    local from = w and stopAt(w.at, H and H.from)
     if not from or not c then return end
     local j = jobs[src]
     if j and j.stage ~= 'offer' then return end
@@ -160,15 +162,28 @@ RegisterNetEvent('sb_wagonwork:ask', function()
         local travel = cents(C.base + C.perKm * d / 1000)
         jobs[src] = { type = 'chuck', stage = 'offer', wagon = w.id, from = from, to = to, d = d, n = n, travel = travel, till = os.time() + 60 }
         jobs[src].view = { type = 'chuck', stage = 'offer', to = to, n = n, pay = travel, km = cents(d / 1000), secs = 60 }
+    elseif H then
+        local fromAt, l = at(Config[H.from][from]), {}
+        for i, p in ipairs(Config[H.to]) do
+            local d = dist(at(p), fromAt)
+            if d >= H.minTrip and d <= (H.maxTrip or 1e9) then l[#l + 1] = { i, d } end
+        end
+        if #l == 0 then return tell(src, 'Nobody here needs that hauled right now. Try another place.') end
+        local t = pick(l)
+        local n = H.people and math.random(2, w.kind.party or 3) or 1
+        local fare = cents(math.min(H.max, (H.base + H.perKm * t[2] / 1000) * (1 + (H.perHead or 0) * (n - 1))))
+        jobs[src] = { type = w.kind.job, haul = true, stage = 'offer', wagon = w.id, from = from, to = t[1], list = H.to, d = t[2], n = n, fare = fare, till = os.time() + 60, bumps = 0 }
+        jobs[src].view = { type = w.kind.job, haul = true, stage = 'offer', to = t[1], list = H.to, n = n, pay = fare, km = cents(t[2] / 1000), secs = 60 }
     else return end
     send(src)
 end)
 RegisterNetEvent('sb_wagonwork:accept', function()
     local src = source
     local j, w = jobs[src], wagon(src)
-    if not j or j.stage ~= 'offer' or not w or w.id ~= j.wagon or stopAt(w.at) ~= j.from then return end
+    if not j or j.stage ~= 'offer' or not w or w.id ~= j.wagon or stopAt(w.at, j.haul and Config.Hauls[j.type].from) ~= j.from then return end
     if os.time() > j.till then return drop(src, 'They did not wait.') end
-    if j.type == 'coach' then j.stage = 'board'; j.till = os.time() + 90
+    if j.type == 'coach' or (j.haul and Config.Hauls[j.type].people) then j.stage = 'board'; j.till = os.time() + 90
+    elseif j.haul then j.stage = 'drive'; j.left = os.time(); j.till = os.time() + 3600
     else j.stage = 'drive'; j.left = os.time(); j.till = os.time() + Config.Chuck.minutes * 60; j.view.secs = Config.Chuck.minutes * 60 end
     j.view.stage = j.stage
     send(src)
@@ -180,7 +195,7 @@ RegisterNetEvent('sb_wagonwork:boarded', function(n)
     if not j or j.stage ~= 'board' or math.type(n) ~= 'integer' then return end
     if n < 1 then return drop(src, 'They could not get in, and went another way.') end
     if n < j.n then                                        -- not enough seats: the fare is for those who got in
-        local C = Config.Coach
+        local C = j.haul and Config.Hauls[j.type] or Config.Coach
         j.fare = cents(j.fare * (1 + C.perHead * (n - 1)) / (1 + C.perHead * (j.n - 1))); j.n = n
     end
     j.stage, j.left, j.view.stage, j.view.pay, j.view.n = 'drive', os.time(), 'drive', j.fare, j.n
@@ -190,11 +205,25 @@ RegisterNetEvent('sb_wagonwork:boarded', function(n)
 end)
 RegisterNetEvent('sb_wagonwork:bump', function()           -- a hard knock only ever costs the driver
     local j = jobs[source]
-    if not j or j.type ~= 'coach' or j.stage ~= 'drive' or soon(source, 'bump', 2500) then return end
+    if not j or not (j.type == 'coach' or (j.haul and Config.Hauls[j.type].care)) or j.stage ~= 'drive' or soon(source, 'bump', 2500) then return end
     j.bumps = j.bumps + 1
     j.view.bumps = j.bumps
 end)
-local function arrived(j, w) return w and w.id == j.wagon and dist(w.at, Config.Stops[j.to].at) < Config.StopReach + 5.0 and os.time() - j.left >= j.d / Config.MaxSpeed end
+local function arrived(j, w) return w and w.id == j.wagon and dist(w.at, at(Config[j.list or 'Stops'][j.to])) < Config.StopReach + 5.0 and os.time() - j.left >= j.d / Config.MaxSpeed end
+RegisterNetEvent('sb_wagonwork:drop', function()          -- the end of a haul: workers off, or the load delivered
+    local src = source
+    if soon(src, 'drop', 1000) then return end
+    local j, w, c = jobs[src], wagon(src), character(src)
+    if not j or not j.haul or j.stage ~= 'drive' or not c or not arrived(j, w) then return end
+    local H = Config.Hauls[j.type]
+    local care = H.care and math.max(40, 100 - j.bumps * H.care) or 100
+    jobs[src] = nil
+    rest[src] = os.time() + H.rest
+    local got = pay(c, j.fare * care / 100)
+    local how = care >= 90 and 'Not a scratch on it.' or care >= 60 and 'A few things got knocked about.' or 'Much of it arrived broken.'
+    tell(src, got <= 0 and DONE or (H.people and H.done:format(got) or H.done:format(how, got)))
+    send(src)
+end)
 RegisterNetEvent('sb_wagonwork:arrive', function()
     local src = source
     if soon(src, 'arrive', 1000) then return end
