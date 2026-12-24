@@ -16,6 +16,9 @@ kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4re
 .tips{margin-top:.5rem;font-size:.85rem;color:#f0b37a;line-height:1.4}
 #lay{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;font-size:.9rem;line-height:1.75}
 #lay h3{margin:0 0 .3rem;font-weight:normal;color:#f3d79e;font-size:1.15rem}
+#sow{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;font-size:.9rem;line-height:1.7;min-width:17rem}
+#sow h3{margin:0 0 .3rem;font-weight:normal;color:#f3d79e;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}#sow h3 img{width:2rem;height:2rem;object-fit:contain}
+#sow .big{font-size:1.05rem;margin:.2rem 0 .45rem}#sow .warn{color:#f0b37a}
 #toast{position:fixed;left:50%;top:22vh;transform:translate(-50%,-1rem);padding:1rem 2rem;text-align:center;opacity:0;transition:opacity .4s,transform .4s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast img{width:5rem;height:5rem;object-fit:contain;filter:drop-shadow(0 0 3px #000)}
@@ -25,6 +28,7 @@ kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4re
 <div id="card" class="box"></div>
 <div id="lay" class="box"></div>
 <div id="toast" class="box"></div>
+<div id="sow" class="box"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -64,8 +68,19 @@ window.addEventListener('message', e => {
     l.innerHTML = `<h3>Lay out a garden plot Â· ${d.w} Ã— ${d.l} m</h3>`
       + '<kbd>Wheel</kbd>bigger / smaller<br><kbd>Shift</kbd>+<kbd>Wheel</kbd>longer rows only<br><kbd>Ctrl</kbd>+<kbd>Wheel</kbd>more rows only<br>'
       + '<kbd>Q</kbd><kbd>E</kbd>turn &nbsp; walk to move it<br><kbd>Enter</kbd>stake it out &nbsp; <kbd>Backspace</kbd>cancel'
-      + (d.level ? '<br><kbd>Delete</kbd>level the plot you stand in' : '');
+      + (d.level ? '<br><kbd>Delete</kbd><span style="color:#f0b37a">remove the plot you stand in</span>' : '');
     l.style.display = 'block';
+  } else if (d.action === 'sow') {
+    const s = $('sow');
+    if (!d.show) { s.style.display = 'none'; return; }
+    const have = d.have == null ? '…' : d.have, use = d.have == null ? d.spots : Math.min(d.spots, d.have);
+    s.innerHTML = `<h3><img src="${img(d.item)}" onerror="this.remove()">Sow ${esc(d.crop)}</h3>`
+      + `<div class="big">${d.w} × ${d.l} squares · ${d.spots} plant spots (${d.per} a square)</div>`
+      + `Uses <b style="font-weight:normal;color:#f3d79e">${use}</b> seeds · you have ${have}`
+      + (d.have != null && d.have < d.spots ? '<br><span class="warn">Not enough seeds: it sows as many as you have</span>' : '')
+      + (d.blocked ? `<br><span class="warn">${d.blocked} square${d.blocked > 1 ? 's' : ''} in red hold another crop or are not worked</span>` : '')
+      + '<br><kbd>Wheel</kbd>bigger / smaller &nbsp; <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+<kbd>Wheel</kbd>one way<br>walk to move it &nbsp; <kbd>Enter</kbd>sow &nbsp; <kbd>Backspace</kbd>cancel';
+    s.style.display = 'block';
   } else if (d.action === 'toast') {
     const t = $('toast'), p = d.d;
     t.innerHTML = `<img src="${img(p.item)}" onerror="this.remove()"><div class="n">+${p.n} ${esc(p.label)}</div><div class="q">${esc(p.quality)} harvest${p.overripe ? ' Â· overripe' : ''}</div>`;

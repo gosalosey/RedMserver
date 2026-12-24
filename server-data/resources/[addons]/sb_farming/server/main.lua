@@ -182,11 +182,11 @@ RegisterNetEvent('sb_farming:make', function(d)
     tell(src, ('Plot staked out: %d by %d. Work each square with the hoe (G) to raise the beds.'):format(w, l), 7000)
 end)
 
-RegisterNetEvent('sb_farming:level', function(id)
+RegisterNetEvent('sb_farming:level', function(id)                -- the owner removes a plot (and anything still in it)
     local src = source
     local cid, pl = cidOf(src), plots[math.tointeger(id) or -1]
-    if not cid or not pl or pl.owner ~= cid then return end
-    for _, p in pairs(plants) do if p.plot == pl.id and not p.dead then return tell(src, 'Harvest or clear the plants first.') end end
+    if not cid or not pl then return end
+    if pl.owner ~= cid then return tell(src, 'Only the one who laid out this plot can level it.') end
     local me = where(src)
     if not me or math.sqrt((me.x - pl.x) ^ 2 + (me.y - pl.y) ^ 2) > P.max + 3 then return end
     for _, p in pairs(plants) do if p.plot == pl.id then dropPlant(p) end end
@@ -358,6 +358,61 @@ RegisterNetEvent('sb_farming:use', function(id, c, kind, item)
         tell(src, 'You worked the fertilizer into the soil.')
     end
     savePlot(pl)
+    busy[src] = nil
+end)
+
+-- sowing an area of a plot at once: the client sends the squares picked; plants every free spot there until the seeds run out
+local function seedCount(src, item)
+    local ok, n = pcall(function() return Inv:getItemCount(src, nil, item) end)
+    return ok and tonumber(n) or 0
+end
+RegisterNetEvent('sb_farming:seedCount', function(item)
+    local src = source
+    if type(item) ~= 'string' or not seedCrop[item] then return end
+    TriggerClientEvent('sb_farming:seedCount', src, item, seedCount(src, item))
+end)
+RegisterNetEvent('sb_farming:sow', function(id, cells, item)
+    local src = source
+    local cid, me = cidOf(src), where(src)
+    local pl = plots[math.tointeger(id) or -1]
+    local cropId = type(item) == 'string' and seedCrop[item]
+    local cr = cropId and Config.Crops[cropId]
+    if not ready or not cid or not me or not pl or not cr or busy[src] or type(cells) ~= 'table' or #cells > pl.w * pl.l then return end
+    if math.sqrt((me.x - pl.x) ^ 2 + (me.y - pl.y) ^ 2) > math.max(pl.w, pl.l) / 2 + 3 then return end
+    if not mayWork(src, cid, pl) then return tell(src, 'That is not your garden.') end
+    busy[src] = true
+    local now = os.time()
+    local have = seedCount(src, item)
+    local plan, seen = {}, {}
+    for _, c in ipairs(cells) do
+        c = math.tointeger(c)
+        if c and c >= 1 and c <= pl.w * pl.l and not seen[c] and tilled(pl, c) then
+            seen[c] = true
+            local list = inCell(pl.id, c)
+            if not list[1] or list[1].crop == cropId then
+                local used = {}
+                for _, p in ipairs(list) do used[p.slot] = true end
+                for s = 1, cr.per do
+                    if not used[s] and #plan < have then plan[#plan + 1] = { c = c, s = s, w = list[1] and list[1].water or 0, wd = list[1] and list[1].weeds or 0 } end
+                end
+            end
+        end
+    end
+    if #plan == 0 then busy[src] = nil return tell(src, have == 0 and 'You have no seeds of that kind.' or 'There is no free room for that crop there.') end
+    if Inv:subItem(src, item, #plan) == false then busy[src] = nil return tell(src, 'You have no seeds of that kind.') end
+    local done = 0
+    for _, q in ipairs(plan) do
+        local p = { plot = pl.id, cell = q.c, slot = q.s, crop = cropId, growth = 0, water = q.w, food = C.startFood, health = 100,
+            weeds = q.wd, ripe = 0, picks = 0, qsum = 0, qh = 0, dead = false, last = now }
+        local ok, nid = pcall(MySQL.insert.await, 'INSERT INTO sb_farm_plants (plot, cell, slot, crop, growth, water, food, health, weeds, ripe, picks, qsum, qh, dead, last) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            { p.plot, p.cell, p.slot, cropId, 0, p.water, p.food, 100, p.weeds, 0, 0, 0, 0, 0, now })
+        if ok and nid then p.id = nid plants[nid] = p sendPlant(p) done = done + 1 end
+    end
+    if done < #plan then Inv:addItem(src, item, #plan - done) end
+    pl.seen = now
+    savePlot(pl)
+    skillAdd(src, 1 + done // 2)
+    tell(src, ('You sowed %d %s plants. Water them in.'):format(done, cr.label), 6000)
     busy[src] = nil
 end)
 

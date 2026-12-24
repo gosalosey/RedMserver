@@ -213,6 +213,7 @@ local function myPlotHere()
     local me = GetEntityCoords(PlayerPedId())
     for _, pl in pairs(plots) do if cellAt(pl, me.x, me.y, 0.5) and math.abs(me.z - pl.z) < 3 then return pl end end
 end
+local confirmLevel
 local function line(a, b, r, g, bl) DrawLine(a.x, a.y, a.z, b.x, b.y, b.z, r, g, bl, 230) end
 
 RegisterNetEvent('sb_farming:layout', function()
@@ -265,8 +266,14 @@ RegisterNetEvent('sb_farming:layout', function()
         end
         if tapped(K.BACK) then break end
         if mine and Yes(IsRawKeyPressed(VK_DELETE)) then
-            TriggerServerEvent('sb_farming:level', mine.id)
-            break
+            local n = 0 for _, p in pairs(plants) do if p.plot == mine.id and not p.dead then n = n + 1 end end
+            if confirmLevel and GetGameTimer() < confirmLevel then
+                TriggerServerEvent('sb_farming:level', mine.id)
+                confirmLevel = nil
+                break
+            end
+            confirmLevel = GetGameTimer() + 5000
+            tip(n > 0 and ('Press Delete again to level this plot. The %d plants in it will be lost.'):format(n) or 'Press Delete again to level this plot.', 5000)
         end
         if tapped(K.ENTER) then
             if not ok then tip('The ground is too uneven there. Find flatter land.')
@@ -320,9 +327,88 @@ local function work(pl, c, scenario, secs)              -- face the square and d
     return okDone
 end
 
+-- using seeds: pick an area of the plot (it follows you; wheel sizes it), Enter sows every free spot in it
+local seedHave = {}
+RegisterNetEvent('sb_farming:seedCount', function(item, n) seedHave[item] = n end)
+local cropOfSeed = {}
+for id, cr in pairs(Config.Crops) do cropOfSeed[cr.seed] = id end
+local function sowArea(pl, item)
+    local cr = Config.Crops[cropOfSeed[item]]
+    seedHave[item] = nil
+    TriggerServerEvent('sb_farming:seedCount', item)
+    laying = true
+    local cw, rw = 1, 1
+    local sent = ''
+    while true do
+        Wait(0)
+        for _, k in ipairs(BLOCK) do DisableControlAction(0, k, true) end
+        local ped = PlayerPedId()
+        if Yes(IsEntityDead(ped)) or Yes(IsPedOnMount(ped)) or not plots[pl.id] then break end
+        pl = plots[pl.id]
+        local me = GetEntityCoords(ped)
+        local anchor = cellAt(pl, me.x, me.y, 1.5)
+        if not anchor then break end
+        local shift, ctrl = held(K.SHIFT), held(K.CTRL)
+        local wheel = ((tapped(K.WHEEL_UP) or tapped(K.WHEEL_UP2)) and 1 or 0) - ((tapped(K.WHEEL_DOWN) or tapped(K.WHEEL_DOWN2)) and 1 or 0)
+        if wheel ~= 0 then
+            if not ctrl then rw = math.max(1, math.min(pl.l, rw + wheel)) end
+            if not shift then cw = math.max(1, math.min(pl.w, cw + wheel)) end
+        end
+        local col0, row0 = (anchor - 1) % pl.w + 1, (anchor - 1) // pl.w + 1
+        local c1 = math.max(1, math.min(pl.w - cw + 1, col0 - (cw - 1) // 2))
+        local r1 = math.max(1, math.min(pl.l - rw + 1, row0 - (rw - 1) // 2))
+        local cells, spots, blocked = {}, 0, 0
+        for r = r1, r1 + rw - 1 do
+            for col = c1, c1 + cw - 1 do
+                local c = (r - 1) * pl.w + col
+                local list = inCell(pl.id, c)
+                local okCell = tilledAt(pl, c) and (not list[1] or list[1].crop == cropOfSeed[item])
+                local free = okCell and math.max(0, cr.per - #list) or 0
+                if okCell then cells[#cells + 1] = c spots = spots + free else blocked = blocked + 1 end
+                local ox, oy = cellOff(pl, c)
+                local z = (pl.zs[c] or pl.z) + 0.3
+                local function at(dx, dy) local x, y = toWorld(pl, ox + dx, oy + dy) return vector3(x, y, z) end
+                local a, b, cc, d = at(-.45, -.45), at(.45, -.45), at(.45, .45), at(-.45, .45)
+                local R, Gc, B = 235, 200, 90
+                if not okCell then R, Gc, B = 220, 70, 60 elseif free == 0 then R, Gc, B = 150, 150, 150 end
+                line(a, b, R, Gc, B) line(b, cc, R, Gc, B) line(cc, d, R, Gc, B) line(d, a, R, Gc, B)
+            end
+        end
+        local have = seedHave[item]
+        local key = ('%d|%d|%d|%d|%s'):format(cw, rw, spots, blocked, tostring(have))
+        if key ~= sent then
+            sent = key
+            SendNUIMessage({ action = 'sow', show = true, crop = cr.label, item = item, w = cw, l = rw, spots = spots, per = cr.per, have = have, blocked = blocked })
+        end
+        if tapped(K.BACK) then break end
+        if tapped(K.ENTER) then
+            if spots == 0 then tip('There is no free room for ' .. cr.label .. ' in that area.')
+            elseif have == 0 then tip('You have no ' .. cr.label .. ' seeds.')
+            else
+                SendNUIMessage({ action = 'sow', show = false })
+                laying = false
+                busy = true
+                local n = math.min(spots, have or spots)
+                if work(pl, cells[1], 'WORLD_HUMAN_FARMER_WEEDING', math.min(15, 3 + n * 0.35)) then
+                    TriggerServerEvent('sb_farming:sow', pl.id, cells, item)
+                end
+                Wait(500)
+                busy = false
+                return
+            end
+        end
+    end
+    laying = false
+    SendNUIMessage({ action = 'sow', show = false })
+end
+
 RegisterNetEvent('sb_farming:useHere', function(kind, item)
     if busy or laying then return end
     local pl, c = standing()
+    if kind == 'seed' and pl then
+        if not pl.till:find('1') then return tip('Work the soil with the hoe first (G).') end
+        return sowArea(pl, item)
+    end
     if not pl then return tip(kind == 'seed' and 'Stand on a worked bed in your garden plot to plant. Lay one out with a hoe.' or 'Stand on a bed with plants in it to feed them.', 5000) end
     if kind == 'seed' and not tilledAt(pl, c) then return tip('Work this square with the hoe first (G).') end
     busy = true
@@ -341,7 +427,7 @@ local function nameOf(list) local p = list[1] return p and Config.Crops[p.crop] 
 local function whatHere(pl, c)                           -- -> action, prompt, small line
     local list = inCell(pl.id, c)
     if pl.till:find('0') then return 'till', 'Work the soil with the hoe', ('Turns the whole %d x %d plot into beds'):format(pl.w, pl.l) end
-    if #list == 0 then return nil, 'Worked bed, ready to plant', 'Use seeds from your satchel standing here' end
+    if #list == 0 then return nil, 'Worked bed, ready to plant', 'Use seeds from your satchel here · use the hoe here to remove the plot' end
     local ripe, dead, weeds, dry, g = false, false, false, false, 0
     for _, p in ipairs(list) do
         if p.dead then dead = true
