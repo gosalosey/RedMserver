@@ -2,7 +2,7 @@
 local Core = exports.vorp_core:GetCore()
 local LMB, KEY_F, MOUSE = 0x07B8BEAF, 0x46, 0x01
 local MUTED = { LMB, 0x07CE1E61, 0xF84FA74F, 0xB2F377E8 }   -- no punching or aiming with it: attack, aim, melee
-local LOOP, ONCE = 31, 30                                -- upper body only, so you can walk about with it
+local LOOP, ONCE = 1 + 16 + 32, 16 + 32                  -- loop / once, upper body, as a second layer: you keep walking and turning
 local now                                                -- { kind, i, a, prop, left }: what you have going
 local ending = false
 
@@ -21,7 +21,7 @@ local function dict(d)
 end
 local function play(clip, flag)
     if not dict(clip[1]) then return false end
-    TaskPlayAnim(PlayerPedId(), clip[1], clip[2], 4.0, -4.0, -1, flag, 0.0, false, 0, false, '', false)
+    TaskPlayAnim(PlayerPedId(), clip[1], clip[2], 1.5, -1.5, -1, flag, 0.0, false, 0, false, '', false)   -- slow blends: no jerk between poses
     return true
 end
 local function length(clip, other)
