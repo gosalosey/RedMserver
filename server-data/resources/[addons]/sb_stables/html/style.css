@@ -119,6 +119,12 @@ input::placeholder { color:#94815f; }
 #card .next { margin-top:1rem; color:var(--dim); line-height:1.4; }
 #card .stat .bar i { background:var(--good); }
 
+#pick { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:26rem; z-index:6; padding:1.4rem 1.6rem; border-radius:.7rem; border:1px solid var(--brass); background:linear-gradient(rgba(50,34,23,.97),rgba(28,19,13,.97)); box-shadow:0 1rem 3rem rgba(0,0,0,.6); }
+#pick h2 { font-size:1.6rem; margin-bottom:.8rem; }
+#pick button.w { display:block; width:100%; text-align:left; margin:.35rem 0; padding:.6rem .8rem; border:1px solid var(--brass); border-radius:.4rem; background:rgba(0,0,0,.25); color:inherit; font:inherit; cursor:pointer; }
+#pick button.w:hover { background:rgba(243,212,143,.15); }
+#pick button.w small { display:block; color:var(--dim); }
+#pick .foot { margin-top:.8rem; text-align:right; color:var(--dim); font-size:.85rem; }
 #hint { position:fixed; right:1.2rem; bottom:1.2rem; padding:.3rem .65rem; border-radius:.35rem; background:rgba(20,13,8,.6); font-size:.9rem; pointer-events:none; }
 #hint b { display:inline-block; min-width:1.35rem; text-align:center; margin:0 .15rem 0 .35rem; border:1px solid var(--brass); border-radius:.2rem; color:#f3d48f; font-size:.8rem; }
 #hint b:first-child { margin-left:0; }

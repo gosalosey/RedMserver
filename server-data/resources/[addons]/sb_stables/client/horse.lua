@@ -199,8 +199,26 @@ function Horse.call(kind)
         return Horse.tip('Your wagon goes back to the stable.')
     end
     if ped and kind == 'horse' then sendCores() end
+    if kind == 'wagon' then return TriggerServerEvent('sb_stables:wagonList') end   -- more than one: the player picks
     TriggerServerEvent('sb_stables:call', kind)
 end
+local picking = false
+RegisterNetEvent('sb_stables:wagonList', function(list)
+    if type(list) ~= 'table' or #list == 0 then return TriggerServerEvent('sb_stables:call', 'wagon') end      -- the server says why not
+    if #list == 1 then return TriggerServerEvent('sb_stables:call', 'wagon', list[1].id) end
+    picking = true
+    SetNuiFocus(true, true)
+    SendNUIMessage({ action = 'pickWagon', list = list })
+end)
+RegisterNUICallback('pickWagon', function(d, cb)
+    cb('ok')
+    if not picking then return end
+    picking = false
+    SetNuiFocus(false, false)
+    SendNUIMessage({ action = 'pickWagon', list = false })
+    local id = d and tonumber(d.id)
+    if id then TriggerServerEvent('sb_stables:call', 'wagon', math.tointeger(id)) end
+end)
 local function sendHome(ped)
     following = false
     sendCores()

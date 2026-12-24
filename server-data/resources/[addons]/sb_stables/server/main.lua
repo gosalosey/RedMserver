@@ -448,12 +448,32 @@ end)
 ---------------------------------------------------------------------------
 -- calling, riding, caring
 ---------------------------------------------------------------------------
-RegisterNetEvent('sb_stables:call', function(kind)
+-- J with more than one wagon: the player picks which one comes
+RegisterNetEvent('sb_stables:wagonList', function()
+    local src = source
+    local cid = cidOf(src)
+    if not cid then return end
+    local list = {}
+    for _, r in pairs(load(cid)) do
+        if kindOf(r) == 'wagon' then
+            local e = Rules.entry('cart', r.model)
+            list[#list + 1] = { id = r.id, name = r.name, kind = e and e.name or r.model, active = r.active == true }
+        end
+    end
+    table.sort(list, function(a, b) return a.id < b.id end)
+    TriggerClientEvent('sb_stables:wagonList', src, list)
+end)
+RegisterNetEvent('sb_stables:call', function(kind, pick)
     local src = source
     kind = kind == 'wagon' and 'wagon' or 'horse'
+    pick = whole(pick)
     guarded(src, 'call', 1500, function()
         local cid = cidOf(src)
         if not cid then return end
+        if kind == 'wagon' and pick then                  -- the one picked, if it really is one of theirs
+            local w = load(cid)[pick]
+            if w and kindOf(w) == 'wagon' then setActive(cid, w) end
+        end
         local r = activeOf(cid, kind)
         if not r then return tell(src, kind == 'horse' and 'You do not own a horse yet. Visit a stable.' or 'You do not own a wagon yet. Visit a stable.') end
         local left = r.rest - os.time()

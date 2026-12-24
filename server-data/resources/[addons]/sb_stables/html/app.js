@@ -323,6 +323,7 @@ document.addEventListener('keydown', e => {
 let drag = null, turned = 0, raised = 0;
 $('turn').addEventListener('mousedown', e => { drag = [e.clientX, e.clientY]; });
 window.addEventListener('mouseup', () => { drag = null; });
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pick').classList.contains('hide')) post('pickWagon', {}); });
 window.addEventListener('mousemove', e => {
   if (drag === null) return;
   turned += (e.clientX - drag[0]) * .35; raised += (e.clientY - drag[1]) * .004; drag = [e.clientX, e.clientY];
@@ -333,6 +334,14 @@ $('turn').addEventListener('wheel', e => post('zoom', { by: Math.sign(e.deltaY) 
 // ---- from the game ------------------------------------------------------------
 let cardTimer;
 window.addEventListener('message', ({ data: m }) => {
+  if (m.action === 'pickWagon') {
+    const p = $('pick');
+    if (!m.list) { p.classList.add('hide'); p.innerHTML = ''; return; }
+    p.innerHTML = `<h2 class="serif">Which wagon?</h2>` + m.list.map(w => `<button class="w" data-id="${w.id}"><b>${esc(w.name)}</b>${w.active ? ' &middot; last used' : ''}<small>${esc(w.kind)}</small></button>`).join('') + `<div class="foot">Esc to cancel</div>`;
+    p.querySelectorAll('button.w').forEach(b => b.onclick = () => post('pickWagon', { id: Number(b.dataset.id) }));
+    p.classList.remove('hide');
+    return;
+  }
   if (m.action === 'hint') $('hint').classList.toggle('hide', !m.show);
   else if (m.action === 'open') {
     C = m.catalog; for (const k of ['horses', 'wagons', 'tack', 'levels', 'supplies']) C[k] = list(C[k]);
