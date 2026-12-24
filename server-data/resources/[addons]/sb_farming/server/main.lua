@@ -233,13 +233,12 @@ RegisterNetEvent('sb_farming:work', function(id, c, what)
     for _, p in ipairs(list) do settle(p, now) end
 
     if what == 'till' then
-        if tilled(pl, c) then busy[src] = nil return end
+        if not pl.till:find('0') then busy[src] = nil return end
         if not Inv:getItem(src, P.tool) then busy[src] = nil return tell(src, 'You need a hoe to work the soil.') end
-        pl.till = pl.till:sub(1, c - 1) .. '1' .. pl.till:sub(c + 1)
+        pl.till = ('1'):rep(pl.w * pl.l)                -- one go works the whole plot
         savePlot(pl) sendPlot(pl)
-        skillAdd(src, 2)
-        local left = select(2, pl.till:gsub('0', ''))
-        tell(src, left > 0 and ('Bed raised. %d square%s left to work.'):format(left, left == 1 and '' or 's') or 'The whole plot is worked. Use seeds from your satchel, standing on a bed.')
+        skillAdd(src, 2 + pl.w * pl.l // 4)
+        tell(src, 'The whole plot is worked into beds. Use seeds from your satchel, standing on a bed.', 6000)
 
     elseif what == 'water' then
         local dry = false

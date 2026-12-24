@@ -92,15 +92,26 @@ end
 local function dropBeds(pid)
     for _, b in pairs(beds[pid] or {}) do del(b.e) end
     beds[pid] = nil
-    if veg[pid] then Citizen.InvokeNative(0x9CF1836C03FB67A2, veg[pid], 0) veg[pid] = nil end
+    for _, h in ipairs(veg[pid] or {}) do Citizen.InvokeNative(0x9CF1836C03FB67A2, h, 0) end
+    veg[pid] = nil
 end
 local function showBeds(pl)
     beds[pl.id] = beds[pl.id] or {}
     local list = beds[pl.id]
-    if not veg[pl.id] then
-        local r = math.sqrt((pl.w / 2) ^ 2 + (pl.l / 2) ^ 2) + 0.6
-        veg[pl.id] = Citizen.InvokeNative(0xFA50F79257745E74, pl.x, pl.y, pl.z, r + 0.0, 1, PLANTS_VEG, 0, Citizen.ResultAsInteger())
+    if not veg[pl.id] and not pl.till:find('1') then veg[pl.id] = {} end     -- just staked out: grass stays until it is worked
+    if not veg[pl.id] then                               -- cull grass, weeds, flowers and bushes all over the plot and a little around it
+        local hs = {}
+        local function cull(x, y, z, r) hs[#hs + 1] = Citizen.InvokeNative(0xFA50F79257745E74, x + 0.0, y + 0.0, z + 0.0, r + 0.0, 1, PLANTS_VEG, 0, Citizen.ResultAsInteger()) end
+        cull(pl.x, pl.y, pl.z, math.sqrt((pl.w / 2) ^ 2 + (pl.l / 2) ^ 2) + 1.0)
+        for ox = -pl.w / 2, pl.w / 2 + 0.01, 1.0 do
+            for oy = -pl.l / 2, pl.l / 2 + 0.01, 1.0 do
+                local x, y = toWorld(pl, ox, oy)
+                cull(x, y, groundZ(x, y, pl.z + 1.0) or pl.z, 1.3)
+            end
+        end
+        veg[pl.id] = hs
     end
+    if #veg[pl.id] == 0 and pl.till:find('1') then veg[pl.id] = nil return showBeds(pl) end
     for c = 1, pl.w * pl.l do
         local want = tilledAt(pl, c) and (cellWet(pl.id, c) and 'sbst_farmbed_wet' or 'sbst_farmbed') or nil
         local b = list[c]
@@ -329,7 +340,7 @@ end)
 local function nameOf(list) local p = list[1] return p and Config.Crops[p.crop] and Config.Crops[p.crop].label or '' end
 local function whatHere(pl, c)                           -- -> action, prompt, small line
     local list = inCell(pl.id, c)
-    if not tilledAt(pl, c) then return 'till', 'Work the soil with the hoe', 'Raises a bed in this square' end
+    if pl.till:find('0') then return 'till', 'Work the soil with the hoe', ('Turns the whole %d x %d plot into beds'):format(pl.w, pl.l) end
     if #list == 0 then return nil, 'Worked bed, ready to plant', 'Use seeds from your satchel standing here' end
     local ripe, dead, weeds, dry, g = false, false, false, false, 0
     for _, p in ipairs(list) do
@@ -363,7 +374,8 @@ CreateThread(function()
                 ask()
                 busy = true
                 local s = SCEN[act]
-                if work(pl, c, s[1], s[2]) then TriggerServerEvent('sb_farming:work', pl.id, c, act) end
+                local secs = act == 'till' and math.min(20, P.tillSecs + pl.w * pl.l * 0.2) or s[2]
+                if work(pl, c, s[1], secs) then TriggerServerEvent('sb_farming:work', pl.id, c, act) end
                 Wait(600)
                 busy = false
             end
@@ -419,5 +431,5 @@ AddEventHandler('onResourceStop', function(r)
     if r ~= GetCurrentResourceName() then return end
     for id in pairs(objs) do dropPlant(id) end
     for id in pairs(beds) do dropBeds(id) end
-    for id, h in pairs(veg) do Citizen.InvokeNative(0x9CF1836C03FB67A2, h, 0) end
+
 end)
