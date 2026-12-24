@@ -130,10 +130,11 @@ end
 
 -- (added) farm supplies at every general store: seeds and jugs to buy (sb_farming), crops to sell
 local FarmBuy = {
-    { "hoe", "Garden Hoe", 3.00, "Use it to lay out a garden plot, then G on each square to work the soil" },
+    { "garden_plot_small", "Small Garden Plot", 4.00, "Use it to place a 2 x 2 garden plot; Left Alt at it to plant and water" },
+    { "garden_plot_medium", "Medium Garden Plot", 7.50, "Use it to place a 3 x 3 garden plot; Left Alt at it to plant and water" },
+    { "garden_plot_large", "Large Garden Plot", 12.00, "Use it to place a 4 x 4 garden plot; Left Alt at it to plant and water" },
     { "wateringcan_empty", "Empty Water Jug", 2.00, "Use it standing in a river or lake to fill it" },
-    { "fertilizer", "Fertilizer", 0.35, "Use it standing on a bed to feed the plants in it" },
-    { "potatoseed", "Potato Seed", 0.20, "%spotatoes" },
+        { "potatoseed", "Potato Seed", 0.20, "%spotatoes" },
     { "Wild_Carrot_Seed", "Carrot Seed", 0.20, "%scarrots" },
     { "cornseed", "Corn Seed", 0.25, "%scorn" },
     { "tomatoseed", "Tomato Seed", 0.25, "%stomatoes" },
@@ -148,7 +149,7 @@ local FarmBuy = {
     { "cottonseed", "Cotton Seed", 0.30, "%scotton" },
     { "tobaccoseed", "Tobacco Seed", 0.35, "%stobacco" },
 }
-for _, f in ipairs(FarmBuy) do f[4] = f[4]:gsub("%%s", "Use it standing on a worked garden bed to plant ") end
+for _, f in ipairs(FarmBuy) do f[4] = f[4]:gsub("%%s", "Plant it in a garden plot (Left Alt at the plot) to grow ") end
 local FarmSell = { { "potato", "Potato", 0.12 }, { "carrots", "Carrot", 0.12 }, { "corn", "Corn", 0.14 }, { "sugar", "Sugar", 0.18 },
     { "tomato", "Tomato", 0.12 }, { "lettuce", "Lettuce", 0.10 }, { "broccoli", "Broccoli", 0.12 }, { "artichoke", "Artichoke", 0.18 },
     { "squash", "Squash", 0.16 }, { "pumpkin", "Pumpkin", 0.45 }, { "watermelon", "Watermelon", 0.45 }, { "wheat", "Wheat", 0.08 },

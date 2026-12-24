@@ -1,89 +1,110 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 html{font-size:clamp(12px,1.48vh,24px)}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f1e4cb;overflow:hidden;user-select:none;pointer-events:none}
-.box{background:linear-gradient(180deg,rgba(38,26,17,.93),rgba(24,16,10,.93));border:1px solid rgba(215,165,83,.5);border-radius:.5rem;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.45)}
-#ask{position:fixed;left:50%;transform:translateX(-50%);bottom:15vh;padding:.55rem 1.2rem;text-align:center;display:none}
-#ask .t{font-size:1.1rem;white-space:nowrap}#ask .s{font-size:.82rem;opacity:.7;margin-top:.2rem}
-kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 .95rem 'Segoe UI',sans-serif;text-align:center}
-#card{position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:19rem;padding:1rem 1.2rem;display:none}
-#card h2{margin:0;font-size:1.45rem;color:#f3d79e;font-weight:normal;display:flex;align-items:center;gap:.6rem}
-#card h2 img{width:2.4rem;height:2.4rem;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
-#card .stage{font-size:.95rem;color:#cdb68a;margin:.15rem 0 .7rem;font-style:italic}
-.row{display:flex;align-items:center;margin:.38rem 0;font-size:.9rem}.row span{width:5.2rem;opacity:.85}
-.bar{flex:1;height:.6rem;background:rgba(255,255,255,.1);border-radius:.3rem;overflow:hidden}.bar i{display:block;height:100%;border-radius:.3rem}
-.row b{width:2.8rem;text-align:right;font-weight:normal;font-size:.82rem;opacity:.8}
-.facts{margin-top:.7rem;font-size:.85rem;line-height:1.45;border-top:1px solid rgba(215,165,83,.25);padding-top:.55rem}
-.tips{margin-top:.5rem;font-size:.85rem;color:#f0b37a;line-height:1.4}
-#lay{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;font-size:.9rem;line-height:1.75}
-#lay h3{margin:0 0 .3rem;font-weight:normal;color:#f3d79e;font-size:1.15rem}
-#sow{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;font-size:.9rem;line-height:1.7;min-width:17rem}
-#sow h3{margin:0 0 .3rem;font-weight:normal;color:#f3d79e;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}#sow h3 img{width:2rem;height:2rem;object-fit:contain}
-#sow .big{font-size:1.05rem;margin:.2rem 0 .45rem}#sow .warn{color:#f0b37a}
-#toast{position:fixed;left:50%;top:22vh;transform:translate(-50%,-1rem);padding:1rem 2rem;text-align:center;opacity:0;transition:opacity .4s,transform .4s}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-#toast img{width:5rem;height:5rem;object-fit:contain;filter:drop-shadow(0 0 3px #000)}
-#toast .n{font-size:1.9rem;color:#f3d79e}#toast .q{font-size:1rem;opacity:.85;margin-top:.2rem}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f1e4cb;overflow:hidden;user-select:none}
+.box{background:linear-gradient(180deg,rgba(38,26,17,.95),rgba(22,15,9,.95));border:1px solid rgba(215,165,83,.5);border-radius:.5rem;box-shadow:0 .4rem 1.6rem rgba(0,0,0,.5)}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.35rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 .9rem 'Segoe UI',sans-serif;text-align:center}
+#hint{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);padding:.5rem 1.1rem;display:none;font-size:1.05rem}
+#place{position:fixed;left:2.5vw;bottom:12vh;padding:.9rem 1.1rem;display:none;line-height:1.8;font-size:.92rem}
+#place h3,#view h1{margin:0 0 .3rem;font-weight:normal;color:#f3d79e}
+#view{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(52rem,94vw);max-height:88vh;overflow-y:auto;padding:1.1rem 1.3rem;display:none}
+.head{display:flex;justify-content:space-between;align-items:center}.head h1{font-size:1.6rem}
+button{font:inherit;font-size:.9rem;color:#24170d;background:#d7a553;border:0;border-radius:.3rem;padding:.35rem .8rem;cursor:pointer}
+button:hover{background:#ecc177}button:disabled{opacity:.4;cursor:default}
+button.ghost{background:rgba(255,255,255,.08);color:#f1e4cb;border:1px solid rgba(215,165,83,.35)}button.ghost:hover{background:rgba(255,255,255,.15)}
+button.bad{background:#8e3b2a;color:#f6e3d3}button.bad:hover{background:#a84a36}
+.water{padding:.7rem .9rem;border:1px solid rgba(215,165,83,.2);border-radius:.45rem;background:rgba(0,0,0,.25);margin:.7rem 0}
+.wrow{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.wl{font:700 .75rem 'Segoe UI',sans-serif;letter-spacing:.14em;color:#7fb6d9}
+.track{height:.55rem;border-radius:.3rem;background:rgba(0,0,0,.5);margin:.5rem 0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#2f6f96,#6cb0d8);transition:width .3s}
+.fill.rain{background:repeating-linear-gradient(115deg,#6cb0d8 0 .4rem,#3f8bb5 .4rem .8rem)}
+.grid{display:grid;gap:.6rem}
+.spot{padding:.6rem;border-radius:.45rem;border:1px solid rgba(215,165,83,.2);background:rgba(70,46,26,.35);display:flex;flex-direction:column;gap:.4rem;min-height:5.6rem}
+.spot.empty{border-style:dashed;background:rgba(0,0,0,.15)}.spot.ripe{border-color:rgba(150,205,95,.7);box-shadow:0 0 .8rem rgba(150,205,95,.18)}
+.sh{display:flex;gap:.55rem;align-items:center}.sh img{width:2.3rem;height:2.3rem;object-fit:contain}
+.st{font-size:1rem}.ss{font-size:.78rem;opacity:.7;font-style:italic}
+.bar{height:.45rem;border-radius:.25rem;background:rgba(0,0,0,.5);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6f9a3a,#9bcf5a)}
+.bar i.ripe{background:linear-gradient(90deg,#8fd36a,#c6f08a)}
+.time{font-size:.78rem;opacity:.75}.time.ripe{color:#a9e07f;opacity:1}
+.row{display:flex;gap:.35rem;flex-wrap:wrap}.row button{font-size:.78rem;padding:.25rem .6rem}
+.seeds{display:flex;flex-wrap:wrap;gap:.3rem}.seed{display:flex;align-items:center;gap:.3rem;font-size:.78rem;padding:.2rem .45rem;background:rgba(0,0,0,.35);color:#f1e4cb;border:1px solid rgba(215,165,83,.3)}
+.seed img{width:1.3rem;height:1.3rem;object-fit:contain}.seed:hover{border-color:#d7a553;background:rgba(0,0,0,.5)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;gap:.6rem;flex-wrap:wrap}.dim{font-size:.82rem;opacity:.7}
+#toast{position:fixed;left:50%;top:18vh;transform:translate(-50%,-1rem);padding:1rem 2rem;text-align:center;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;display:flex;gap:1.6rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast img{width:4.5rem;height:4.5rem;object-fit:contain}#toast .n{font-size:1.6rem;color:#f3d79e}#toast .q{font-size:.9rem;opacity:.8}
 </style></head><body>
-<div id="ask" class="box"><div class="t"></div><div class="s"></div></div>
-<div id="card" class="box"></div>
-<div id="lay" class="box"></div>
+<div id="hint" class="box"><kbd>Left Alt</kbd>Open garden plot</div>
+<div id="place" class="box"></div>
+<div id="view" class="box"></div>
 <div id="toast" class="box"></div>
-<div id="sow" class="box"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const img = item => 'nui://vorp_inventory/html/img/items/' + encodeURIComponent(item) + '.png';
-const bar = (name, v, col, txt) => `<div class="row"><span>${name}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${col}"></i></div><b>${txt ?? Math.round(v) + '%'}</b></div>`;
-const mins = m => m == null ? '' : m >= 60 ? Math.floor(m / 60) + 'h ' + Math.round(m % 60) + 'm' : Math.max(1, Math.round(m)) + 'm';
-let toastT;
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'sb_farming';
+const post = (name, data) => fetch(`https://${RES}/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) });
+const act = (action, extra) => post('act', Object.assign({ action }, extra || {}));
+const STAGES = { sprout: 'Sprout', young: 'Young plant', grown: 'Grown', ripe: 'Ripe' };
+const timeText = m => m <= 0 ? 'Ready to harvest' : m < 60 ? m + ' min of watered growing left' : Math.floor(m / 60) + ' h ' + (m % 60 ? m % 60 + ' min ' : '') + 'of watered growing left';
+const waterText = v => v.raining ? 'Raining: the soil waters itself' : v.water <= 0 ? 'Dry: plants do not grow' : v.water < 60 ? v.water + ' min of water' : Math.floor(v.water / 60) + ' h ' + (v.water % 60) + ' min of water';
+let V = null, pick = null, allPick = false, toastT;
+
+function spot(i, s) {
+  if (!s) {
+    let h = `<div class="spot empty"><div class="st">Empty spot</div>`;
+    if (pick === i) {
+      h += V.seeds.length ? '<div class="seeds">' + V.seeds.map(sd => `<button class="seed" data-plant="${i}" data-crop="${sd.crop}" title="${sd.minutes} min to grow"><img src="${img(sd.item)}" onerror="this.remove()">${esc(sd.label)} ×${sd.count}</button>`).join('') + '</div>'
+        : '<div class="dim">You have no seeds. General stores sell them.</div>';
+      h += `<div class="row"><button class="ghost" data-cancel>Cancel</button></div>`;
+    } else h += `<div class="row"><button data-pick="${i}">Plant</button></div>`;
+    return h + '</div>';
+  }
+  const ripe = s.stage === 'ripe';
+  return `<div class="spot${ripe ? ' ripe' : ''}"><div class="sh"><img src="${img(s.item)}" onerror="this.remove()"><div><div class="st">${esc(s.label)}</div><div class="ss">${STAGES[s.stage]}</div></div></div>`
+    + `<div class="bar"><i class="${ripe ? 'ripe' : ''}" style="width:${Math.min(100, s.progress)}%"></i></div><div class="time${ripe ? ' ripe' : ''}">${timeText(s.left)}</div>`
+    + `<div class="row">${ripe ? `<button data-harvest="${i}">Harvest</button>` : ''}<button class="bad" data-pull="${i}">Pull up</button></div></div>`;
+}
+function render() {
+  const v = V, n = v.size * v.size;
+  const empty = v.slots.filter(s => !s).length, ripe = v.slots.filter(s => s && s.stage === 'ripe').length;
+  let h = `<div class="head"><h1>${esc(v.label)}</h1><button class="ghost" data-close>✕</button></div>`;
+  h += `<div class="water"><div class="wrow"><span class="wl">WATER</span><span>${waterText(v)}</span></div>`
+    + `<div class="track"><div class="fill${v.raining ? ' rain' : ''}" style="width:${Math.min(100, v.water / v.maxWater * 100)}%"></div></div>`
+    + `<div class="wrow"><button data-water ${v.jugs < 1 || v.raining ? 'disabled' : ''}>Water it (+${v.pour} min)</button><span class="dim">${v.jugs < 1 ? 'You need a full water jug: fill an empty one in a river or lake' : `Water jug: ${v.pours} pour${v.pours == 1 ? '' : 's'} left`}</span></div></div>`;
+  h += `<div class="row" style="margin-bottom:.6rem">`;
+  if (ripe) h += `<button data-harvestall>Harvest all ripe (${ripe})</button>`;
+  if (empty && v.seeds.length) h += allPick ? '<span class="dim" style="align-self:center">Plant every empty spot with:</span>' + v.seeds.map(sd => `<button class="seed" data-plantall="${sd.crop}"><img src="${img(sd.item)}" onerror="this.remove()">${esc(sd.label)} ×${sd.count}</button>`).join('') + '<button class="ghost" data-cancel>Cancel</button>'
+    : `<button class="ghost" data-allpick>Plant all empty spots (${empty})</button>`;
+  h += `</div><div class="grid" style="grid-template-columns:repeat(${v.size},1fr)">`;
+  for (let i = 1; i <= n; i++) h += spot(i, v.slots[i - 1]);
+  h += `</div><div class="foot"><span class="dim">Plants only grow while the soil is wet. Rain waters it for you.</span>${v.canPickUp ? '<button class="ghost" data-pickup>Pick up plot</button>' : ''}</div>`;
+  $('view').innerHTML = h;
+}
+$('view').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('close' in d) post('close');
+  else if ('pick' in d) { pick = +d.pick; allPick = false; render(); }
+  else if ('cancel' in d) { pick = null; allPick = false; render(); }
+  else if ('allpick' in d) { allPick = true; pick = null; render(); }
+  else if ('plant' in d) { pick = null; act('plant', { slot: +d.plant, crop: d.crop }); }
+  else if ('plantall' in d) { allPick = false; act('plantAll', { crop: d.plantall }); }
+  else if ('harvest' in d) act('harvest', { slot: +d.harvest });
+  else if ('harvestall' in d) act('harvestAll');
+  else if ('pull' in d) act('pull', { slot: +d.pull });
+  else if ('water' in d) act('water');
+  else if ('pickup' in d) act('pickup');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && V) post('close'); });
 window.addEventListener('message', e => {
   const d = e.data;
-  if (d.action === 'ask') {
-    const a = $('ask');
-    if (!d.text) { a.style.display = 'none'; return; }
-    a.querySelector('.t').innerHTML = (d.key ? '<kbd>' + esc(d.key) + '</kbd>' : '') + esc(d.text);
-    a.querySelector('.s').textContent = d.sub || '';
-    a.style.display = 'block';
-  } else if (d.action === 'card') {
-    const c = $('card');
-    if (!d.show) { c.style.display = 'none'; return; }
-    const p = d.d;
-    const wc = p.water < 25 ? '#c0603d' : '#5b9bd5', fc = p.food < 25 ? '#c0603d' : '#a2844d', hc = p.health < 50 ? '#c0603d' : '#79b35b', kc = p.weeds > 60 ? '#c0603d' : '#8a9a52';
-    let when = '';
-    if (p.stage === 'Ripe') when = 'Ripe. Best picked within ' + mins(p.left);
-    else if (p.stage === 'Overripe') when = 'Overripe: rots in ' + mins(p.left);
-    else if (p.dead) when = 'This plant is dead.';
-    else when = p.eta != null ? 'Ripe in about ' + mins(p.eta) + ' with care like this' : 'Not growing right now';
-    c.innerHTML = `<h2><img src="${img(p.item)}" onerror="this.remove()">${esc(p.crop)}</h2><div class="stage">${esc(p.stage)}</div>`
-      + bar('Growth', p.growth, '#d7a553')
-      + bar('Water', p.water, wc) + bar('Soil food', p.food, fc) + bar('Health', p.health, hc) + bar('Weeds', p.weeds, kc)
-      + `<div class="facts">${esc(when)}<br>Care so far: <b style="font-weight:normal;color:#f3d79e">${esc(p.quality)}</b> &nbsp;(${p.yield[0]}–${p.yield[1]} a plant)<br>`
-      + `A watering lasts about ${p.thirst} h${p.raining ? ' · <span style="color:#8fc3ee">rain is watering it</span>' : ''}`
-      + (p.times > 1 ? `<br>Bears ${p.times} times (picked ${p.picks})` : '') + `</div>`
-      + (p.tips && p.tips.length ? `<div class="tips">${p.tips.map(esc).join('<br>')}</div>` : '');
-    c.style.display = 'block';
-  } else if (d.action === 'layout') {
-    const l = $('lay');
-    if (!d.show) { l.style.display = 'none'; return; }
-    l.innerHTML = `<h3>Lay out a garden plot · ${d.w} × ${d.l} m</h3>`
-      + '<kbd>Wheel</kbd>bigger / smaller<br><kbd>Shift</kbd>+<kbd>Wheel</kbd>longer rows only<br><kbd>Ctrl</kbd>+<kbd>Wheel</kbd>more rows only<br>'
-      + '<kbd>Q</kbd><kbd>E</kbd>turn &nbsp; walk to move it<br><kbd>Enter</kbd>stake it out &nbsp; <kbd>Backspace</kbd>cancel'
-      + (d.level ? '<br><kbd>Delete</kbd><span style="color:#f0b37a">remove the plot you stand in</span>' : '');
-    l.style.display = 'block';
-  } else if (d.action === 'sow') {
-    const s = $('sow');
-    if (!d.show) { s.style.display = 'none'; return; }
-    const have = d.have == null ? '�' : d.have, use = d.have == null ? d.spots : Math.min(d.spots, d.have);
-    s.innerHTML = `<h3><img src="${img(d.item)}" onerror="this.remove()">Sow ${esc(d.crop)}</h3>`
-      + `<div class="big">${d.w} � ${d.l} squares � ${d.spots} plant spots (${d.per} a square)</div>`
-      + `Uses <b style="font-weight:normal;color:#f3d79e">${use}</b> seeds � you have ${have}`
-      + (d.have != null && d.have < d.spots ? '<br><span class="warn">Not enough seeds: it sows as many as you have</span>' : '')
-      + (d.blocked ? `<br><span class="warn">${d.blocked} square${d.blocked > 1 ? 's' : ''} in red hold another crop or are not worked</span>` : '')
-      + '<br><kbd>Wheel</kbd>bigger / smaller &nbsp; <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+<kbd>Wheel</kbd>one way<br>walk to move it &nbsp; <kbd>Enter</kbd>sow &nbsp; <kbd>Backspace</kbd>cancel';
-    s.style.display = 'block';
+  if (d.action === 'hint') $('hint').style.display = d.show ? 'block' : 'none';
+  else if (d.action === 'place') {
+    const p = $('place'); p.style.display = d.show ? 'block' : 'none';
+    if (d.show) p.innerHTML = `<h3>${esc(d.label)}</h3>Look where it should go<br><kbd>Wheel</kbd>turn it<br><kbd>Enter</kbd>place &nbsp; <kbd>Backspace</kbd>cancel`;
+  } else if (d.action === 'view') {
+    if (!d.show) { V = null; pick = null; allPick = false; $('view').style.display = 'none'; return; }
+    V = d.v; $('view').style.display = 'block'; render();
   } else if (d.action === 'toast') {
-    const t = $('toast'), p = d.d;
-    t.innerHTML = `<img src="${img(p.item)}" onerror="this.remove()"><div class="n">+${p.n} ${esc(p.label)}</div><div class="q">${esc(p.quality)} harvest${p.overripe ? ' · overripe' : ''}</div>`;
+    const t = $('toast');
+    t.innerHTML = d.list.map(g => `<div><img src="${img(g.item)}" onerror="this.remove()"><div class="n">+${g.n} ${esc(g.label)}</div>${g.seeds ? `<div class="q">and ${g.seeds} seeds back</div>` : ''}</div>`).join('');
     t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4500);
   }
 });
