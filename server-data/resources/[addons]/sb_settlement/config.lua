@@ -274,6 +274,7 @@ P.milkcan = { label = 'Milk Can', model = 'p_milkcan01x', altModels = { 'p_milkc
 P.feedsacks = { label = 'Feed Bags', model = 'p_feedbags01x', altModels = { 'p_feedbag01x' }, category = 'ranch', cost = { cloth = 2 }, health = 200, material = 'wood', order = 21 }
 P.scarecrow = { label = 'Scarecrow', model = 'p_scarecrow01x', altModels = { 'p_scarecrow03x' }, category = 'ranch', cost = { wood = 2, cloth = 2 }, health = 200, material = 'wood', order = 22 }
 P.outhouse = { label = 'Outhouse', model = 'p_outhouse01x', altModels = { 'p_outhouse02x' }, category = 'ranch', cost = { wood = 15, nails = 5 }, health = 200, material = 'wood', order = 23 }
+P.well = { label = 'Well (drink, wash, fill water jugs)', model = 'p_well03x', altModels = { 'p_well02x' }, category = 'ranch', cost = { rock = 20, wood = 8, iron = 2 }, health = 600, material = 'stone', order = 25 }
 
 -- stone chimney: stands against the outside of a wall; stack middles to clear the roof, then the top
 P.chimney = { label = 'Chimney (base)', model = 'sbst_chimney', category = 'structure', cost = { rock = 12 }, health = 1500, material = 'stone', order = 30 }

@@ -133,7 +133,7 @@ local FarmBuy = {
     { "garden_plot_small", "Small Garden Plot", 4.00, "Use it to place a 2 x 2 garden plot; G at it to plant and water" },
     { "garden_plot_medium", "Medium Garden Plot", 7.50, "Use it to place a 3 x 3 garden plot; G at it to plant and water" },
     { "garden_plot_large", "Large Garden Plot", 12.00, "Use it to place a 4 x 4 garden plot; G at it to plant and water" },
-    { "wateringcan_empty", "Empty Water Jug", 2.00, "Use it standing in a river or lake to fill it" },
+    { "wateringcan_empty", "Empty Water Jug", 2.00, "Use it standing in a river or lake, or at a well or pump, to fill it" },
         { "potatoseed", "Potato Seed", 0.20, "%spotatoes" },
     { "Wild_Carrot_Seed", "Carrot Seed", 0.20, "%scarrots" },
     { "cornseed", "Corn Seed", 0.25, "%scorn" },

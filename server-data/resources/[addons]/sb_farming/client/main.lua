@@ -26,6 +26,42 @@ local function heightOf(h)
     if not heights[h] then local mn, mx = GetModelDimensions(h) heights[h] = (mn and mx) and math.max(0.1, mx.z - mn.z) or 0.6 end
     return heights[h]
 end
+-- crop models are whole patches, often wider than their 1 m spot: line them up with the rows and slide them in
+-- so that every bit of the plant stays inside the fence (returns the plot-local spot for the model's origin and its heading)
+local dims = {}
+local function fitSpot(h, ox, oy, p, i)
+    local flip = i % 2 == 0                            -- every other plant turned round, for a less copied look
+    local hd = p.h + (flip and 180 or 0)
+    if not h then return ox, oy, hd end
+    if not dims[h] then local mn, mx = GetModelDimensions(h) dims[h] = (mn and mx) and { mn.x, mx.x, mn.y, mx.y } or { -0.4, 0.4, -0.4, 0.4 } end
+    local d = dims[h]
+    local x0, x1, y0, y1 = d[1], d[2], d[3], d[4]
+    if flip then x0, x1, y0, y1 = -d[2], -d[1], -d[4], -d[3] end
+    local cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    local R = p.size / 2 + Config.Fence.gap - 0.2      -- inside the fence, with a little room
+    local function clamp(v, half) if half >= R then return 0 end return math.max(-R + half, math.min(R - half, v)) end
+    local wx, wy = clamp(ox, hx), clamp(oy, hy)        -- where the middle of the plant goes
+    return wx - cx, wy - cy, hd
+end
+-- a crop too wide for the fence: use the first of its narrower models (config `alts`) that fits, else the narrowest
+local picked = {}
+local function fits(c, size)
+    local key = c.plant .. ':' .. size
+    if picked[key] then return picked[key] end
+    local R = size / 2 + Config.Fence.gap - 0.2
+    local best, bw = c.plant, nil
+    for _, name in ipairs({ c.plant, table.unpack(c.alts or {}) }) do
+        local h = load(name)
+        if h then
+            local mn, mx = GetModelDimensions(h)
+            local w = (mn and mx) and math.max(mx.x - mn.x, mx.y - mn.y) or 1.0
+            if w <= 2 * R then best = name break end
+            if not bw or w < bw then best, bw = name, w end
+        end
+    end
+    picked[key] = best
+    return best
+end
 local function obj(name, x, y, z, hd, solid)
     local h = load(name)
     if not h then return nil end
@@ -121,14 +157,18 @@ local function draw(p)
         if not c then if o then del(o.e) del(o.f) e.plants[i] = nil end
         else
             local m, f = look(c, s.g)
+            if m == c.plant and c.alts then m = fits(c, p.size) end
             local base = z + 0.18
             if not o or o.m ~= m or o.crop ~= s.crop then
                 if o then del(o.e) del(o.f) end
                 o = { crop = s.crop, m = m }
-                o.e, o.h = obj(m, x, y, base, (p.id * 31 + i * 47) % 360)
+                local px, py, hd = fitSpot(load(m), ox, oy, p, i)
+                local wx, wy = rotate(px, py, p.h)
+                o.x, o.y = p.x + wx, p.y + wy
+                o.e, o.h = obj(m, o.x, o.y, base, hd)
                 e.plants[i] = o
             end
-            if o.e then SetEntityCoordsNoOffset(o.e, x, y, base - (1 - f) * heightOf(o.h), false, false, false) end
+            if o.e then SetEntityCoordsNoOffset(o.e, o.x, o.y, base - (1 - f) * heightOf(o.h), false, false, false) end
             if c.fruit and s.g >= 0.4 then
                 local fx, fy = rotate(ox + 0.28, oy, p.h)
                 if not o.f then o.f, o.fh = obj(c.fruit, p.x + fx, p.y + fy, base, p.h + i * 70) end
@@ -258,7 +298,9 @@ RegisterNetEvent('sb_farming:pour', function()
 end)
 RegisterNetEvent('sb_farming:harvested', function(list) SendNUIMessage({ action = 'toast', list = list }) end)
 RegisterNetEvent('sb_farming:fillHere', function()
-    if not Yes(IsEntityInWater(PlayerPedId())) then return tip('Stand in a river or lake to fill the jug.') end
+    local atWell = false
+    if GetResourceState('sb_water') == 'started' then local ok, v = pcall(function() return exports.sb_water:AtWell() end) atWell = ok and v == true end
+    if not atWell and not Yes(IsEntityInWater(PlayerPedId())) then return tip('Stand in a river or lake, or at a well or pump, to fill the jug.') end
     TriggerServerEvent('sb_farming:fill')
 end)
 

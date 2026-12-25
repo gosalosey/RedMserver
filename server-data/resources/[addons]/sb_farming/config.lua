@@ -29,7 +29,7 @@ Config.Sprout = 'crp_seedling_aa_sim'
 
 -- crops: seed item, produce item, yield { min, max }, minutes of watered growing until ripe,
 -- plant = the grown model, young = model while young (else the grown one shows, lower in the bed),
--- fruit = a fruit that swells beside the plant
+-- fruit = a fruit that swells beside the plant, alts = narrower models used when the plant would not fit inside the fence
 Config.Crops = {
     lettuce    = { label = 'Lettuce',     seed = 'lettuceseed',      produce = 'lettuce',    minutes = 25, yield = { 1, 3 }, plant = 'crp_lettuce_aa_sim' },
     carrots    = { label = 'Carrots',     seed = 'Wild_Carrot_Seed', produce = 'carrots',    minutes = 35, yield = { 3, 6 }, plant = 'crp_carrots_ba_sim', young = 'crp_carrots_sap_ba_sim' },
@@ -38,11 +38,11 @@ Config.Crops = {
     wheat      = { label = 'Wheat',       seed = 'wheatseed',        produce = 'wheat',      minutes = 45, yield = { 3, 7 }, plant = 'crp_wheat_dry_aa_sim', young = 'crp_wheat_sap_long_aa_sim' },
     artichoke  = { label = 'Artichokes',  seed = 'artichokeseed',    produce = 'artichoke',  minutes = 45, yield = { 2, 4 }, plant = 'crp_artichoke_aa_sim' },
     squash     = { label = 'Squash',      seed = 'squashseed',       produce = 'squash',     minutes = 45, yield = { 2, 4 }, plant = 'crp_potato_aa_sim', fruit = 'p_squash01x' },
-    corn       = { label = 'Corn',        seed = 'cornseed',         produce = 'corn',       minutes = 50, yield = { 2, 4 }, plant = 'crp_cornstalks_ab_sim' },
+    corn       = { label = 'Corn',        seed = 'cornseed',         produce = 'corn',       minutes = 50, yield = { 2, 4 }, plant = 'crp_cornstalks_ab_sim', alts = { 'crp_cornstalks_cd', 'crp_cornstalks_aa_sim', 'crp_cornstalks_ba_sim', 'crp_cornstalks_ca_sim' } },
     potato     = { label = 'Potatoes',    seed = 'potatoseed',       produce = 'potato',     minutes = 50, yield = { 3, 6 }, plant = 'crp_potato_aa_sim', young = 'crp_potato_sap_aa_sim' },
-    tobacco    = { label = 'Tobacco',     seed = 'tobaccoseed',      produce = 'tobacco',    minutes = 55, yield = { 2, 4 }, plant = 'crp_tobaccoplant_aa_sim' },
-    sugarcane  = { label = 'Sugarcane',   seed = 'sugarcaneseed',    produce = 'sugar',      minutes = 60, yield = { 2, 4 }, plant = 'crp_sugarcane_aa_sim' },
-    cotton     = { label = 'Cotton',      seed = 'cottonseed',       produce = 'cotton',     minutes = 60, yield = { 2, 5 }, plant = 'crp_cotton_ba_sim' },
+    tobacco    = { label = 'Tobacco',     seed = 'tobaccoseed',      produce = 'tobacco',    minutes = 55, yield = { 2, 4 }, plant = 'crp_tobaccoplant_aa_sim', alts = { 'crp_tobaccoplant_cb', 'crp_tobaccoplant_cc', 'crp_tobaccoplant_ab_sim' } },
+    sugarcane  = { label = 'Sugarcane',   seed = 'sugarcaneseed',    produce = 'sugar',      minutes = 60, yield = { 2, 4 }, plant = 'crp_sugarcane_aa_sim', alts = { 'crp_sugarcane_ae_p', 'crp_sugarcane_af_p', 'crp_sugarcane_ab_sim' } },
+    cotton     = { label = 'Cotton',      seed = 'cottonseed',       produce = 'cotton',     minutes = 60, yield = { 2, 5 }, plant = 'crp_cotton_ba_sim', alts = { 'crp_cotton_plant_af_p', 'crp_cotton_bb_sim' } },
     watermelon = { label = 'Watermelon',  seed = 'watermelonseed',   produce = 'watermelon', minutes = 75, yield = { 1, 2 }, plant = 'crp_potato_aa_sim', fruit = 'p_watermelon01bx' },
     pumpkin    = { label = 'Pumpkin',     seed = 'pumpkinseed',      produce = 'pumpkin',    minutes = 80, yield = { 1, 2 }, plant = 'crp_potato_aa_sim', fruit = 'p_pumpkin_01x' },
 }

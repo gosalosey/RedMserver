@@ -1,10 +1,22 @@
--- Drinking and washing (client): look at a river, lake, pond, water trough, barrel or pump and press G to drink or Z to wash up.
+-- Drinking and washing (client): look at a river, lake, pond, well, water trough, barrel or pump and press L to drink or Z to wash up.
+-- (L, not G: G belongs to building, farm plots and the gold pan.) At a well or pump, an empty water jug fills from the inventory.
 local N = Citizen.InvokeNative
-local G, Z = 0x47, 0x5A
+local L, Z = 0x4C, 0x5A
 local MOVES = { 0x8FD015D8, 0xD27782E3, 0x7065027D, 0xB4E465B5 } -- W S A D
 local busy, shown = false, nil
 local props = {}
 for _, m in ipairs(Config.Props) do props[#props + 1] = joaat(m) end
+local wells = {}
+for _, m in ipairs(Config.Wells) do wells[joaat(m)] = true end
+-- for other resources (the water jug): is the player at a well or pump?
+exports('AtWell', function()
+    local at = GetEntityCoords(PlayerPedId())
+    for h in pairs(wells) do
+        local o = GetClosestObjectOfType(at.x, at.y, at.z, Config.Reach + 0.8, h, false, false, false)
+        if o and o ~= 0 then return true end
+    end
+    return false
+end)
 
 local function yes(v) return v == true or v == 1 end
 local function fit(me)
@@ -100,15 +112,10 @@ CreateThread(function()
         if not busy and fit(me) and not yes(IsNuiFocused()) and not yes(IsPauseMenuActive()) then
             local t = GetGameTimer()
             if t >= nextLook then nextLook = t + 250; kind, obj = lookingAt(me) end
-            local pan = false                                    -- the gold pan uses G in the water: it goes first
-            if kind == 'open' and GetResourceState('sb_goldpan') == 'started' then
-                local ok, v = pcall(function() return exports.sb_goldpan:offering() end)
-                pan = ok and v == true
-            end
-            if kind and not pan then ask = '<kbd>G</kbd>Drink &nbsp; <kbd>Z</kbd>Wash up' end
+            if kind then ask = '<kbd>L</kbd>Drink &nbsp; <kbd>Z</kbd>Wash up' .. (kind == 'prop' and wells[GetEntityModel(obj)] and ' &nbsp; <span style="opacity:.75">(use an empty water jug here to fill it)</span>' or '') end
         else kind = nil end
         if ask ~= shown then shown = ask; SendNUIMessage({ ask = ask }) end
-        if ask and yes(IsRawKeyPressed(G)) then local k, o = kind, obj; CreateThread(function() act(k, 'drink', o) end); Wait(800)
+        if ask and yes(IsRawKeyPressed(L)) then local k, o = kind, obj; CreateThread(function() act(k, 'drink', o) end); Wait(800)
         elseif ask and yes(IsRawKeyPressed(Z)) then local k, o = kind, obj; CreateThread(function() act(k, 'wash', o) end); Wait(800)
         else Wait(ask and 0 or 300) end
     end

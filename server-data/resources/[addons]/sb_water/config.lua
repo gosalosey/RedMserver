@@ -14,5 +14,7 @@ Config.Above    = 0.4     -- ... or this far above them (you stand in it)
 Config.Reach    = 1.9
 Config.Props    = {
     'p_watertrough01x', 'p_watertrough01x_new', 'p_watertrough02x', 'p_watertrough03x', 'p_watertroughsml01x',
-    'p_barrelwater01x', 'p_waterpump01x', 'p_wellpumpnbx01x',
+    'p_barrelwater01x', 'p_waterpump01x', 'p_wellpumpnbx01x', 'p_well02x', 'p_well03x',
 }
+-- wells and pumps: an empty water jug can be filled at these (and the settlement Well piece is one)
+Config.Wells = { 'p_waterpump01x', 'p_wellpumpnbx01x', 'p_well02x', 'p_well03x' }
