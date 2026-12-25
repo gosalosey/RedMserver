@@ -235,3 +235,51 @@ for _, store in ipairs(GeneralStores) do
     end
     table.insert(Config.Stores[store].category, { label = "Herbs & Plants", Type = "herbs", desc = "Sell the herbs, berries and fruit you pick", img = "herbs" })
 end
+
+-- (added) box offices for the picture shows and the stage (rs_cinema): each hall sells its own film reels,
+-- the Theatre Raleur sells stage tickets. Using one starts the show for everyone inside.
+local Films = { { "bear", "The Bear" }, { "josiah", "The Legend of Josiah" }, { "flight", "The Secret of Human Flight" }, { "saviors", "Saviors and Savages" },
+    { "ghoststory", "A Ghost Story" }, { "damnation", "Damnation by Direct Current" }, { "farmersdaughter", "The Farmer's Daughter" },
+    { "modernmedicine", "Modern Medicine" }, { "strongestman", "The World's Strongest Man" }, { "sweetheart", "Sketching for the Sweetheart" },
+    { "beartent", "The Bear (Part 2)" }, { "josiahtent", "The Legend of Josiah (Part 2)" }, { "flighttent", "The Secret of Human Flight (Part 2)" },
+    { "saviorstent", "Saviors and Savages (Part 2)" }, { "ghoststorytent", "A Ghost Story (Part 2)" } }
+local Stage = { { "bigband_a", "Big Band A" }, { "bigband_b", "Big Band B" }, { "bulletcatch", "Bullet Catch" }, { "cancan_a", "Cancan A" }, { "cancan_b", "Cancan B" },
+    { "escapeartist", "Escape Artist" }, { "escapenoose", "Noose Escape" }, { "firebreath", "Fire Breather" }, { "firedance_a", "Fire Dance A" },
+    { "firedance_b", "Fire Dance B" }, { "flexfight", "Flex Fight" }, { "oddfellows", "Odd Fellows" }, { "snakedance_a", "Snake Dance A" },
+    { "snakedance_b", "Snake Dance B" }, { "strongwoman", "Strongwoman" }, { "sworddance", "Sword Dance" } }
+local Offices = {
+    { key = "BoxOfficeValentine", name = "Valentine Picture Show", npc = vector4(-356.159, 706.614, 116.965, 303.37), town = "valentine", what = "films" },
+    { key = "BoxOfficeBlackwater", name = "Blackwater Picture Show", npc = vector4(-787.6786, -1360.8623, 43.8722, 177.2614), town = "blackwater", what = "films" },
+    { key = "BoxOfficeSaintDenis", name = "Fontana Picture Show", npc = vector4(2691.0, -1359.6, 48.22, 135.0), town = "saintdenis", what = "films" },
+    { key = "BoxOfficeTheatre", name = "Theatre Raleur", npc = vector4(2541.0332, -1281.4014, 49.2680, 41.9285), what = "stage" },
+}
+for _, o in ipairs(Offices) do
+    local buy = {}
+    if o.what == "films" then
+        for _, f in ipairs(Films) do
+            local item = { itemLabel = f[2], itemName = ("movie_disc_%s_%s"):format(f[1], o.town), currencyType = "cash", category = "shows", itemLimit = 0,
+                desc = "Use it inside this hall: the picture plays for everyone watching" }
+            set(item, "buyprice", 1.50)
+            buy[#buy + 1] = item
+        end
+    else
+        for _, s in ipairs(Stage) do
+            local item = { itemLabel = s[2], itemName = "show_ticket_" .. s[1], currencyType = "cash", category = "shows", itemLimit = 0,
+                desc = "Use it inside the theatre: the show starts on stage for everyone" }
+            set(item, "buyprice", 2.00)
+            buy[#buy + 1] = item
+        end
+    end
+    Config.BuyItems[o.key] = buy
+    Config.SellItems[o.key] = {}
+    Config.Stores[o.key] = {
+        isDeactivated = false, useRandomLocation = false, possibleLocations = { OpenMenu = {}, Npcs = {} },
+        Blip = { Allowed = true, Name = o.name, sprite = joaat("blip_ambient_theatre"), Pos = o.npc.xyz },
+        Npc = { Pos = o.npc, distanceRemoveNpc = 25.0, Allowed = true, Model = "s_m_m_magiclantern_01" },
+        blipAllowed = true, BlipName = o.name, storeName = o.name, PromptName = "box office", distanceOpenStore = 2.5,
+        AllowedJobs = {}, JobGrade = 0,
+        category = { { label = o.what == "films" and "Picture Shows" or "Stage Shows", Type = "shows", desc = o.what == "films" and "Film reels for this hall" or "Tickets for the stage", img = "consumable_bread_roll" } },
+        storeType = { { label = "Buy", Type = "buy", desc = "Buy a show", img = "consumable_bread_roll" } },
+        StoreHoursAllowed = true, RandomPrices = true, StoreOpen = 10, StoreClose = 24,
+    }
+end
