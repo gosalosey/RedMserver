@@ -75,3 +75,14 @@ Config.Language = {
 
 Config.Language.NotHere = "Use this reel inside the picture hall in %s"
 Config.Language.NotStage = "Use this ticket inside the Theatre Raleur in Saint Denis"
+
+-- Copper Creek: who runs shows, and where the halls and the stage are (the server checks tickets and reels against these)
+Config.Jobs = { cinema = true }                      -- jobs that may open the manager menu (admins always can)
+Config.HallRadius = 20.0                             -- how close to a picture hall's middle counts as inside it
+Config.Halls = {
+    SaintDenis = vector3(2697.16, -1353.54, 48.54),
+    Blackwater = vector3(-778.88, -1362.68, 44.09),
+    Valentine  = vector3(-348.01, 697.84, 117.66),
+}
+Config.Stage = vector3(2546.49, -1299.39, 48.68)     -- Theatre Raleur, Saint Denis
+Config.StageRadius = 45.0
