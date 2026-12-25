@@ -20,7 +20,7 @@ Config.Plots = {
     medium = { label = 'Medium Garden Plot', item = 'garden_plot_medium', size = 3, pour = 60 },
     large  = { label = 'Large Garden Plot',  item = 'garden_plot_large',  size = 4, pour = 40 },
 }
-Config.Bed = { dry = 'sbst_farmbed', wet = 'sbst_farmbed_wet' }   -- the mounded dirt of one spot (darker when the plot has water)
+Config.Row = { dry = 'sbst_farmrow%d', wet = 'sbst_farmrow%d_wet' }   -- one hilled row the length of the plot (darker when the plot has water)
 Config.Ground = { dry = 'sbst_gardensoil', wet = 'sbst_gardensoil_wet' }   -- the worked ground inside the fence
 Config.Fence = { section = 'sbst_gardenfence', post = 'sbst_gardenpost', gap = 1.0 }   -- knee-high picket fence, this far outside the beds
 

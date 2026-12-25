@@ -90,7 +90,7 @@ local function draw(p)
     local sig = sigOf(p)
     if e.sig == sig then return end
     e.sig = sig
-    local bed = p.wet and Config.Bed.wet or Config.Bed.dry
+    local bed = (p.wet and Config.Row.wet or Config.Row.dry):format(p.size)
     local soil = p.wet and Config.Ground.wet or Config.Ground.dry
     if e.groundModel ~= soil then                      -- worked ground filling the fence, one 1 m tile at a time
         for _, g in pairs(e.ground) do del(g) end
@@ -110,13 +110,18 @@ local function draw(p)
         local ox, oy = spotOff(p.size, i)
         local dx, dy = rotate(ox, oy, p.h)
         local x, y, z = p.x + dx, p.y + dy, p.zs[i] or p.z
-        if e.bedModel ~= bed then del(e.beds[i]) e.beds[i] = obj(bed, x, y, z, p.h, true) end
+        local col = (i - 1) % p.size
+        if e.bedModel ~= bed and i <= p.size then         -- one row per column, laid through the middle of its spots
+            local mz = 0 for r = 0, p.size - 1 do mz = mz + (p.zs[r * p.size + col + 1] or p.z) end
+            local rx, ry = rotate(ox, 0, p.h)
+            del(e.beds[i]) e.beds[i] = obj(bed, p.x + rx, p.y + ry, mz / p.size, p.h, true)
+        end
         local s, o = p.slots[i], e.plants[i]
         local c = s and Config.Crops[s.crop]
         if not c then if o then del(o.e) del(o.f) e.plants[i] = nil end
         else
             local m, f = look(c, s.g)
-            local base = z + 0.15
+            local base = z + 0.18
             if not o or o.m ~= m or o.crop ~= s.crop then
                 if o then del(o.e) del(o.f) end
                 o = { crop = s.crop, m = m }
@@ -171,7 +176,7 @@ RegisterNetEvent('sb_farming:place', function(key)
     placing = true
     local n = kind.size * kind.size
     local ghosts = {}
-    for i = 1, n do local o = obj(Config.Bed.dry, 0, 0, -100, 0) if o then SetEntityAlpha(o, 150, false) ghosts[i] = o end end
+    for i = 1, kind.size do local o = obj(Config.Row.dry:format(kind.size), 0, 0, -100, 0) if o then SetEntityAlpha(o, 150, false) ghosts[i] = o end end
     local heading = GetEntityHeading(ped)
     SendNUIMessage({ action = 'place', show = true, label = kind.label })
     while placing do
@@ -193,7 +198,7 @@ RegisterNetEvent('sb_farming:place', function(key)
                 local z = groundZ(at.x + dx, at.y + dy, at.z) or at.z
                 zs[i] = z
                 lo, hi = math.min(lo, z), math.max(hi, z)
-                if ghosts[i] then SetEntityCoordsNoOffset(ghosts[i], at.x + dx, at.y + dy, z, false, false, false) SetEntityHeading(ghosts[i], heading) end
+                if ghosts[i] then local gx, gy = rotate(ox, 0, heading) SetEntityCoordsNoOffset(ghosts[i], at.x + gx, at.y + gy, z, false, false, false) SetEntityHeading(ghosts[i], heading) end
             end
             if hi - lo > 1.0 then okSpot = false end
         end
