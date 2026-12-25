@@ -59,6 +59,8 @@ local function despawn(id)
     if not e then return end
     clearPlants(e)
     for _, b in pairs(e.beds) do del(b) end
+    for _, g in pairs(e.ground) do del(g) end
+    for _, f in ipairs(e.fence) do del(f) end
     for _, v in ipairs(e.veg) do Citizen.InvokeNative(0x9CF1836C03FB67A2, v, 0) end
     spawned[id] = nil
 end
@@ -66,8 +68,20 @@ local function sigOf(p) local t = { p.wet and 'w' or 'd' } for i, s in ipairs(p.
 local function draw(p)
     local e = spawned[p.id]
     if not e then
-        e = { beds = {}, plants = {}, veg = {} }
+        e = { beds = {}, plants = {}, veg = {}, ground = {}, fence = {} }
         spawned[p.id] = e
+        -- the little picket fence round the worked ground: sections along each side, a post at each corner
+        local r = p.size / 2 + Config.Fence.gap
+        local k = math.ceil(2 * r)
+        local function at(lx, ly) local dx, dy = rotate(lx, ly, p.h) local x, y = p.x + dx, p.y + dy return x, y, groundZ(x, y, p.z) or p.z end
+        for s = 0, k - 1 do
+            local t = -r + (s + .5) * (2 * r / k)
+            for _, side in ipairs({ { t, -r, 0 }, { -t, r, 180 }, { -r, -t, 270 }, { r, t, 90 } }) do
+                local x, y, z = at(side[1], side[2])
+                e.fence[#e.fence + 1] = obj(Config.Fence.section, x, y, z, p.h + side[3])
+            end
+        end
+        for _, c in ipairs({ { -r, -r }, { r, -r }, { r, r }, { -r, r } }) do local x, y, z = at(c[1], c[2]) e.fence[#e.fence + 1] = obj(Config.Fence.post, x, y, z, p.h) end
         local r = p.size / 2
         local function cull(x, y, z, rad) e.veg[#e.veg + 1] = Citizen.InvokeNative(0xFA50F79257745E74, x + 0.0, y + 0.0, z + 0.0, rad + 0.0, 1, PLANTS_VEG, 0, Citizen.ResultAsInteger()) end
         cull(p.x, p.y, p.z, r * 1.42 + 0.8)
@@ -77,6 +91,21 @@ local function draw(p)
     if e.sig == sig then return end
     e.sig = sig
     local bed = p.wet and Config.Bed.wet or Config.Bed.dry
+    local soil = p.wet and Config.Ground.wet or Config.Ground.dry
+    if e.groundModel ~= soil then                      -- worked ground filling the fence, one 1 m tile at a time
+        for _, g in pairs(e.ground) do del(g) end
+        e.ground = {}
+        local m = p.size + 1
+        for a = 0, m - 1 do
+            for b = 0, m - 1 do
+                local lx, ly = a - (m - 1) / 2, b - (m - 1) / 2
+                local dx, dy = rotate(lx, ly, p.h)
+                local x, y = p.x + dx, p.y + dy
+                e.ground[#e.ground + 1] = obj(soil, x, y, (groundZ(x, y, p.z) or p.z) - 0.01, p.h)
+            end
+        end
+        e.groundModel = soil
+    end
     for i = 1, p.size * p.size do
         local ox, oy = spotOff(p.size, i)
         local dx, dy = rotate(ox, oy, p.h)

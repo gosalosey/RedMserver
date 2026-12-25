@@ -4061,6 +4061,90 @@
       <flags value="537001984" />
       <loadFlags value="537001984" />
       <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.5" z="-0.05" />
+      <bbMax x="0.5" y="0.5" z="0.03193" />
+      <bsCentre x="0" y="0" z="-0.00903" />
+      <bsRadius value="0.70829" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gardensoil</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gardensoil</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gardensoil</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.5" y="-0.5" z="-0.05" />
+      <bbMax x="0.5" y="0.5" z="0.03193" />
+      <bsCentre x="0" y="0" z="-0.00903" />
+      <bsRadius value="0.70829" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gardensoil_wet</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gardensoil_wet</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gardensoil_wet</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.53" y="-0.03" z="-0.12" />
+      <bbMax x="0.5" y="0.04" z="0.56" />
+      <bsCentre x="-0.015" y="0.005" z="0.22" />
+      <bsRadius value="0.6181" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gardenfence</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gardenfence</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gardenfence</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
+      <bbMin x="-0.03" y="-0.025" z="-0.12" />
+      <bbMax x="0.03" y="0.025" z="0.56" />
+      <bsCentre x="0" y="0" z="0.22" />
+      <bsRadius value="0.34224" />
+      <hdTextureDist value="60.0"/>
+      <name>sbst_gardenpost</name>
+      <textureDictionary>sbst_textures</textureDictionary>
+      <physicsDictionary>sbst_gardenpost</physicsDictionary>
+      <clipDictionary />
+      <drawableDictionary />
+      <assetType>ASSET_TYPE_DRAWABLE</assetType>
+      <assetName>sbst_gardenpost</assetName>
+      <extensions />
+      <redm_loves_you_a68fd88a5afa0b22 />
+    </Item>
+    <Item type="CBaseArchetypeDef">
+      <guid value="0"/>
+      <lodDist value="250.00000000"/>
+      <flags value="537001984" />
+      <loadFlags value="537001984" />
+      <specialAttribute value="0" />
       <bbMin x="-2.046" y="-0.115" z="0" />
       <bbMax x="2.046" y="0.152" z="3.002" />
       <bsCentre x="0" y="0.0185" z="1.501" />

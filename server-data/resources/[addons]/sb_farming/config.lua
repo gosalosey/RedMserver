@@ -21,6 +21,8 @@ Config.Plots = {
     large  = { label = 'Large Garden Plot',  item = 'garden_plot_large',  size = 4, pour = 40 },
 }
 Config.Bed = { dry = 'sbst_farmbed', wet = 'sbst_farmbed_wet' }   -- the mounded dirt of one spot (darker when the plot has water)
+Config.Ground = { dry = 'sbst_gardensoil', wet = 'sbst_gardensoil_wet' }   -- the worked ground inside the fence
+Config.Fence = { section = 'sbst_gardenfence', post = 'sbst_gardenpost', gap = 0.5 }   -- knee-high picket fence, this far outside the beds
 
 -- Stages by growth: sprout (to 25%), young (to 60%), grown (to 100%), ripe
 Config.Sprout = 'crp_seedling_aa_sim'
