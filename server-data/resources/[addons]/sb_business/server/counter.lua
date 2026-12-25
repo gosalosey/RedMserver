@@ -81,6 +81,39 @@ local function hasGoods(id)
 end
 
 ---------------------------------------------------------------------------
+-- wholesale (stage 3): stores, gunsmiths and butchers order their town store's goods for the shelf
+---------------------------------------------------------------------------
+local W = Config.Wholesale
+local ordered = {}                       -- id -> { day = n, spent = $ }
+local function wholesaleList(id)
+    local c = B().conf(id)
+    if not W.Kinds[c.kind] or c.link[1] ~= 'store' or GetResourceState('vorp_stores') ~= 'started' then return {} end
+    local ok, list = pcall(function() return exports.vorp_stores:StoreItems(c.link[2]) end)
+    local out, seen = {}, {}
+    if not ok or type(list) ~= 'table' then return out end
+    for _, it in ipairs(list) do
+        if validItem(it.item) and not seen[it.item] and not tostring(it.item):upper():find('^WEAPON_') then
+            seen[it.item] = true
+            local _, sell = base(it.item)
+            local price = B().round(math.max(it.buy * W.Mul, (sell or 0) * W.SellGuard, 0.01))
+            out[#out + 1] = { item = it.item, label = labelOf(it.item), price = price, store = it.buy }
+        end
+    end
+    table.sort(out, function(x, y) return x.label < y.label end)
+    return out
+end
+local function spentToday(id)
+    local day = math.floor(os.time() / 86400)
+    local o = ordered[id]
+    if not o or o.day ~= day then
+        local r = MySQL.query.await("SELECT SUM(total) AS t FROM sb_business_sales WHERE biz = ? AND kind = 'order' AND at >= ?", { id, day * 86400 }) or {}
+        o = { day = day, spent = tonumber(r[1] and r[1].t) or 0 }
+        ordered[id] = o
+    end
+    return o
+end
+
+---------------------------------------------------------------------------
 -- hooks for server/main.lua
 ---------------------------------------------------------------------------
 BIZ_STOCK = function(id) local n = 0 for _, l in pairs(shelf[id] or {}) do n = n + l.qty end return n end
@@ -110,6 +143,13 @@ BIZ_EXTEND = function(v, src, id, cid)
         table.sort(v.pocket, function(x, y) return x.label < y.label end)
     end
     v.tax, v.maxLines, v.operating, v.goods = C.SalesTax * 100, C.MaxLines, operating(id), hasGoods(id)
+    local kind = B().conf(id).kind
+    v.extra = kind
+    if W.Kinds[kind] and B().can(cid, b, 'prices') then
+        v.wholesale = wholesaleList(id)
+        v.orderLeft = B().round(math.max(0, W.DailyCap - spentToday(id).spent))
+        v.orderCap, v.orderMul = W.DailyCap, W.Mul * 100
+    end
     if B().can(cid, b, 'history') then
         local now = os.time()
         local day0 = now - 86400
@@ -200,6 +240,43 @@ RegisterNetEvent('sb_business:stock', function(id, action, item, a1, a2)
         return fin()
     end
     fin()
+end)
+
+RegisterNetEvent('sb_business:order', function(id, item, n)
+    local src = source
+    local X = B()
+    if not X or not X.isReady() or X.busy[src] or type(id) ~= 'string' or not validItem(item) then return end
+    local b, cid = X.bookFor(src, id)
+    if not b then return end
+    X.busy[src] = true
+    local function fin(msg) X.busy[src] = nil if msg then X.tell(src, msg, 6000) end if X.biz[id] then X.sendBook(src, id) end end
+    n = int(n)
+    if not X.can(cid, b, 'prices') or not n or n < 1 or n > C.MaxQty then return fin() end
+    local line
+    for _, it in ipairs(wholesaleList(id)) do if it.item == item then line = it break end end
+    if not line then return fin() end
+    shelf[id] = shelf[id] or {}
+    local l = shelf[id][item]
+    if not l and lines(shelf[id]) >= C.MaxLines then return fin(('The shelf holds %d different goods.'):format(C.MaxLines)) end
+    if (l and l.qty or 0) + n > C.MaxQty then return fin(('The shelf holds up to %d of one good.'):format(C.MaxQty)) end
+    local total = X.round(line.price * n)
+    local o = spentToday(id)
+    if o.spent + total > W.DailyCap + 0.001 then return fin(('Wholesale is limited to %s a day; %s left today.'):format(X.money(W.DailyCap), X.money(math.max(0, W.DailyCap - o.spent)))) end
+    if total > b.balance then return fin(('That order costs %s; the account holds %s.'):format(X.money(total), X.money(b.balance))) end
+    b.balance = X.round(b.balance - total)
+    X.saveBiz(b)
+    o.spent = X.round(o.spent + total)
+    if not l then
+        local mn, mx = bounds(item)
+        l = { label = labelOf(item), qty = 0, price = X.round(math.max(mn, math.min(mx, line.store))) }
+        shelf[id][item] = l
+    end
+    l.qty = l.qty + n
+    saveShelf(id, item)
+    local who = X.nameOf(src)
+    record(id, 'order', item, n, total, 0, who)
+    X.log(id, 'order', -total, ('wholesale: %d x %s'):format(n, l.label), who)
+    return fin(('Ordered %d %s for %s. It is on the shelf at %s each.'):format(n, l.label, X.money(total), X.money(l.price)))
 end)
 
 -- items a manager can put on the wanted list: everything the server knows, searched by name

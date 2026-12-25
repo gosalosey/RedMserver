@@ -222,6 +222,7 @@ local function pay(src, price)                           -- less than nothing: t
     if price > 0 then
         if (c.money or 0) + 1e-6 < price then return false end
         c.removeCurrency(0, price)
+        if GetResourceState('sb_business') == 'started' then pcall(function() exports.sb_business:NpcSaleAt('stable', src, price) end) end
     elseif price < 0 then c.addCurrency(0, -price) end
     return true
 end

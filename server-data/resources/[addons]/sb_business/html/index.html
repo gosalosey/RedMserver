@@ -66,7 +66,7 @@ function card(k, v, cls) { return `<div class="card"><div class="k">${k}</div><d
 function book() {
   const v = B, p = v.perms, owner = v.role === 'owner';
   let h = `<div class="head"><div><h1>${esc(v.label)}</h1><div class="sub">${esc(v.kind)}, ${esc(v.town)} · owned by ${esc(v.owner)} · you are ${esc(ROLE(v.role))}</div></div><button class="ghost" data-close>✕</button></div>`;
-  const tabs = [['overview', 'Overview'], ['shelf', 'Shelf'], ['wanted', 'Wanted'], ['sales', 'Sales'], ['money', 'Money'], ['staff', 'Staff'], ['history', 'History'], ['deed', 'Deed']].filter(t => (t[0] !== 'history' && t[0] !== 'sales') || p.history).filter(t => t[0] !== 'wanted' || p.prices || (v.wanted && v.wanted.length)).filter(t => t[0] !== 'deed' || owner);
+  const tabs = [['overview', 'Overview'], ['shelf', 'Shelf'], ['wanted', 'Wanted'], ['orders', 'Orders'], ['sales', 'Sales'], ['money', 'Money'], ['staff', 'Staff'], ['history', 'History'], ['deed', 'Deed']].filter(t => (t[0] !== 'history' && t[0] !== 'sales') || p.history).filter(t => t[0] !== 'wanted' || p.prices || (v.wanted && v.wanted.length)).filter(t => t[0] !== 'orders' || v.wholesale).filter(t => t[0] !== 'deed' || owner);
   h += '<div class="tabs">' + tabs.map(t => `<button class="${tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('') + '</div>';
   if (tab === 'overview') {
     h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + card('Upkeep a week', $$(v.upkeep)) + card('Staff on duty', v.dutyCount) + '</div>';
@@ -76,7 +76,14 @@ function book() {
       <div class="dim">The town's NPC here always keeps serving customers, whatever you do. Your counter is extra: when it is open and someone is on duty, customers press U here to buy from your shelf and sell you what is on your wanted list.</div>
       <div class="row">${v.operating ? (v.goods ? '<span class="good">Customers can use your counter right now.</span>' : '<span class="warn">Open, but the shelf and wanted list are empty.</span>') : '<span class="dim">Not open to customers right now.</span>'}</div>`;
     if (v.sales) h += '<div class="cards">' + card('Shelf sales, last day', $$(v.sales.dayIn)) + card('Shelf sales, 7 days', $$(v.sales.weekIn)) + card('Town tax, 7 days', $$(v.sales.weekTax)) + card('Bought from customers, 7 days', $$(v.sales.weekOut)) + '</div>';
-    h += `<h2>Income</h2><div class="dim">The account gets ${v.cut}% of what customers spend at the NPC here, at no cost to them.</div>`;
+    const EXTRA = {
+      store: `The account gets ${v.cut}% of what customers spend at the town clerk here. You can also order the store's goods wholesale for your shelf (Orders tab).`,
+      gunshop: `The account gets ${v.cut}% of what customers spend at the town gunsmith here. You can order the gunsmith's goods (not guns) wholesale for your shelf (Orders tab).`,
+      butcher: `The account gets ${v.cut}% of what customers spend at the butcher's counter, and ${v.cut}% of what the butcher pays hunters for pelts and carcasses brought here. You can order the butcher's goods wholesale (Orders tab).`,
+      stable: `The account gets ${v.cut}% of what customers spend at this stable: horses, wagons, tack and care.`,
+      tailor: `The account gets ${v.cut}% of what customers spend on clothes here.`,
+    };
+    h += `<h2>Income</h2><div class="dim">${EXTRA[v.extra] || ''} The town pays the cut: it costs customers nothing.</div>`;
   } else if (tab === 'shelf') {
     h += `<div class="dim" style="margin-top:.5rem">Goods customers can buy at your counter. Prices stay between the limits shown (based on what the town store asks). The town takes ${v.tax}% of each sale; the rest goes into the account.</div>`;
     h += `<h2>On the shelf (${v.shelf.length} of ${v.maxLines})</h2>`;
@@ -127,12 +134,18 @@ function book() {
         h += '</table>';
       }
     }
+  } else if (tab === 'orders') {
+    h += `<div class="dim" style="margin-top:.5rem">Order the goods the town store here sells, at ${v.orderMul}% of its price (a little more for goods the town buys back dear). They go straight onto your shelf, priced at the town price, and are paid from the account. Up to ${$$(v.orderCap)} of orders a day.</div>`;
+    h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Orders left today', $$(v.orderLeft)) + '</div>';
+    h += '<h2>Catalogue</h2>';
+    h += v.wholesale.length ? '<table><tr><th>GOOD</th><th>TOWN PRICE</th><th>WHOLESALE</th><th>HOW MANY</th><th></th></tr>' + v.wholesale.map(w => `<tr><td>${esc(w.label)}</td><td class="dim">${$$(w.store)}</td><td>${$$(w.price)}</td>
+      <td><input data-oq="${esc(w.item)}" type="number" min="1" value="10" style="width:4.5rem"></td><td><button data-order="${esc(w.item)}">Order</button></td></tr>`).join('') + '</table>' : '<div class="dim">Nothing to order.</div>';
   } else if (tab === 'sales') {
     if (v.sales) h += '<div class="cards">' + card('Shelf sales, last day', $$(v.sales.dayIn)) + card('Shelf sales, 7 days', $$(v.sales.weekIn)) + card('Town tax, 7 days', $$(v.sales.weekTax)) + card('Bought from customers, 7 days', $$(v.sales.weekOut)) + '</div>';
     h += '<h2>The last 7 days, by good</h2>';
-    h += (v.top && v.top.length) ? '<table><tr><th>GOOD</th><th></th><th>HOW MANY</th><th>TOTAL</th></tr>' + v.top.map(t => `<tr><td>${esc(t.label)}</td><td>${t.kind === 'sold' ? 'sold' : 'bought in'}</td><td>${t.qty}</td><td>${$$(t.total)}</td></tr>`).join('') + '</table>' : '<div class="dim">No sales yet.</div>';
+    h += (v.top && v.top.length) ? '<table><tr><th>GOOD</th><th></th><th>HOW MANY</th><th>TOTAL</th></tr>' + v.top.map(t => `<tr><td>${esc(t.label)}</td><td>${t.kind === 'sold' ? 'sold' : t.kind === 'order' ? 'ordered' : 'bought in'}</td><td>${t.qty}</td><td>${$$(t.total)}</td></tr>`).join('') + '</table>' : '<div class="dim">No sales yet.</div>';
     h += '<h2>Latest</h2>';
-    h += (v.recent && v.recent.length) ? '<table><tr><th>WHEN</th><th></th><th>GOOD</th><th>HOW MANY</th><th>TOTAL</th><th>TAX</th><th>WHO</th></tr>' + v.recent.map(r => `<tr><td>${new Date(r.at * 1000).toLocaleString()}</td><td>${r.kind === 'sold' ? '<span class="pos">sold</span>' : '<span class="neg">bought</span>'}</td><td>${esc(r.label)}</td><td>${r.qty}</td><td>${$$(r.total)}</td><td>${r.tax ? $$(r.tax) : ''}</td><td>${esc(r.who)}</td></tr>`).join('') + '</table>' : '<div class="dim">Nothing yet.</div>';
+    h += (v.recent && v.recent.length) ? '<table><tr><th>WHEN</th><th></th><th>GOOD</th><th>HOW MANY</th><th>TOTAL</th><th>TAX</th><th>WHO</th></tr>' + v.recent.map(r => `<tr><td>${new Date(r.at * 1000).toLocaleString()}</td><td>${r.kind === 'sold' ? '<span class="pos">sold</span>' : r.kind === 'order' ? '<span class="neg">ordered</span>' : '<span class="neg">bought</span>'}</td><td>${esc(r.label)}</td><td>${r.qty}</td><td>${$$(r.total)}</td><td>${r.tax ? $$(r.tax) : ''}</td><td>${esc(r.who)}</td></tr>`).join('') + '</table>' : '<div class="dim">Nothing yet.</div>';
   } else if (tab === 'money') {
     h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + '</div>';
     if (p.deposit) h += `<h2>Deposit</h2><div class="row">$ <input id="dep" type="number" min="0" step="0.01"><button data-money="deposit">Put in</button><span class="dim">from the cash you carry${v.owed > 0 ? ', overdue upkeep is paid first' : ''}</span></div>`;
@@ -191,6 +204,7 @@ $('book').addEventListener('click', e => {
   else if (d.wadd) { stock('want', d.wadd, qv(`[data-nq="${d.wadd}"]`), qv(`[data-np="${d.wadd}"]`)); found = []; }
   else if ('wfind' in d) { const q = ($('wsearch').value || '').trim(); if (q.length >= 2) post('itemSearch', { id: B.id, q }); }
   else if ('peek' in d) post('counterPeek', { id: B.id });
+  else if (d.order) { const q = qv(`[data-oq="${d.order}"]`); if (q > 0) post('order', { id: B.id, item: d.order, n: q }); }
 });
 const qv = sel => { const e = $('book').querySelector(sel); return e ? (parseFloat(e.value) || 0) : 0; };
 const stock = (action, item, a1, a2) => post('stock', { id: B.id, action, item, a1, a2 });

@@ -133,6 +133,7 @@ RegisterNUICallback('itemSearch', function(d, cb) if type(d) == 'table' and type
 RegisterNUICallback('counterBuy', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterBuy', d.id, d.item, d.n, d.price) end cb('ok') end)
 RegisterNUICallback('counterSell', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterSell', d.id, d.item, d.n, d.price) end cb('ok') end)
 RegisterNUICallback('counterPeek', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterOpen', d.id) end cb('ok') end)
+RegisterNUICallback('order', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' and type(d.item) == 'string' then TriggerServerEvent('sb_business:order', d.id, d.item, d.n) end cb('ok') end)
 RegisterNUICallback('nearby', function(_, cb) cb(nearby()) end)
 RegisterNUICallback('answer', function(d, cb) focus(false) TriggerServerEvent('sb_business:answer', type(d) == 'table' and d.yes == true) cb('ok') end)
 

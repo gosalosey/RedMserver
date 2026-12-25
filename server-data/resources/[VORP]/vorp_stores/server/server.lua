@@ -438,3 +438,12 @@ exports('BasePrice', function(item)
     end
     return buy, sell
 end)
+
+-- read only, for sb_business wholesale orders: what a store sells for cash, at its own prices
+exports('StoreItems', function(storeId)
+    local out = {}
+    for _, v in ipairs((Config.BuyItems or {})[storeId] or {}) do
+        if v.currencyType == "cash" and tonumber(v.buyprice) and v.itemName then out[#out + 1] = { item = v.itemName, label = v.itemLabel, buy = v.buyprice } end
+    end
+    return out
+end)

@@ -101,6 +101,7 @@ local function giveReward(_source, context, data, skipfinal)
 		skillAdd(_source, 'hunting', context == 'skinned' and 5 or 12)
 		local monies = {}
 		local moneylinux = (math.floor(money * 100) / 100)
+		if money > 0 and context ~= "skinned" and not skipfinal and GetResourceState('sb_business') == 'started' then pcall(function() exports.sb_business:NpcSaleAt('butcher', _source, money) end) end
 		if Config.Linux == true then
 			if money ~= 0 then
 				table.insert(monies, Config.Language.dollar .. moneylinux)

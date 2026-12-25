@@ -231,6 +231,7 @@ Core.Callback.Register("vorp_character:callback:PayToShop", function(source, cal
 	local character = user.getUsedCharacter
 	local money = character.money
 	local amountToPay = tonumber(arguments.amount)
+	if not amountToPay or amountToPay ~= amountToPay or amountToPay < 0 or amountToPay > 100000 then return callback(false) end -- security: the amount comes from the client
 
 	if money < amountToPay then
 		SetTimeout(5000, function()
@@ -244,6 +245,7 @@ Core.Callback.Register("vorp_character:callback:PayToShop", function(source, cal
 	end)
 
 	character.removeCurrency(0, amountToPay)
+	if amountToPay > 0 and GetResourceState('sb_business') == 'started' then pcall(function() exports.sb_business:NpcSaleAt('tailor', source, amountToPay) end) end
 
 	if arguments.skin then
 		character.updateSkin((json.encode(arguments.skin)))

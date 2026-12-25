@@ -26,6 +26,15 @@ Config.NpcCut = 0.05             -- the business account gets this share of what
 Config.Repossess = 14            -- days of unpaid upkeep before the town takes the business back
 Config.HistoryKeep = 60          -- days of history kept
 
+-- wholesale orders (stage 3): general stores, gunsmiths and butchers can order the goods their town store sells, delivered to
+-- the shelf, paid from the account. Never cheaper than SellGuard x what a town store pays for the item (no buy-low-sell-to-town loop).
+Config.Wholesale = {
+    Kinds     = { store = true, gunshop = true, butcher = true },
+    Mul       = 0.65,   -- wholesale price = this x the store price
+    SellGuard = 1.25,
+    DailyCap  = 400,    -- dollars of wholesale a business can order in a day
+}
+
 -- the owner's counter (stage 2): a shelf of goods the staff stock from their own pockets, and a wanted list of goods the business buys from players
 Config.Counter = {
     SalesTax  = 0.05,   -- the town takes this share of every shelf sale (paid out of the proceeds, not added to the customer's price)

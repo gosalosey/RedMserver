@@ -348,6 +348,21 @@ exports('NpcSale', function(kind, linkId, amount)
     if not id or not biz[id] or not amount or amount <= 0 then return end
     pendingCut[id] = (pendingCut[id] or 0) + amount * Config.NpcCut
 end)
+-- the same, for town services that do not know which business they are (clothing, stables, butchers' pelt buying):
+-- the nearest business of that kind within 40 m of the paying player gets the cut
+exports('NpcSaleAt', function(kind, src, amount)
+    amount = tonumber(amount)
+    local p = tonumber(src) and pos(tonumber(src))
+    if not p or not amount or amount <= 0 then return end
+    local best, bd
+    for id, c in pairs(Config.Businesses) do
+        if c.kind == kind and biz[id] then
+            local d = #(p - c.at)
+            if d < 40.0 and (not bd or d < bd) then best, bd = id, d end
+        end
+    end
+    if best then pendingCut[best] = (pendingCut[best] or 0) + amount * Config.NpcCut end
+end)
 
 ---------------------------------------------------------------------------
 -- the rounds: duty checks and wages every minute; every 10 minutes the book is written and upkeep charged by the day
