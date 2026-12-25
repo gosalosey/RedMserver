@@ -111,6 +111,11 @@ Config.Breeds = {
     Turkoman             = { 'Turkoman', 320, 'Multi-class', 'Golden, fast and tough.', { V } },
     Arabian              = { 'Arabian', 400, 'Superior', 'The finest horse money can buy.', { V, R, W } },
 }
+-- sold only by the curiosity dealers for Rol (sb_rol): taken off every stable's list (lower case model names)
+Config.RolOnly = {
+    a_c_horse_arabian_white = true, a_c_horse_arabian_warpedbrindle_pc = true, a_c_horse_nokota_whiteroan = true,
+    a_c_horse_turkoman_silver = true, a_c_horse_thoroughbred_brindle = true, a_c_horse_mustang_tigerstripedbay = true,
+}
 Config.RareCoats = {        -- lower case model names
     a_c_horse_andalusian_perlino = true, a_c_horse_appaloosa_blacksnowflake = true, a_c_horse_arabian_white = true, a_c_horse_arabian_warpedbrindle_pc = true,
     a_c_horse_criollo_marblesabino = true, a_c_horse_kladruber_silver = true, a_c_horse_mustang_tigerstripedbay = true, a_c_horse_mustang_goldendun = true,

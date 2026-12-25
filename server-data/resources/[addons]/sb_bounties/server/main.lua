@@ -359,6 +359,7 @@ Core.Callback.Register('sb_bounties:handIn', function(source, cb)
         got[s] = true
         Core.getUser(s).getUsedCharacter.addCurrency(0, amount)
         if gold > 0 then Core.getUser(s).getUsedCharacter.addCurrency(1, gold) end
+        if alive and c.poster.tier == 'Notorious' then if GetResourceState('sb_rol') == 'started' then pcall(function() exports.sb_rol:Give(s, 1, 'bringing in a Notorious outlaw alive') end) end end
         if s ~= source then TriggerClientEvent('sb_bounties:client:paid', s, { alive = alive, amount = amount, gold = gold, name = name }) end
     end
     for _, s in ipairs(all) do if not got[s] then TriggerClientEvent('sb_bounties:client:paid', s, { alive = alive, amount = 0, name = name }) end end

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.45vh,24px)}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#e9eef6;overflow:hidden;user-select:none}
+.box{background:linear-gradient(180deg,rgba(20,28,40,.97),rgba(10,14,22,.97));border:1px solid rgba(90,170,255,.45);border-radius:.5rem;box-shadow:0 .4rem 1.6rem rgba(0,0,0,.6)}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4rem;border-radius:.25rem;background:#4aa3ff;color:#0b1624;font:700 .9rem 'Segoe UI',sans-serif;text-align:center}
+#hint{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);padding:.5rem 1.1rem;display:none;font-size:1.05rem;white-space:nowrap}
+#shop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(56rem,94vw);max-height:88vh;overflow-y:auto;padding:1.1rem 1.4rem;display:none}
+h1{margin:0;font-weight:normal;color:#9fd0ff;font-size:1.65rem}h2{margin:1rem 0 .4rem;font-weight:normal;color:#bcdcff;font-size:1.15rem;border-bottom:1px solid rgba(90,170,255,.25);padding-bottom:.2rem}
+.sub{opacity:.75;font-style:italic;font-size:.92rem;margin-top:.15rem}.head{display:flex;justify-content:space-between;gap:1rem}
+.bal{font-size:1.5rem;color:#9fd0ff;text-align:right}.bal small{display:block;font-size:.8rem;opacity:.7}
+button{font:inherit;font-size:.88rem;color:#0b1624;background:#4aa3ff;border:0;border-radius:.3rem;padding:.3rem .9rem;cursor:pointer}button:hover{background:#7cc0ff}button:disabled{opacity:.35;cursor:default}
+button.ghost{background:rgba(255,255,255,.07);color:#e9eef6;border:1px solid rgba(90,170,255,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
+.card{padding:.7rem .85rem;border:1px solid rgba(90,170,255,.22);border-radius:.4rem;background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:.3rem}
+.card b{font-weight:normal;color:#dbeeff;font-size:1.02rem}.card .n{opacity:.7;font-size:.85rem;flex:1}.card .row{display:flex;justify-content:space-between;align-items:center}
+.price{color:#9fd0ff}.dim{opacity:.7;font-size:.86rem;line-height:1.5}
+</style></head><body>
+<div id="hint" class="box"></div>
+<div id="shop" class="box"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'sb_rol';
+const post = (n, d) => fetch(`https://${RES}/${n}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d || {}) }).catch(() => null);
+function close() { $('shop').style.display = 'none'; post('close'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+function shop(v) {
+  const e = v.earn;
+  const sec = (title, kind) => `<h2>${title}</h2><div class="grid">` + v.goods.filter(g => g.kind === kind).map(g => `<div class="card"><b>${esc(g.label)}</b><div class="n">${esc(g.note)}</div>
+    <div class="row"><span class="price">${g.price} Rol</span><button data-buy="${esc(g.id)}" ${v.rol >= g.price ? '' : 'disabled'}>Buy</button></div></div>`).join('') + '</div>';
+  $('shop').innerHTML = `<div class="head"><div><h1>Curiosity Dealer</h1><div class="sub">Rare things you will not find in any store, for Rol only.</div></div>
+    <div class="bal">${v.rol} Rol<small>earned today: ${v.earned} of ${v.cap}</small></div></div>`
+    + sec('Rare horses', 'horse') + `<div class="dim" style="margin-top:.4rem">Horses go to your stable: pick them up at any stable.</div>`
+    + sec('Homestead curiosities', 'kit') + `<div class="dim" style="margin-top:.4rem">You get a kit. Build it on your claim from the <b style="font-weight:normal">Curiosities</b> page of the building book.</div>`
+    + `<h2>How to earn Rol</h2><div class="dim">
+      A perfect pelt of a bear, cougar, panther, wolf, alligator, moose, bison or elk: ${e.rarePelt}. Any legendary animal: ${e.legendary}.<br>
+      Breaking and selling a wild horse: ${e.wildHorse}. A Notorious bounty brought in alive: ${e.notorious}. Treasure chests, now and then: ${e.treasure}.<br>
+      Reaching level 5 in a skill: ${e.skill5}; level 10: ${e.skill10}. Finishing a chapter of The Long Haul: ${e.freightChapter}.<br>
+      Everyday earnings stop at ${v.cap} Rol a day; legendary animals, skill levels and Long Haul chapters always pay. Rol cannot be given or dropped.</div>
+    <div style="text-align:right;margin-top:.8rem"><button class="ghost" data-close>Close</button></div>`;
+  $('shop').style.display = 'block';
+}
+$('shop').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if ('close' in b.dataset) close();
+  else if (b.dataset.buy) { b.disabled = true; post('buy', { id: b.dataset.buy }); }
+});
+window.addEventListener('message', ev => {
+  const d = ev.data;
+  if (d.action === 'hint') { const h = $('hint'); if (!d.text) { h.style.display = 'none'; return; } h.innerHTML = `<kbd>G</kbd>${esc(d.text)}`; h.style.display = 'block'; }
+  else if (d.action === 'shop') shop(d.v);
+});
+</script></body></html>

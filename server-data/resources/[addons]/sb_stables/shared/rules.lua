@@ -6,7 +6,7 @@ for _, h in ipairs(Catalog.horses) do
     local model, breed, coat = h[1], h[2], h[3]
     local b, rare = Config.Breeds[breed], Config.RareCoats[model:lower()] == true
     local e = { model = model, breed = breed, breedName = b[1], coat = coat, kind = b[3], note = b[4], rare = rare, price = floor(b[2] * (rare and Config.RareCoat or 1) + .5), at = {} }
-    for _, k in ipairs(b[5]) do e.at[k] = true end
+    if not (Config.RolOnly and Config.RolOnly[model:lower()]) then for _, k in ipairs(b[5]) do e.at[k] = true end end   -- Rol-only coats: no stable sells them
     Rules.horse[model:lower()] = e
 end
 for _, w in ipairs(Config.Wagons) do

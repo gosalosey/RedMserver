@@ -98,6 +98,7 @@ RegisterNetEvent('sb_treasure:dug', function()
             elseif Inv:canCarryItem(src, l[1], n) then Inv:addItem(src, l[1], n) got[#got + 1] = n .. ' ' .. l[1] end
         end
     end
+    if GetResourceState('sb_rol') == 'started' and math.random() < 0.20 then pcall(function() exports.sb_rol:Give(src, 1, 'a treasure chest') end) end
     tell(src, 'You dug up a chest: ' .. table.concat(got, ', ') .. '.')
     TriggerClientEvent('sb_treasure:found', src)
 end)

@@ -105,6 +105,7 @@ RegisterNetEvent('sb_freight:claim', function()
             end
         end
         if r.money then c.addCurrency(0, r.money) end
+        if story then if GetResourceState('sb_rol') == 'started' then pcall(function() exports.sb_rol:Give(src, 2, 'finishing a chapter of The Long Haul', true) end) end end
         for _, i in ipairs(r.items or {}) do Inv:addItem(src, i[1], i[2]) end
         print(('[sb_freight] character %s finished "%s" (%d deliveries)'):format(id, page(b).title, b.total))
         tell(src, 'You got ' .. table.concat(prize(r), ', ') .. '.' .. ((r.wagon or r.horse) and ' Pick it at any stable to use it.' or ''))

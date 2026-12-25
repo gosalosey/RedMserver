@@ -141,7 +141,7 @@ Config.Categories = {
     { key = 'door', label = 'Doors & Windows' }, { key = 'defense', label = 'Fences & Walls' },
     { key = 'stash', label = 'Storage' }, { key = 'bedroom', label = 'Bedroom' }, { key = 'living', label = 'Living Room' },
     { key = 'kitchen', label = 'Kitchen' }, { key = 'washroom', label = 'Washroom' }, { key = 'lights', label = 'Lighting' }, { key = 'walls', label = 'Wall Hangings' },
-    { key = 'decor', label = 'Decor' },
+    { key = 'decor', label = 'Decor' }, { key = 'curios', label = 'Curiosities (Rol)' },
 }
 
 ---------------------------------------------------------------------------
@@ -275,6 +275,16 @@ P.feedsacks = { label = 'Feed Bags', model = 'p_feedbags01x', altModels = { 'p_f
 P.scarecrow = { label = 'Scarecrow', model = 'p_scarecrow01x', altModels = { 'p_scarecrow03x' }, category = 'ranch', cost = { wood = 2, cloth = 2 }, health = 200, material = 'wood', order = 22 }
 P.outhouse = { label = 'Outhouse', model = 'p_outhouse01x', altModels = { 'p_outhouse02x' }, category = 'ranch', cost = { wood = 15, nails = 5 }, health = 200, material = 'wood', order = 23 }
 P.well = { label = 'Well (drink, wash, fill water jugs)', model = 'p_well03x', altModels = { 'p_well02x' }, category = 'ranch', cost = { rock = 20, wood = 8, iron = 2 }, health = 600, material = 'stone', order = 25 }
+-- curiosities: each costs a kit bought for Rol from a curiosity dealer (sb_rol)
+P.rol_gorilla = { label = 'Stuffed Gorilla', model = 'p_dis_stuffedgorilla_01', category = 'curios', cost = { rol_kit_gorilla = 1 }, health = 300, material = 'wood', order = 1 }
+P.rol_stonehead = { label = 'Ancient Stone Head', model = 'p_ancientmayanhead01x', category = 'curios', cost = { rol_kit_stonehead = 1 }, health = 600, material = 'stone', order = 2 }
+P.rol_statue = { label = 'Marble Statue', model = 'p_cs_statue01x', category = 'curios', cost = { rol_kit_statue = 1 }, health = 600, material = 'stone', order = 3 }
+P.rol_eaglechair = { label = 'Eagle Throne', model = 'p_chaireagle01x', category = 'curios', cost = { rol_kit_eaglechair = 1 }, health = 300, material = 'wood', use = 'seat', order = 4 }
+P.rol_cherub = { label = 'Cherub Statue', model = 'p_cherubstatuenbx01x', category = 'curios', cost = { rol_kit_cherub = 1 }, health = 600, material = 'stone', order = 5 }
+P.rol_chandelier = { label = 'Crystal Chandelier', model = 'p_chandelier13x', category = 'curios', cost = { rol_kit_chandelier = 1 }, health = 200, material = 'wood', hang = 'ceiling', light = { up = 0.0, range = 14.0, power = 22.0, color = { 255, 196, 120 } }, order = 6 }
+P.rol_bearrug = { label = 'Black Bear Rug', model = 'p_cs_blackbearskin_medlarge', category = 'curios', cost = { rol_kit_bearrug = 1 }, health = 200, material = 'wood', order = 7 }
+P.rol_clock = { label = 'Grand Station Clock', model = 'p_fancystationclock01x', category = 'curios', cost = { rol_kit_clock = 1 }, health = 300, material = 'wood', order = 8 }
+P.rol_gatorskull = { label = 'Alligator Skull', model = 'p_alligatorskull01x', category = 'curios', cost = { rol_kit_gatorskull = 1 }, health = 200, material = 'wood', order = 9 }
 
 -- stone chimney: stands against the outside of a wall; stack middles to clear the roof, then the top
 P.chimney = { label = 'Chimney (base)', model = 'sbst_chimney', category = 'structure', cost = { rock = 12 }, health = 1500, material = 'stone', order = 30 }

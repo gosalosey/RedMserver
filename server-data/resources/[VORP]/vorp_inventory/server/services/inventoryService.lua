@@ -1251,6 +1251,8 @@ local InventoryService <const> = {
 		end,
 
 		SHARE_ROLL = function(source, callback, data)
+			-- Copper Creek: Rol is earned, never handed over (sb_rol)
+			do CORE.NotifyRightTip(source, "Rol cannot be dropped or given away.", 4000) return callback(false) end
 			if SV_UTILS.PROCESS.USER_IN_PROCESSING(source) then
 				return callback(false)
 			end

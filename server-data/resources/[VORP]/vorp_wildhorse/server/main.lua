@@ -102,6 +102,7 @@ RegisterServerEvent("vorp_sellhorse:giveReward", function(data)
     if model.rolPoints ~= 0 then
         character.addCurrency(2, model.rolPoints) -- add rolPoints
     end
+    if GetResourceState('sb_rol') == 'started' then pcall(function() exports.sb_rol:Give(_source, 1, 'breaking a wild horse') end) end
 
     -- add xp to skill
     character.setSkills(Config.SkillName, model.xp)

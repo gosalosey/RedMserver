@@ -42,6 +42,11 @@ function Add(src, skill, amount)
     local after = LevelOf(t[skill])
     if after > before then
         TriggerClientEvent('sb_skills:levelUp', src, Config.Skills[skill].label, after, Config.Skills[skill].perk)
+        if (before < 5 and after >= 5) or (before < 10 and after >= 10) then
+            local lv, label = after >= 10 and 10 or 5, Config.Skills[skill].label
+            if GetResourceState('sb_rol') == 'started' then pcall(function() local E = exports.sb_rol
+                E:Give(src, lv == 10 and 5 or 2, ('reaching level %d in %s'):format(lv, label), true) end) end
+        end
     end
 end
 function Level(src, skill)
