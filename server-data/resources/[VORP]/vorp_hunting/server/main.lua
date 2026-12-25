@@ -210,7 +210,39 @@ local function giveReward(_source, context, data, skipfinal)
 	TriggerClientEvent("vorp_hunting:unlock", _source)
 end
 
-RegisterServerEvent("vorp_hunting:giveReward", function(...) giveReward(source, ...) end)
+-- security: the client only says what it is selling. The server checks the player stands at a butcher (pelt / carcass),
+-- the animal and pelt quality are real, and the event is not spammed. Skinning in the field is left as it was.
+local lastReward = {}
+local function atButcher(src)
+	local ped = GetPlayerPed(src)
+	if not ped or ped == 0 then return false end
+	local p = GetEntityCoords(ped)
+	for _, b in ipairs(Config.Butchers) do
+		if #(p - b.coords) <= (b.radius or 3.0) + 7.0 then return true end
+	end
+	return false
+end
+RegisterServerEvent("vorp_hunting:giveReward", function(context, data, ...)
+	local src = source
+	if type(data) ~= "table" or (context ~= "pelt" and context ~= "carcass" and context ~= "skinned") then return end
+	local now = GetGameTimer()
+	if lastReward[src] and now - lastReward[src] < 1500 then TriggerClientEvent("vorp_hunting:unlock", src) return end
+	lastReward[src] = now
+	if context ~= "skinned" then
+		if not atButcher(src) then TriggerClientEvent("vorp_hunting:unlock", src) return end
+		local a = Config.Animals[data.model]
+		if not a then TriggerClientEvent("vorp_hunting:unlock", src) return end
+		if context == "pelt" and data.quality ~= a.poor and data.quality ~= a.good and data.quality ~= a.perfect then TriggerClientEvent("vorp_hunting:unlock", src) return end
+		if context == "carcass" and data.netid then
+			local ent = NetworkGetEntityFromNetworkId(data.netid)
+			if ent and ent ~= 0 and DoesEntityExist(ent) then
+				if #(GetEntityCoords(ent) - GetEntityCoords(GetPlayerPed(src))) > 15.0 then TriggerClientEvent("vorp_hunting:unlock", src) return end
+			end
+		end
+	end
+	giveReward(src, context, data)
+end)
+AddEventHandler("playerDropped", function() lastReward[source] = nil end)
 
 -- the hunting wagon (sb_wagonwork): what a carcass or pelt is called, and selling it later with the same pay as by hand
 local function known(context, model, quality)

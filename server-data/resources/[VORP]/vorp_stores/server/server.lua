@@ -169,6 +169,7 @@ local function buyItems(_source, Character, value, ItemName, storeId)
         end
 
         Character.removeCurrency(0, total)
+        if GetResourceState('sb_business') == 'started' then pcall(function() exports.sb_business:NpcSale('store', storeId, total) end) end -- owner's cut, paid by the town, not the customer
         Character.money = Character.money - total
         Core.NotifyRightTip(_source, T.youbought .. value.quantity .. " " .. value.label .. T.frcash .. total2 .. T.ofcash, 3000)
         DiscordLog(fname .. " " .. lname .. T.hasbought .. " " .. value.quantity .. value.label .. T.frcash .. total2 .. T.ofcash)

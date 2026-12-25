@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.45vh,24px)}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f1e4cb;overflow:hidden;user-select:none}
+.box{background:linear-gradient(180deg,rgba(40,27,17,.96),rgba(22,15,9,.96));border:1px solid rgba(215,165,83,.5);border-radius:.5rem;box-shadow:0 .4rem 1.6rem rgba(0,0,0,.55)}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4rem;border-radius:.25rem;background:#d7a553;color:#24170d;font:700 .9rem 'Segoe UI',sans-serif;text-align:center}
+#hint{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);padding:.5rem 1.1rem;display:none;font-size:1.05rem;white-space:nowrap}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(58rem,94vw);max-height:88vh;overflow-y:auto;padding:1.1rem 1.4rem;display:none}
+h1{margin:0;font-weight:normal;color:#f3d79e;font-size:1.65rem}h2{margin:.9rem 0 .4rem;font-weight:normal;color:#e9c98d;font-size:1.15rem;border-bottom:1px solid rgba(215,165,83,.25);padding-bottom:.2rem}
+.sub{opacity:.75;font-style:italic;font-size:.92rem;margin-top:.15rem}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+button{font:inherit;font-size:.88rem;color:#24170d;background:#d7a553;border:0;border-radius:.3rem;padding:.3rem .8rem;cursor:pointer}
+button:hover{background:#ecc177}button:disabled{opacity:.4;cursor:default}
+button.ghost{background:rgba(255,255,255,.07);color:#f1e4cb;border:1px solid rgba(215,165,83,.35)}button.ghost:hover{background:rgba(255,255,255,.14)}
+button.bad{background:#8e3b2a;color:#f6e3d3}button.bad:hover{background:#a84a36}
+input,select{font:inherit;font-size:.88rem;background:rgba(0,0,0,.35);color:#f1e4cb;border:1px solid rgba(215,165,83,.35);border-radius:.3rem;padding:.25rem .45rem}
+input{width:6.5rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.32rem .45rem;text-align:left;border-bottom:1px solid rgba(215,165,83,.12)}th{font-weight:normal;color:#cdb68a;font-size:.8rem;letter-spacing:.05em}
+tr.mine td{background:rgba(215,165,83,.1)}
+.tabs{display:flex;gap:.3rem;margin:.8rem 0 .2rem;flex-wrap:wrap}.tabs button{background:rgba(255,255,255,.06);color:#f1e4cb;border:1px solid rgba(215,165,83,.25)}.tabs button.on{background:#d7a553;color:#24170d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin-top:.6rem}
+.card{padding:.65rem .8rem;border:1px solid rgba(215,165,83,.22);border-radius:.4rem;background:rgba(0,0,0,.22)}.card .k{font-size:.78rem;opacity:.7}.card .v{font-size:1.35rem;color:#f3d79e;margin-top:.15rem}.card .v.bad{color:#e88b6c}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.45rem 0}.dim{opacity:.7;font-size:.85rem}.good{color:#a9e07f}.warn{color:#f0b37a}
+.pos{color:#a9e07f}.neg{color:#e8a07c}
+#offer{width:min(30rem,90vw);text-align:center}
+</style></head><body>
+<div id="hint" class="box"></div>
+<div id="deed" class="panel box"></div>
+<div id="book" class="panel box"></div>
+<div id="offer" class="panel box"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $$ = n => '$' + Number(n || 0).toFixed(2);
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'sb_business';
+const post = (name, data) => fetch(`https://${RES}/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(r => r.json()).catch(() => null);
+let B = null, tab = 'overview', rows = [], people = [];
+const ROLE = r => r === 'owner' ? 'Owner' : ((B && B.roles.find(x => x.key === r)) || { label: r }).label;
+function closeAll() { ['deed', 'book', 'offer'].forEach(i => $(i).style.display = 'none'); B = null; post('close'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+// ---------------- deed office
+function deed(v) {
+  let h = `<div class="head"><div><h1>${esc(v.office)}</h1><div class="sub">Business deeds for sale. One business to a person.</div></div><button class="ghost" data-close>✕</button></div>`;
+  if (v.mine) h += `<div class="row" style="margin-top:.8rem"><span>You own <b style="font-weight:normal;color:#f3d79e">${esc(v.mineLabel)}</b>.</span>
+     <button class="bad" data-sell>Sell it back to the town for ${$$(v.sellBack)}${v.balance > 0 ? ' + ' + $$(v.balance) + ' in its account' : ''}</button></div>`;
+  h += `<div class="dim" style="margin:.6rem 0">You carry ${$$(v.cash)}. An owned business keeps its NPC serving as always, earns ${v.cut}% of what customers spend there, and pays its upkeep each week from its own account. The town buys a deed back for ${v.back}% of its price.</div>`;
+  h += `<table><tr><th>BUSINESS</th><th>TOWN</th><th>KIND</th><th>DEED</th><th>UPKEEP / WEEK</th><th>OWNER</th><th></th></tr>`;
+  for (const b of v.list) {
+    h += `<tr class="${b.mine ? 'mine' : ''}"><td>${esc(b.label)}</td><td>${esc(b.town)}</td><td>${esc(b.kind)}</td><td>${$$(b.price)}</td><td>${$$(b.upkeep)}</td>
+      <td>${b.owner ? esc(b.owner) : '<span class="good">For sale</span>'}</td>
+      <td>${b.owner ? '' : `<button data-buy="${esc(b.id)}" ${v.mine || v.cash < b.price ? 'disabled' : ''}>Buy</button>`}</td></tr>`;
+  }
+  $('deed').innerHTML = h + '</table>';
+  $('deed').style.display = 'block'; $('book').style.display = 'none';
+}
+$('deed').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('close' in b.dataset) closeAll();
+  else if (b.dataset.buy) { b.disabled = true; post('deedBuy', { id: b.dataset.buy }); }
+  else if ('sell' in b.dataset) { if (b.dataset.sure) post('deedSell'); else { b.dataset.sure = 1; b.textContent = 'Click again to sell it'; } }
+});
+
+// ---------------- business book
+function card(k, v, cls) { return `<div class="card"><div class="k">${k}</div><div class="v ${cls || ''}">${v}</div></div>`; }
+function book() {
+  const v = B, p = v.perms, owner = v.role === 'owner';
+  let h = `<div class="head"><div><h1>${esc(v.label)}</h1><div class="sub">${esc(v.kind)}, ${esc(v.town)} · owned by ${esc(v.owner)} · you are ${esc(ROLE(v.role))}</div></div><button class="ghost" data-close>✕</button></div>`;
+  const tabs = [['overview', 'Overview'], ['money', 'Money'], ['staff', 'Staff'], ['history', 'History'], ['deed', 'Deed']].filter(t => t[0] !== 'history' || p.history).filter(t => t[0] !== 'deed' || owner);
+  h += '<div class="tabs">' + tabs.map(t => `<button class="${tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('') + '</div>';
+  if (tab === 'overview') {
+    h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + card('Upkeep a week', $$(v.upkeep)) + card('Staff on duty', v.dutyCount) + '</div>';
+    if (v.owed > 0) h += `<div class="warn" style="margin-top:.6rem">Upkeep is overdue. Put money in the account: after ${v.repossess} days of unpaid upkeep the town takes the business back.</div>`;
+    h += `<h2>Your shift</h2><div class="row"><button data-act="duty">${v.onDuty ? 'Clock out' : 'Clock in'}</button><span class="dim">${v.onDuty ? 'You are on duty. Walk away or log off and you clock out.' : 'Clock in while you work here. Staff are paid their wage from the account while on duty.'}</span></div>`;
+    h += `<h2>Your counter</h2><div class="row"><span>${v.counter ? '<span class="good">Opens whenever someone is on duty</span>' : '<span class="warn">Kept closed</span>'}</span>${p.counter ? `<button class="ghost" data-act="counter">${v.counter ? 'Keep it closed' : 'Open it when on duty'}</button>` : ''}</div>
+      <div class="dim">The town's NPC here always keeps serving customers, whatever you do. Your own counter (your shelf and wanted list) comes in the next update.</div>`;
+    h += `<h2>Income</h2><div class="dim">The account gets ${v.cut}% of what customers spend at the NPC here, at no cost to them.</div>`;
+  } else if (tab === 'money') {
+    h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + '</div>';
+    if (p.deposit) h += `<h2>Deposit</h2><div class="row">$ <input id="dep" type="number" min="0" step="0.01"><button data-money="deposit">Put in</button><span class="dim">from the cash you carry${v.owed > 0 ? ', overdue upkeep is paid first' : ''}</span></div>`;
+    if (p.withdraw) h += `<h2>Withdraw</h2><div class="row">$ <input id="wd" type="number" min="0" step="0.01"><button data-money="withdraw">Take out</button></div>`;
+    if (!p.deposit && !p.withdraw) h += '<div class="dim" style="margin-top:.6rem">Your position cannot move money.</div>';
+  } else if (tab === 'staff') {
+    h += `<h2>Staff (${v.staff.length} of ${v.maxStaff})</h2>`;
+    if (!v.staff.length) h += '<div class="dim">Nobody works here yet.</div>';
+    else {
+      h += '<table><tr><th>NAME</th><th>POSITION</th><th>WAGE / HOUR</th><th>STATUS</th><th></th></tr>';
+      for (const s of v.staff) {
+        const edit = p.staff && (owner || s.role !== 'manager');
+        h += `<tr><td>${esc(s.name)}</td><td>${edit ? `<select data-role="${s.cid}">${v.roles.filter(r => owner || r.key !== 'manager').map(r => `<option value="${r.key}" ${r.key === s.role ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}</select>` : esc(ROLE(s.role))}</td>
+          <td>${edit ? `$ <input data-wage="${s.cid}" type="number" min="0" max="${v.maxWage}" step="0.05" value="${s.wage}" style="width:4.5rem">` : $$(s.wage)}</td>
+          <td>${s.duty ? '<span class="good">On duty</span>' : s.online ? 'In town' : '<span class="dim">Away</span>'}</td>
+          <td>${edit ? `<button class="bad" data-fire="${s.cid}">Let go</button>` : ''}</td></tr>`;
+      }
+      h += '</table>';
+    }
+    if (p.staff) {
+      h += `<h2>Hire someone</h2><div class="dim">They must stand right next to you, and they get to say yes or no. Wages run up to ${$$(v.maxWage)} an hour on duty, paid from the account.</div>
+        <div class="row"><select id="hp">${people.length ? people.map(x => `<option value="${x.id}">${esc(x.name)} (${x.id})</option>`).join('') : '<option value="">Nobody close by</option>'}</select>
+        <select id="hr">${v.roles.filter(r => owner || r.key !== 'manager').map(r => `<option value="${r.key}">${esc(r.label)}</option>`).join('')}</select>
+        $ <input id="hw" type="number" min="0" max="${v.maxWage}" step="0.05" value="1.00" style="width:4.5rem"> / hour
+        <button data-hire ${people.length ? '' : 'disabled'}>Offer the job</button><button class="ghost" data-look>Look around</button></div>`;
+    }
+    h += `<div class="dim" style="margin-top:.7rem">Manager: money, staff, counter, stock and prices. Clerk: deposits, counter, stock and the history. Hand: deposits and stock.</div>`;
+  } else if (tab === 'history') {
+    h += '<table><tr><th>WHEN</th><th>WHAT</th><th>AMOUNT</th><th>NOTE</th><th>BY</th></tr>' + (rows.length ? rows.map(r => `<tr><td>${new Date(r.at * 1000).toLocaleString()}</td><td>${esc(r.kind)}</td>
+      <td class="${r.amount > 0 ? 'pos' : r.amount < 0 ? 'neg' : ''}">${r.amount ? (r.amount > 0 ? '+' : '') + $$(r.amount).replace('$-', '-$') : ''}</td><td>${esc(r.note)}</td><td>${esc(r.who)}</td></tr>`).join('') : '<tr><td colspan="5" class="dim">Nothing yet.</td></tr>') + '</table>';
+  } else if (tab === 'deed') {
+    h += `<h2>Sell to another player</h2><div class="dim">The buyer must stand next to you and say yes, and must not own a business already. The land office keeps ${v.transferFee}% of the price. Staff and the account go with the business.</div>
+      <div class="row"><select id="sp">${people.length ? people.map(x => `<option value="${x.id}">${esc(x.name)} (${x.id})</option>`).join('') : '<option value="">Nobody close by</option>'}</select>
+      $ <input id="sv" type="number" min="0" step="1" value="${v.price}"><button data-sellto ${people.length ? '' : 'disabled'}>Offer it</button><button class="ghost" data-look>Look around</button></div>
+      <h2>Sell back to the town</h2><div class="dim">At the deed clerk in any bank.</div>`;
+  }
+  $('book').innerHTML = h;
+  $('book').style.display = 'block'; $('deed').style.display = 'none';
+}
+const act = (action, a1, a2, a3) => post('act', { id: B.id, action, a1, a2, a3 });
+async function look() { people = (await post('nearby')) || []; book(); }
+$('book').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('close' in d) closeAll();
+  else if (d.tab) { tab = d.tab; if (tab === 'history') post('history', { id: B.id }); if (tab === 'staff' || tab === 'deed') look(); else book(); }
+  else if (d.act) act(d.act);
+  else if (d.money) { const v = parseFloat($(d.money === 'deposit' ? 'dep' : 'wd').value); if (v > 0) act(d.money, v); }
+  else if (d.fire) { if (d.sure) act('fire', +d.fire); else { d.sure = 1; b.textContent = 'Sure?'; } }
+  else if ('hire' in d) { const t = $('hp').value; if (t) act('hire', +t, $('hr').value, parseFloat($('hw').value) || 0); }
+  else if ('sellto' in d) { const t = $('sp').value; if (t) act('sell', +t, parseFloat($('sv').value) || 0); }
+  else if ('look' in d) look();
+});
+$('book').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.role) act('role', +t.dataset.role, t.value);
+  else if (t.dataset.wage) act('wage', +t.dataset.wage, parseFloat(t.value) || 0);
+});
+
+// ---------------- offers
+function offer(o) {
+  const text = o.kind === 'hire'
+    ? `<b style="font-weight:normal;color:#f3d79e">${esc(o.from)}</b> offers you a job at <b style="font-weight:normal;color:#f3d79e">${esc(o.label)}</b>: ${esc(o.role)}, ${$$(o.wage)} an hour while on duty.`
+    : `<b style="font-weight:normal;color:#f3d79e">${esc(o.from)}</b> offers to sell you <b style="font-weight:normal;color:#f3d79e">${esc(o.label)}</b> for ${$$(o.price)} in cash.`;
+  $('offer').innerHTML = `<h1>${o.kind === 'hire' ? 'A job offer' : 'A business for sale'}</h1><p style="line-height:1.5">${text}</p><div class="row" style="justify-content:center"><button data-yes>Accept</button><button class="ghost" data-no>Decline</button></div><div class="dim">The offer lapses in a minute.</div>`;
+  $('offer').style.display = 'block';
+}
+$('offer').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('offer').style.display = 'none'; post('answer', { yes: 'yes' in b.dataset });
+});
+
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (d.action === 'hint') { const h = $('hint'); if (!d.text) { h.style.display = 'none'; return; } h.innerHTML = (d.key ? `<kbd>${esc(d.key)}</kbd>` : '') + esc(d.text); h.style.display = 'block'; }
+  else if (d.action === 'deed') deed(d.v);
+  else if (d.action === 'book') { const fresh = !B || B.id !== d.v.id; B = d.v; if (fresh) { tab = 'overview'; people = []; } if (tab === 'history') post('history', { id: B.id }); book(); }
+  else if (d.action === 'history') { if (B && B.id === d.id) { rows = d.rows || []; book(); } }
+  else if (d.action === 'offer') offer(d.o);
+  else if (d.action === 'close') { ['deed', 'book', 'offer'].forEach(i => $(i).style.display = 'none'); B = null; }
+});
+</script></body></html>
