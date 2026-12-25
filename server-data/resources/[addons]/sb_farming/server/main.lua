@@ -104,7 +104,7 @@ RegisterNetEvent('sb_farming:placed', function(key, x, y, z, h, zs)
     local mine = 0
     for _, p in pairs(plots) do
         if p.owner == cid then mine = mine + 1 end
-        local gap = (p.size + kind.size) / 2 * 1.42
+        local gap = (p.size + kind.size) / 2 * 1.42 + 2.2      -- room for both fences
         if math.sqrt((p.x - x) ^ 2 + (p.y - y) ^ 2) < gap and math.abs(p.z - z) < 2 then return tell(src, 'There is already a garden plot there.') end
     end
     if mine >= Config.MaxPlots then return tell(src, ('You have %d garden plots already (the most allowed).'):format(mine)) end

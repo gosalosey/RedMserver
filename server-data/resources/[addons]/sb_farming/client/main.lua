@@ -95,7 +95,7 @@ local function draw(p)
     if e.groundModel ~= soil then                      -- worked ground filling the fence, one 1 m tile at a time
         for _, g in pairs(e.ground) do del(g) end
         e.ground = {}
-        local m = p.size + 1
+        local m = p.size + 2                             -- reaches right out to the fence
         for a = 0, m - 1 do
             for b = 0, m - 1 do
                 local lx, ly = a - (m - 1) / 2, b - (m - 1) / 2
