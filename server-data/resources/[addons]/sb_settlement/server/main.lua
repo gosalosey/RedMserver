@@ -855,7 +855,7 @@ end
 ---------------------------------------------------------------------------
 -- beds, seats, the bath, the piano (one person to a spot); sinks
 ---------------------------------------------------------------------------
-local PLACES = { bed = true, seat = true, bath = true, piano = true }
+local PLACES = { bed = true, seat = true, bath = true, piano = true, commode = true }
 local function rest(src, id, spot)
     if not spot then resting[src] = nil; return end
     local p = pieces[id]

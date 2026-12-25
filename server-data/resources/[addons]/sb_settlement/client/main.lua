@@ -1067,6 +1067,21 @@ local function climb(to, heading)
 end
 
 -- where people sit or lie on a piece
+-- the commode: a little menu, pee or poop (just for show, no need behind it)
+local commodeChoice
+function commodeMenu(id, i)
+    if GetResourceState('vorp_menu') ~= 'started' then commodeChoice = 'poop' return TriggerServerEvent('sb_settlement:rest', id, i) end
+    local Menu = exports.vorp_menu:GetMenuData()
+    Menu.CloseAll()
+    Menu.Open('default', GetCurrentResourceName(), 'commode', {
+        title = 'Commode', subtext = 'Nature calls', align = 'top-right', itemHeight = '4vh',
+        elements = { { label = 'Pee', value = 'pee', desc = 'Stand and do your business' }, { label = 'Poop', value = 'poop', desc = 'Sit down a while' } },
+    }, function(data, menu)
+        menu.close()
+        commodeChoice = data.current.value
+        TriggerServerEvent('sb_settlement:rest', id, i)
+    end, function(_, menu) menu.close() end)
+end
 local function spotsOf(c) return Config.Use.spots[c.foundName or c.model] or { { 0, 0, .5, 180 } } end
 
 -- the nearest thing to use: { title, text, run }
@@ -1089,13 +1104,15 @@ local function findUse()
             elseif (c.category == 'stash' or c.stash) and not mounted then
                 offer(far, 2.2, c.label, 'Open', function() TriggerServerEvent('sb_settlement:chest', id) end)
             elseif c.use and not mounted then
-                local text = ({ bed = 'Lie down', seat = 'Sit down', bath = 'Take a bath', piano = 'Play', wash = 'Wash up and drink' })[c.use]
+                local text = ({ bed = 'Lie down', seat = 'Sit down', bath = 'Take a bath', piano = 'Play', wash = 'Wash up and drink', commode = 'Use it' })[c.use]
                 local function from(at) return #(me - vector3(at.x, at.y, p.coords.z + 1.0)) end
                 if c.use == 'wash' then offer(from(p.coords), 1.7, c.label, text, function() TriggerServerEvent('sb_settlement:wash', id) end)
                 else
                     local spots = spotsOf(c)
                     for i, s in ipairs(spots) do                    -- the spot nearest to where you stand
-                        offer(from(Rules.toWorld(p.coords, p.heading, s[1], s[2], 0)), 1.7, c.label, text, function() TriggerServerEvent('sb_settlement:rest', id, i) end)
+                        offer(from(Rules.toWorld(p.coords, p.heading, s[1], s[2], 0)), 1.7, c.label, text, function()
+                            if c.use == 'commode' then commodeMenu(id, i) else TriggerServerEvent('sb_settlement:rest', id, i) end
+                        end)
                     end
                 end
             end
@@ -1353,6 +1370,7 @@ local function bathSteps(ped, id)                         -- runs while you sit 
 end
 
 local stoodAt
+local inBed = false
 local function getUp(ped)
     ClearPedTasksImmediately(ped)
     FreezeEntityPosition(ped, false)
@@ -1380,10 +1398,26 @@ RegisterNetEvent('sb_settlement:rest', function(id, spot)
             clip(ped, 'base', true)
             Wait(300)
             DoScreenFadeIn(500)
+        elseif c.use == 'commode' and commodeChoice == 'pee' and IsPedMale(ped) then
+            -- stand a step in front of it, facing it
+            local front = Rules.toWorld(p.coords, p.heading, 0.0, -0.75, 0.0)
+            local face = p.heading % 360.0
+            SetEntityCoordsNoOffset(ped, front.x, front.y, stoodAt.z, false, false, false)
+            SetEntityHeading(ped, face)
+            TaskStartScenarioInPlaceHash(ped, joaat('WORLD_HUMAN_PEE_MALE_A'), -1, true, 0, face, false)
+        elseif c.use == 'bed' then
+            DoScreenFadeOut(500)
+            Wait(550)
+            ExecuteCommand('undress')                         -- vorp_character: down to the underclothes, like the bath
+            inBed = true
+            TaskStartScenarioAtPosition(ped, joaat('PROP_HUMAN_SLEEP_BED_PILLOW'), at.x, at.y, at.z, h, -1, false, true)
+            Wait(800)
+            DoScreenFadeIn(500)
         else
-            local scenario = c.use == 'seat' and 'PROP_HUMAN_SEAT_CHAIR' or c.use == 'piano' and (IsPedMale(ped) and 'PROP_HUMAN_PIANO' or 'PROP_HUMAN_ABIGAIL_PIANO') or 'PROP_HUMAN_SLEEP_BED_PILLOW'
+            local scenario = (c.use == 'seat' or c.use == 'commode') and 'PROP_HUMAN_SEAT_CHAIR' or c.use == 'piano' and (IsPedMale(ped) and 'PROP_HUMAN_PIANO' or 'PROP_HUMAN_ABIGAIL_PIANO') or 'PROP_HUMAN_SLEEP_BED_PILLOW'
             TaskStartScenarioAtPosition(ped, joaat(scenario), at.x, at.y, at.z, h, -1, false, true)
         end
+        commodeChoice = nil
         tip(c.use == 'bed' and 'Resting: you slowly heal. Move to get up.' or c.use == 'bath' and 'Taking a bath: give it a scrub. Move to get out.' or 'Move to get up.')
         Wait(1500)
         if c.use == 'bath' then bathSteps(ped, id)
@@ -1397,6 +1431,14 @@ RegisterNetEvent('sb_settlement:rest', function(id, spot)
             ExecuteCommand('dress')
             bathing = false
             SetPedWetnessHeight(ped, 1.2)                     -- still damp
+            Wait(300)
+            DoScreenFadeIn(500)
+        elseif inBed then
+            DoScreenFadeOut(500)
+            Wait(550)
+            getUp(ped)
+            ExecuteCommand('dress')
+            inBed = false
             Wait(300)
             DoScreenFadeIn(500)
         else getUp(ped) end
@@ -1436,7 +1478,7 @@ AddEventHandler('onResourceStop', function(res)
     UiPromptDelete(prompt)
     SetNuiFocus(false, false)
     if restingOn then getUp(PlayerPedId()) end
-    if bathing then ExecuteCommand('dress') DoScreenFadeIn(0) end
+    if bathing or inBed then ExecuteCommand('dress') DoScreenFadeIn(0) end
 end)
 
 -- /gohome: the hold-still countdown and the trip itself (the server decides and charges)

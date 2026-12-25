@@ -330,7 +330,7 @@ end
 P.washstand = { label = 'Washstand', model = 'sbst_washstand', category = 'washroom', cost = { wood = 5, iron = 2 }, health = 200, material = 'wood', use = 'wash', order = 1 }
 P.bathtub = { label = 'Bathtub', model = 'p_bath03x', category = 'washroom', cost = { iron = 10, wood = 4 }, health = 200, material = 'wood', use = 'bath', water = 'sbst_bathwater', order = 2 }
 P.waterpump = { label = 'Water Pump', model = 'p_waterpump01x', altModels = { 'p_wellpumpnbx01x' }, category = 'washroom', cost = { iron = 8 }, health = 200, material = 'wood', use = 'wash', order = 3 }
-P.commode = { label = 'Commode', model = 'p_toiletchair01x', category = 'washroom', cost = { wood = 5, nails = 2 }, health = 200, material = 'wood', use = 'seat', order = 5 }
+P.commode = { label = 'Commode', model = 'p_toiletchair01x', category = 'washroom', cost = { wood = 5, nails = 2 }, health = 200, material = 'wood', use = 'commode', order = 5 }
 P.candle = { label = 'Candlestick', model = 'p_candlestick01x', altModels = { 'p_candlestick02x' }, category = 'lights', cost = { iron = 1, cloth = 1 }, health = 200, material = 'wood', light = { up = .35, range = 5.0, power = 7.0, color = { 255, 178, 92 } }, order = 21 }
 P.lamp = { label = 'Table Lamp', model = 'p_lampcandle02x', altModels = { 'p_candlelamp01x' }, category = 'lights', cost = { iron = 2 }, health = 200, material = 'wood', light = { up = .4, range = 8.0, power = 11.0, color = { 255, 178, 92 } }, order = 22 }
 P.mirror = { label = 'Mirror', model = 'sbst_mirror', category = 'walls', cost = { wood = 2, iron = 2 }, health = 200, material = 'wood', hang = 'wall', order = 20 }
