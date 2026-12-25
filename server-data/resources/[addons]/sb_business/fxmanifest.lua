@@ -7,7 +7,7 @@ description 'Player-owned businesses on top of the town NPC businesses: deeds at
 version '1.0.0'
 shared_script 'config.lua'
 client_script 'client/main.lua'
-server_scripts { '@oxmysql/lib/MySQL.lua', 'server/main.lua' }
-dependencies { 'vorp_core', 'oxmysql' }
+server_scripts { '@oxmysql/lib/MySQL.lua', 'server/main.lua', 'server/counter.lua' }
+dependencies { 'vorp_core', 'vorp_inventory', 'oxmysql' }
 ui_page 'html/index.html'
 files { 'html/index.html' }

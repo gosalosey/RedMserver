@@ -27,15 +27,16 @@ tr.mine td{background:rgba(215,165,83,.1)}
 <div id="deed" class="panel box"></div>
 <div id="book" class="panel box"></div>
 <div id="offer" class="panel box"></div>
+<div id="counter" class="panel box"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $$ = n => '$' + Number(n || 0).toFixed(2);
 const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'sb_business';
 const post = (name, data) => fetch(`https://${RES}/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(r => r.json()).catch(() => null);
-let B = null, tab = 'overview', rows = [], people = [];
+let B = null, tab = 'overview', rows = [], people = [], found = [], Cv = null;
 const ROLE = r => r === 'owner' ? 'Owner' : ((B && B.roles.find(x => x.key === r)) || { label: r }).label;
-function closeAll() { ['deed', 'book', 'offer'].forEach(i => $(i).style.display = 'none'); B = null; post('close'); }
+function closeAll() { ['deed', 'book', 'offer', 'counter'].forEach(i => $(i).style.display = 'none'); B = null; post('close'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
 // ---------------- deed office
@@ -65,15 +66,73 @@ function card(k, v, cls) { return `<div class="card"><div class="k">${k}</div><d
 function book() {
   const v = B, p = v.perms, owner = v.role === 'owner';
   let h = `<div class="head"><div><h1>${esc(v.label)}</h1><div class="sub">${esc(v.kind)}, ${esc(v.town)} · owned by ${esc(v.owner)} · you are ${esc(ROLE(v.role))}</div></div><button class="ghost" data-close>✕</button></div>`;
-  const tabs = [['overview', 'Overview'], ['money', 'Money'], ['staff', 'Staff'], ['history', 'History'], ['deed', 'Deed']].filter(t => t[0] !== 'history' || p.history).filter(t => t[0] !== 'deed' || owner);
+  const tabs = [['overview', 'Overview'], ['shelf', 'Shelf'], ['wanted', 'Wanted'], ['sales', 'Sales'], ['money', 'Money'], ['staff', 'Staff'], ['history', 'History'], ['deed', 'Deed']].filter(t => (t[0] !== 'history' && t[0] !== 'sales') || p.history).filter(t => t[0] !== 'wanted' || p.prices || (v.wanted && v.wanted.length)).filter(t => t[0] !== 'deed' || owner);
   h += '<div class="tabs">' + tabs.map(t => `<button class="${tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('') + '</div>';
   if (tab === 'overview') {
     h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + card('Upkeep a week', $$(v.upkeep)) + card('Staff on duty', v.dutyCount) + '</div>';
     if (v.owed > 0) h += `<div class="warn" style="margin-top:.6rem">Upkeep is overdue. Put money in the account: after ${v.repossess} days of unpaid upkeep the town takes the business back.</div>`;
     h += `<h2>Your shift</h2><div class="row"><button data-act="duty">${v.onDuty ? 'Clock out' : 'Clock in'}</button><span class="dim">${v.onDuty ? 'You are on duty. Walk away or log off and you clock out.' : 'Clock in while you work here. Staff are paid their wage from the account while on duty.'}</span></div>`;
     h += `<h2>Your counter</h2><div class="row"><span>${v.counter ? '<span class="good">Opens whenever someone is on duty</span>' : '<span class="warn">Kept closed</span>'}</span>${p.counter ? `<button class="ghost" data-act="counter">${v.counter ? 'Keep it closed' : 'Open it when on duty'}</button>` : ''}</div>
-      <div class="dim">The town's NPC here always keeps serving customers, whatever you do. Your own counter (your shelf and wanted list) comes in the next update.</div>`;
+      <div class="dim">The town's NPC here always keeps serving customers, whatever you do. Your counter is extra: when it is open and someone is on duty, customers press U here to buy from your shelf and sell you what is on your wanted list.</div>
+      <div class="row">${v.operating ? (v.goods ? '<span class="good">Customers can use your counter right now.</span>' : '<span class="warn">Open, but the shelf and wanted list are empty.</span>') : '<span class="dim">Not open to customers right now.</span>'}</div>`;
+    if (v.sales) h += '<div class="cards">' + card('Shelf sales, last day', $$(v.sales.dayIn)) + card('Shelf sales, 7 days', $$(v.sales.weekIn)) + card('Town tax, 7 days', $$(v.sales.weekTax)) + card('Bought from customers, 7 days', $$(v.sales.weekOut)) + '</div>';
     h += `<h2>Income</h2><div class="dim">The account gets ${v.cut}% of what customers spend at the NPC here, at no cost to them.</div>`;
+  } else if (tab === 'shelf') {
+    h += `<div class="dim" style="margin-top:.5rem">Goods customers can buy at your counter. Prices stay between the limits shown (based on what the town store asks). The town takes ${v.tax}% of each sale; the rest goes into the account.</div>`;
+    h += `<h2>On the shelf (${v.shelf.length} of ${v.maxLines})</h2>`;
+    if (!v.shelf.length) h += '<div class="dim">The shelf is empty.</div>';
+    else {
+      h += '<table><tr><th>GOOD</th><th>ON SHELF</th><th>PRICE EACH</th><th>LIMITS</th><th></th></tr>';
+      for (const l of v.shelf) h += `<tr><td>${esc(l.label)}</td><td>${l.qty}</td>
+        <td>${p.prices ? `$ <input data-price="${esc(l.item)}" type="number" step="0.01" min="${l.min}" max="${l.max}" value="${l.price}" style="width:5rem">` : $$(l.price)}</td>
+        <td class="dim">${$$(l.min)} to ${$$(l.max)}</td>
+        <td>${p.prices ? `<input data-takeq="${esc(l.item)}" type="number" min="1" max="${l.qty}" value="${l.qty}" style="width:4rem"> <button class="ghost" data-take="${esc(l.item)}">Take off</button>` : ''}</td></tr>`;
+      h += '</table>';
+    }
+    if (p.stock) {
+      h += '<h2>Stock it from your pockets</h2>';
+      if (!v.pocket.length) h += '<div class="dim">You carry nothing that can go on a shelf. Worn or special items cannot.</div>';
+      else {
+        h += '<table><tr><th>GOOD</th><th>YOU CARRY</th><th>PUT</th><th>' + (p.prices ? 'PRICE (NEW GOODS)' : '') + '</th><th></th></tr>';
+        for (const it of v.pocket) {
+          const on = v.shelf.find(l => l.item === it.item);
+          h += `<tr><td>${esc(it.label)}</td><td>${it.count}</td><td><input data-putq="${esc(it.item)}" type="number" min="1" max="${it.count}" value="${it.count}" style="width:4rem"></td>
+            <td>${on ? `<span class="dim">${$$(on.price)}</span>` : p.prices ? `$ <input data-putp="${esc(it.item)}" type="number" step="0.01" min="${it.min}" max="${it.max}" value="${it.min}" style="width:5rem"> <span class="dim">${$$(it.min)} to ${$$(it.max)}</span>` : '<span class="dim">town price</span>'}</td>
+            <td><button data-put="${esc(it.item)}">Put on shelf</button></td></tr>`;
+        }
+        h += '</table>';
+      }
+    }
+    h += `<div class="row" style="margin-top:.8rem"><button class="ghost" data-peek>See the counter as a customer does</button></div>`;
+  } else if (tab === 'wanted') {
+    h += `<div class="dim" style="margin-top:.5rem">Goods your business buys from other players at your counter, paid from the account. What you buy goes straight onto your shelf. You can offer up to the price shown for each good.</div>`;
+    h += '<h2>Wanted</h2>';
+    if (!v.wanted.length) h += '<div class="dim">Nothing on the wanted list.</div>';
+    else {
+      h += '<table><tr><th>GOOD</th><th>STILL WANTED</th><th>PAYING EACH</th><th>MOST</th><th></th></tr>';
+      for (const l of v.wanted) h += `<tr><td>${esc(l.label)}</td>
+        <td>${p.prices ? `<input data-wq="${esc(l.item)}" type="number" min="0" value="${l.qty}" style="width:4.5rem">` : l.qty}</td>
+        <td>${p.prices ? `$ <input data-wp="${esc(l.item)}" type="number" step="0.01" min="0.01" max="${l.max}" value="${l.price}" style="width:5rem">` : $$(l.price)}</td>
+        <td class="dim">${$$(l.max)}</td>
+        <td>${p.prices ? `<button data-wsave="${esc(l.item)}">Save</button> <button class="ghost" data-wdrop="${esc(l.item)}">Remove</button>` : ''}</td></tr>`;
+      h += '</table>';
+    }
+    if (p.prices) {
+      h += `<h2>Add a good</h2><div class="row"><input id="wsearch" placeholder="Search goods" style="width:14rem"><button class="ghost" data-wfind>Search</button></div>`;
+      if (found.length) {
+        h += '<table><tr><th>GOOD</th><th>HOW MANY</th><th>PAYING EACH</th><th></th></tr>';
+        for (const f of found) h += `<tr><td>${esc(f.label)}</td><td><input data-nq="${esc(f.item)}" type="number" min="1" value="10" style="width:4.5rem"></td>
+          <td>$ <input data-np="${esc(f.item)}" type="number" step="0.01" min="0.01" max="${f.max}" value="${f.max}" style="width:5rem"> <span class="dim">up to ${$$(f.max)}</span></td>
+          <td><button data-wadd="${esc(f.item)}">Add</button></td></tr>`;
+        h += '</table>';
+      }
+    }
+  } else if (tab === 'sales') {
+    if (v.sales) h += '<div class="cards">' + card('Shelf sales, last day', $$(v.sales.dayIn)) + card('Shelf sales, 7 days', $$(v.sales.weekIn)) + card('Town tax, 7 days', $$(v.sales.weekTax)) + card('Bought from customers, 7 days', $$(v.sales.weekOut)) + '</div>';
+    h += '<h2>The last 7 days, by good</h2>';
+    h += (v.top && v.top.length) ? '<table><tr><th>GOOD</th><th></th><th>HOW MANY</th><th>TOTAL</th></tr>' + v.top.map(t => `<tr><td>${esc(t.label)}</td><td>${t.kind === 'sold' ? 'sold' : 'bought in'}</td><td>${t.qty}</td><td>${$$(t.total)}</td></tr>`).join('') + '</table>' : '<div class="dim">No sales yet.</div>';
+    h += '<h2>Latest</h2>';
+    h += (v.recent && v.recent.length) ? '<table><tr><th>WHEN</th><th></th><th>GOOD</th><th>HOW MANY</th><th>TOTAL</th><th>TAX</th><th>WHO</th></tr>' + v.recent.map(r => `<tr><td>${new Date(r.at * 1000).toLocaleString()}</td><td>${r.kind === 'sold' ? '<span class="pos">sold</span>' : '<span class="neg">bought</span>'}</td><td>${esc(r.label)}</td><td>${r.qty}</td><td>${$$(r.total)}</td><td>${r.tax ? $$(r.tax) : ''}</td><td>${esc(r.who)}</td></tr>`).join('') + '</table>' : '<div class="dim">Nothing yet.</div>';
   } else if (tab === 'money') {
     h += '<div class="cards">' + card('Account', $$(v.balance)) + card('Upkeep overdue', $$(v.owed), v.owed > 0 ? 'bad' : '') + '</div>';
     if (p.deposit) h += `<h2>Deposit</h2><div class="row">$ <input id="dep" type="number" min="0" step="0.01"><button data-money="deposit">Put in</button><span class="dim">from the cash you carry${v.owed > 0 ? ', overdue upkeep is paid first' : ''}</span></div>`;
@@ -111,7 +170,7 @@ function book() {
       <h2>Sell back to the town</h2><div class="dim">At the deed clerk in any bank.</div>`;
   }
   $('book').innerHTML = h;
-  $('book').style.display = 'block'; $('deed').style.display = 'none';
+  $('book').style.display = 'block'; $('deed').style.display = 'none'; $('counter').style.display = 'none';
 }
 const act = (action, a1, a2, a3) => post('act', { id: B.id, action, a1, a2, a3 });
 async function look() { people = (await post('nearby')) || []; book(); }
@@ -125,11 +184,22 @@ $('book').addEventListener('click', e => {
   else if ('hire' in d) { const t = $('hp').value; if (t) act('hire', +t, $('hr').value, parseFloat($('hw').value) || 0); }
   else if ('sellto' in d) { const t = $('sp').value; if (t) act('sell', +t, parseFloat($('sv').value) || 0); }
   else if ('look' in d) look();
+  else if (d.put) { const q = qv(`[data-putq="${d.put}"]`), pr = qv(`[data-putp="${d.put}"]`); if (q > 0) stock('put', d.put, q, pr); }
+  else if (d.take) { const q = qv(`[data-takeq="${d.take}"]`); if (q > 0) stock('take', d.take, q); }
+  else if (d.wsave) stock('want', d.wsave, qv(`[data-wq="${d.wsave}"]`), qv(`[data-wp="${d.wsave}"]`));
+  else if (d.wdrop) stock('want', d.wdrop, 0, 0);
+  else if (d.wadd) { stock('want', d.wadd, qv(`[data-nq="${d.wadd}"]`), qv(`[data-np="${d.wadd}"]`)); found = []; }
+  else if ('wfind' in d) { const q = ($('wsearch').value || '').trim(); if (q.length >= 2) post('itemSearch', { id: B.id, q }); }
+  else if ('peek' in d) post('counterPeek', { id: B.id });
 });
+const qv = sel => { const e = $('book').querySelector(sel); return e ? (parseFloat(e.value) || 0) : 0; };
+const stock = (action, item, a1, a2) => post('stock', { id: B.id, action, item, a1, a2 });
+$('book').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'wsearch') { const q = e.target.value.trim(); if (q.length >= 2) post('itemSearch', { id: B.id, q }); } });
 $('book').addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.role) act('role', +t.dataset.role, t.value);
   else if (t.dataset.wage) act('wage', +t.dataset.wage, parseFloat(t.value) || 0);
+  else if (t.dataset.price) stock('price', t.dataset.price, parseFloat(t.value) || 0);
 });
 
 // ---------------- offers
@@ -145,13 +215,41 @@ $('offer').addEventListener('click', e => {
   $('offer').style.display = 'none'; post('answer', { yes: 'yes' in b.dataset });
 });
 
+// ---------------- the owner's counter (customers)
+function counter(v) {
+  Cv = v;
+  let h = `<div class="head"><div><h1>${esc(v.label)}</h1><div class="sub">The owner's counter, kept by ${esc(v.owner)}. The town clerk serves as usual too.</div></div><button class="ghost" data-close>✕</button></div>`;
+  h += `<div class="dim" style="margin:.5rem 0">You carry ${$$(v.cash)}.</div>`;
+  h += '<h2>For sale</h2>';
+  h += v.shelf.length ? '<table><tr><th>GOOD</th><th>IN STOCK</th><th>PRICE EACH</th><th>HOW MANY</th><th></th></tr>' + v.shelf.map(l => `<tr><td>${esc(l.label)}</td><td>${l.qty}</td><td>${$$(l.price)}</td>
+      <td><input data-bq="${esc(l.item)}" type="number" min="1" max="${l.qty}" value="1" style="width:4rem"></td><td><button data-buy="${esc(l.item)}" data-p="${l.price}">Buy</button></td></tr>`).join('') + '</table>' : '<div class="dim">Nothing on the shelf.</div>';
+  if (v.wanted.length) {
+    h += '<h2>Buying</h2>';
+    h += '<table><tr><th>GOOD</th><th>WANTED</th><th>PAYING EACH</th><th>YOU CARRY</th><th>HOW MANY</th><th></th></tr>' + v.wanted.map(l => `<tr><td>${esc(l.label)}</td><td>${l.qty}</td><td>${$$(l.price)}</td><td>${l.have}</td>
+      <td><input data-sq="${esc(l.item)}" type="number" min="1" max="${Math.min(l.qty, l.have)}" value="${Math.max(1, Math.min(l.qty, l.have))}" style="width:4rem"></td>
+      <td><button data-sell="${esc(l.item)}" data-p="${l.price}" ${l.have > 0 && !v.member ? '' : 'disabled'}>Sell</button></td></tr>`).join('') + '</table>';
+    if (v.member) h += '<div class="dim">You work here, so you cannot sell to its wanted list.</div>';
+  }
+  $('counter').innerHTML = h;
+  $('counter').style.display = 'block'; $('book').style.display = 'none'; $('deed').style.display = 'none';
+}
+$('counter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !Cv) return; const d = b.dataset;
+  const q = sel => { const i = $('counter').querySelector(sel); return i ? parseInt(i.value) || 0 : 0; };
+  if ('close' in d) closeAll();
+  else if (d.buy) { const n = q(`[data-bq="${d.buy}"]`); if (n > 0) post('counterBuy', { id: Cv.id, item: d.buy, n, price: +d.p }); }
+  else if (d.sell) { const n = q(`[data-sq="${d.sell}"]`); if (n > 0) post('counterSell', { id: Cv.id, item: d.sell, n, price: +d.p }); }
+});
+
 window.addEventListener('message', e => {
   const d = e.data;
   if (d.action === 'hint') { const h = $('hint'); if (!d.text) { h.style.display = 'none'; return; } h.innerHTML = (d.key ? `<kbd>${esc(d.key)}</kbd>` : '') + esc(d.text); h.style.display = 'block'; }
   else if (d.action === 'deed') deed(d.v);
-  else if (d.action === 'book') { const fresh = !B || B.id !== d.v.id; B = d.v; if (fresh) { tab = 'overview'; people = []; } if (tab === 'history') post('history', { id: B.id }); book(); }
+  else if (d.action === 'book') { const fresh = !B || B.id !== d.v.id; B = d.v; if (fresh) { tab = 'overview'; people = []; found = []; } if (tab === 'history') post('history', { id: B.id }); book(); }
   else if (d.action === 'history') { if (B && B.id === d.id) { rows = d.rows || []; book(); } }
   else if (d.action === 'offer') offer(d.o);
-  else if (d.action === 'close') { ['deed', 'book', 'offer'].forEach(i => $(i).style.display = 'none'); B = null; }
+  else if (d.action === 'counter') { B = null; counter(d.v); }
+  else if (d.action === 'items') { if (B && B.id === d.id) { found = d.list || []; if (!found.length) found = []; book(); } }
+  else if (d.action === 'close') { ['deed', 'book', 'offer', 'counter'].forEach(i => $(i).style.display = 'none'); B = null; }
 });
 </script></body></html>

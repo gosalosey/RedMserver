@@ -1,6 +1,7 @@
 -- sb_business (client): the deed clerks at the banks (G), the business book near your own business (U), offers, and the screens.
 local clerks, peds = {}, {}
 local mine, onDuty = {}, nil
+local openCounters = {}                  -- owner counters being worked right now (anyone can shop)
 local uiOpen = false
 local function Yes(v) return v == true or v == 1 end
 local VK_G, VK_U = 0x47, Config.BookKey
@@ -44,6 +45,7 @@ RegisterNetEvent('sb_business:clerks', function(list)
     clerks = list
 end)
 RegisterNetEvent('sb_business:mine', function(list, dutyId) mine, onDuty = list or {}, dutyId end)
+RegisterNetEvent('sb_business:open', function(list) openCounters = list or {} end)
 CreateThread(function()
     Wait(4000)
     TriggerServerEvent('sb_business:clerksPlease')
@@ -72,6 +74,8 @@ CreateThread(function()
             for _, c in ipairs(clerks) do if #(me - vector3(c.x, c.y, c.z)) < Config.Clerk.reach then clerk = c break end end
             local b
             if not clerk then for _, m in ipairs(mine) do if #(me - vector3(m.x, m.y, m.z)) < Config.Reach then b = m break end end end
+            local shop
+            if not clerk and not b then for _, o in ipairs(openCounters) do if #(me - vector3(o.x, o.y, o.z)) < Config.Reach then shop = o break end end end
             if clerk then
                 hint('G', 'Deed office: buy or sell a business')
                 wait = 0
@@ -80,6 +84,10 @@ CreateThread(function()
                 hint('U', 'Business book: ' .. b.label .. (onDuty == b.id and ' (on duty)' or ''))
                 wait = 0
                 if Yes(IsRawKeyPressed(VK_U)) then TriggerServerEvent('sb_business:bookOpen', b.id) Wait(400) end
+            elseif shop then
+                hint('U', shop.label .. ': the owner\'s counter')
+                wait = 0
+                if Yes(IsRawKeyPressed(VK_U)) then TriggerServerEvent('sb_business:counterOpen', shop.id) Wait(400) end
             else hint() end
         end
         Wait(wait)
@@ -93,6 +101,8 @@ RegisterNetEvent('sb_business:deed', function(v) focus(true) SendNUIMessage({ ac
 RegisterNetEvent('sb_business:book', function(v) focus(true) SendNUIMessage({ action = 'book', v = v }) end)
 RegisterNetEvent('sb_business:historyRows', function(id, rows) SendNUIMessage({ action = 'history', id = id, rows = rows }) end)
 RegisterNetEvent('sb_business:closeBook', function() focus(false) SendNUIMessage({ action = 'close' }) end)
+RegisterNetEvent('sb_business:counter', function(v) focus(true) SendNUIMessage({ action = 'counter', v = v }) end)
+RegisterNetEvent('sb_business:itemResults', function(id, list) SendNUIMessage({ action = 'items', id = id, list = list }) end)
 RegisterNetEvent('sb_business:offer', function(o) focus(true) SendNUIMessage({ action = 'offer', o = o }) end)
 
 -- people standing close, for hiring or selling to (the server checks the distance again)
@@ -115,6 +125,14 @@ RegisterNUICallback('act', function(d, cb)
     cb('ok')
 end)
 RegisterNUICallback('history', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:history', d.id) end cb('ok') end)
+RegisterNUICallback('stock', function(d, cb)
+    if type(d) == 'table' and type(d.id) == 'string' and type(d.action) == 'string' and type(d.item) == 'string' then TriggerServerEvent('sb_business:stock', d.id, d.action, d.item, d.a1, d.a2) end
+    cb('ok')
+end)
+RegisterNUICallback('itemSearch', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' and type(d.q) == 'string' then TriggerServerEvent('sb_business:itemSearch', d.id, d.q) end cb('ok') end)
+RegisterNUICallback('counterBuy', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterBuy', d.id, d.item, d.n, d.price) end cb('ok') end)
+RegisterNUICallback('counterSell', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterSell', d.id, d.item, d.n, d.price) end cb('ok') end)
+RegisterNUICallback('counterPeek', function(d, cb) if type(d) == 'table' and type(d.id) == 'string' then TriggerServerEvent('sb_business:counterOpen', d.id) end cb('ok') end)
 RegisterNUICallback('nearby', function(_, cb) cb(nearby()) end)
 RegisterNUICallback('answer', function(d, cb) focus(false) TriggerServerEvent('sb_business:answer', type(d) == 'table' and d.yes == true) cb('ok') end)
 

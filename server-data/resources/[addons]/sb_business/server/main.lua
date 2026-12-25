@@ -108,6 +108,7 @@ local function endOwnership(id, why)
     local members = {}
     for _, s in ipairs(GetPlayers()) do s = tonumber(s) if roleOf(cidOf(s), b) then members[#members + 1] = s end end
     biz[id] = nil
+    if BIZ_ONEND then BIZ_ONEND(id) end
     MySQL.update('DELETE FROM sb_business WHERE id = ?', { id })
     MySQL.update('DELETE FROM sb_business_staff WHERE biz = ?', { id })
     for _, s in ipairs(members) do pushMine(s) end
@@ -119,6 +120,7 @@ RegisterNetEvent('sb_business:deedSell', function()
     if not ready or busy[src] or not cid or not ch or not k then return end
     local id = ownedBy(cid)
     if not id then return end
+    if BIZ_STOCK and BIZ_STOCK(id) > 0 then tell(src, 'Take your goods off the shelf first (business book, Shelf tab): the town does not buy them.', 8000) return end
     busy[src] = true
     local b = biz[id]
     local back = round(conf(id).price * Config.SellBack)
@@ -149,10 +151,12 @@ local function bookView(src, id)
     local roles = {}
     for k, v in pairs(Config.Roles) do roles[#roles + 1] = { key = k, label = v.label } end
     table.sort(roles, function(x, y) return x.label < y.label end)
-    return { id = id, label = c.label, kind = Config.Kinds[c.kind].label, town = c.town, balance = b.balance, owed = b.owed, upkeep = upkeepWeek(id),
+    local v = { id = id, label = c.label, kind = Config.Kinds[c.kind].label, town = c.town, balance = b.balance, owed = b.owed, upkeep = upkeepWeek(id),
         owner = b.ownerName, role = roleOf(cid, b), perms = perms, staff = staff, roles = roles, maxWage = Config.MaxWage, maxStaff = Config.MaxStaff,
         counter = b.counter, onDuty = duty[src] ~= nil and duty[src].id == id, dutyCount = onDutyAt(id), cut = Config.NpcCut * 100,
         price = c.price, transferFee = Config.TransferFee * 100, repossess = Config.Repossess }
+    if BIZ_EXTEND then BIZ_EXTEND(v, src, id, cid) end
+    return v
 end
 local function sendBook(src, id) TriggerClientEvent('sb_business:book', src, bookView(src, id)) end
 local function bookFor(src, id)
@@ -485,6 +489,11 @@ RegisterCommand('bizadmin', function(src, args)
     end
     say('Usage: /bizadmin give <business id> <player id>  |  /bizadmin take <business id>  |  /bizadmin list')
 end, false)
+
+-- shared with server/counter.lua (the owner's counter)
+BIZ = { biz = biz, duty = duty, busy = busy, conf = conf, can = can, roleOf = roleOf, cidOf = cidOf, charOf = charOf, nameOf = nameOf,
+    near = near, tell = tell, round = round, money = money, log = log, saveBiz = saveBiz, sendBook = sendBook, bookFor = bookFor, online = online,
+    onDutyAt = onDutyAt, isReady = function() return ready end }
 
 MySQL.ready(function()
     MySQL.query.await([[CREATE TABLE IF NOT EXISTS sb_business (id VARCHAR(40) PRIMARY KEY, owner INT NOT NULL, owner_name VARCHAR(80) NOT NULL,

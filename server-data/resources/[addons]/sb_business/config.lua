@@ -25,6 +25,20 @@ Config.MaxWage = 3.00            -- the most an hour's wage may be ($ per real h
 Config.NpcCut = 0.05             -- the business account gets this share of what customers spend at its NPC
 Config.Repossess = 14            -- days of unpaid upkeep before the town takes the business back
 Config.HistoryKeep = 60          -- days of history kept
+
+-- the owner's counter (stage 2): a shelf of goods the staff stock from their own pockets, and a wanted list of goods the business buys from players
+Config.Counter = {
+    SalesTax  = 0.05,   -- the town takes this share of every shelf sale (paid out of the proceeds, not added to the customer's price)
+    MinMul    = 0.5,    -- shelf price can go from MinMul x to MaxMul x the town store price of the item...
+    MaxMul    = 2.0,
+    FreeMin   = 0.05,   -- ...or, for an item no town store sells, from FreeMin to FreeMax
+    FreeMax   = 50.0,
+    WantMul   = 1.0,    -- the business never pays a player more than WantMul x the town store price (or FreeMax) on its wanted list
+    MaxLines  = 40,     -- different goods on a shelf, and on a wanted list
+    MaxQty    = 1000,   -- of one good on a shelf
+    SalesKeep = 30,     -- days of sales records kept
+    Blocked   = { money = true, gold = true },  -- items that can never go on a shelf or wanted list
+}
 Config.TransferFee = 0.05        -- the land office keeps this share when a business is sold to another player
 
 -- positions, and what each may do in the book. The owner may do everything.

@@ -422,3 +422,19 @@ AddEventHandler('playerDropped', function()
         end
     end
 end)
+
+-- read only, for sb_business: the cheapest cash price a town store asks for an item, and the best cash price a town store pays for it
+exports('BasePrice', function(item)
+    local buy, sell
+    for _, list in pairs(Config.BuyItems or {}) do
+        for _, v in ipairs(list) do
+            if v.itemName == item and v.currencyType == "cash" and tonumber(v.buyprice) and (not buy or v.buyprice < buy) then buy = v.buyprice end
+        end
+    end
+    for _, list in pairs(Config.SellItems or {}) do
+        for _, v in ipairs(list) do
+            if v.itemName == item and v.currencyType == "cash" and tonumber(v.sellprice) and (not sell or v.sellprice > sell) then sell = v.sellprice end
+        end
+    end
+    return buy, sell
+end)
