@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html{font-size:clamp(12px,1.45vh,24px)}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f1e4cb;overflow:hidden;user-select:none}
+.box{background:linear-gradient(180deg,rgba(38,24,30,.97),rgba(18,12,16,.97));border:1px solid rgba(214,170,90,.5);border-radius:.5rem;box-shadow:0 .4rem 1.6rem rgba(0,0,0,.6)}
+kbd{display:inline-block;min-width:1.1rem;padding:.05rem .4rem;margin-right:.4rem;border-radius:.25rem;background:#d6aa5a;color:#26160c;font:700 .9rem 'Segoe UI',sans-serif;text-align:center}
+#hint{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);padding:.5rem 1.1rem;display:none;font-size:1.05rem;white-space:nowrap}
+#shop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(58rem,94vw);max-height:88vh;overflow-y:auto;padding:1.1rem 1.4rem;display:none}
+h1{margin:0;font-weight:normal;color:#f0cf8e;font-size:1.65rem}h2{margin:1rem 0 .4rem;font-weight:normal;color:#e7c78a;font-size:1.15rem;border-bottom:1px solid rgba(214,170,90,.25);padding-bottom:.2rem}
+.sub{opacity:.75;font-style:italic;font-size:.92rem;margin-top:.15rem}.head{display:flex;justify-content:space-between;gap:1rem}
+.bal{font-size:1.5rem;color:#f0cf8e;text-align:right}.bal small{display:block;font-size:.8rem;opacity:.7}
+button{font:inherit;font-size:.86rem;color:#26160c;background:#d6aa5a;border:0;border-radius:.3rem;padding:.28rem .8rem;cursor:pointer}button:hover{background:#eec67c}button:disabled{opacity:.35;cursor:default}
+button.ghost{background:rgba(255,255,255,.07);color:#f1e4cb;border:1px solid rgba(214,170,90,.35)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:.35rem .45rem;text-align:left;border-bottom:1px solid rgba(214,170,90,.12)}th{font-weight:normal;color:#cdb68a;font-size:.78rem;letter-spacing:.05em}
+img{width:2.4rem;height:2.4rem;vertical-align:middle;margin-right:.5rem}.dim{opacity:.7;font-size:.86rem;line-height:1.5}
+</style></head><body>
+<div id="hint" class="box"></div>
+<div id="shop" class="box"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'sb_trinkets';
+const post = (n, d) => fetch(`https://${RES}/${n}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d || {}) }).catch(() => null);
+const icon = it => `<img src="nui://vorp_inventory/html/img/items/${it}.png" onerror="this.style.visibility='hidden'">`;
+function close() { $('shop').style.display = 'none'; post('close'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+function shop(v) {
+  let h = `<div class="head"><div><h1>The Travelling Peddler</h1><div class="sub">"Found something curious out there, friend? I trade in the unusual." (near ${esc(v.where)} for now)</div></div>
+    <div class="bal">${v.credit}<small>trade credit</small></div></div>`;
+  h += '<h2>Your trinkets</h2>';
+  h += v.have.length ? '<table><tr><th>TRINKET</th><th>YOU HAVE</th><th>CREDIT EACH</th><th></th></tr>' + v.have.map(t => `<tr><td>${icon(t.item)}${esc(t.label)}</td><td>${t.n}</td><td>${t.value}</td>
+      <td><button data-a="give" data-i="${esc(t.item)}">Hand over (${t.n * t.value} credit)</button></td></tr>`).join('') + '</table>'
+    : '<div class="dim">You carry no trinkets. They lie hidden around old camps and shacks all over the territory, and move every day. Look for a faint glint in the grass.</div>';
+  h += '<h2>Curiosities for trade</h2><div class="dim" style="margin-bottom:.4rem">One-of-a-kind pieces, found nowhere else. Keep them, or sell one back to the peddler for gold whenever you like.</div>';
+  h += '<table><tr><th>CURIOSITY</th><th>COSTS</th><th>HE PAYS BACK</th><th>YOU HAVE</th><th></th></tr>' + v.curios.map(c => `<tr><td>${icon(c.item)}${esc(c.label)}</td><td>${c.cost} credit</td><td>${c.gold} gold</td><td>${c.n || ''}</td>
+    <td><button data-a="buy" data-i="${esc(c.item)}" ${v.credit >= c.cost ? '' : 'disabled'}>Trade</button> ${c.n > 0 ? `<button class="ghost" data-a="cash" data-i="${esc(c.item)}">Sell for ${c.gold} gold</button>` : ''}</td></tr>`).join('') + '</table>';
+  h += `<div class="dim" style="margin-top:.7rem">He never stays long: every few hours he packs up for another town, and word gets around where he went.</div>
+    <div style="text-align:right;margin-top:.6rem"><button class="ghost" data-close>Close</button></div>`;
+  $('shop').innerHTML = h;
+  $('shop').style.display = 'block';
+}
+$('shop').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if ('close' in b.dataset) close();
+  else if (b.dataset.a) { b.disabled = true; post('trade', { action: b.dataset.a, item: b.dataset.i }); }
+});
+window.addEventListener('message', ev => {
+  const d = ev.data;
+  if (d.action === 'hint') { const h = $('hint'); if (!d.text) { h.style.display = 'none'; return; } h.innerHTML = `<kbd>G</kbd>${esc(d.text)}`; h.style.display = 'block'; }
+  else if (d.action === 'shop') shop(d.v);
+});
+</script></body></html>

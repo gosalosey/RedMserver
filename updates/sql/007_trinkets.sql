@@ -1,0 +1,23 @@
+-- Lost trinkets and the travelling peddler's curiosities (sb_trinkets). Adds items only.
+INSERT IGNORE INTO `items` (`item`, `label`, `limit`, `can_remove`, `type`, `usable`, `metadata`, `desc`, `weight`) VALUES
+('trinket_card', 'Gambler''s Lucky Card', 20, 1, 'item_standard', 0, '{}', 'A dog-eared ace someone swore by. Found out in the wild; the travelling peddler trades for these.', 0.1),
+('trinket_letter', 'Faded Love Letter', 20, 1, 'item_standard', 0, '{}', 'Ink run by rain, a name you can just make out. The travelling peddler trades for these.', 0.1),
+('trinket_arrowhead', 'Obsidian Arrowhead', 20, 1, 'item_standard', 0, '{}', 'Black glass, still sharp after a hundred years. The travelling peddler trades for these.', 0.1),
+('trinket_dice', 'Loaded Bone Dice', 20, 1, 'item_standard', 0, '{}', 'They always seem to roll a seven. The travelling peddler trades for these.', 0.1),
+('trinket_toyhorse', 'Carved Wooden Charm', 20, 1, 'item_standard', 0, '{}', 'Whittled by a patient hand, worn smooth by a pocket. The travelling peddler trades for these.', 0.1),
+('trinket_compass', 'Brass Trade Token', 20, 1, 'item_standard', 0, '{}', 'Good for one drink at a saloon that burned down long ago. The travelling peddler trades for these.', 0.1),
+('trinket_medal', 'Tarnished War Medal', 20, 1, 'item_standard', 0, '{}', 'Somebody''s courage, lost in the grass. The travelling peddler trades for these.', 0.1),
+('trinket_dollar', 'Old Silver Dollar', 20, 1, 'item_standard', 0, '{}', 'An early minting, worth far more than a dollar to the right man. The travelling peddler trades for these.', 0.1),
+('trinket_watch', 'Engraved Pocket Watch', 20, 1, 'item_standard', 0, '{}', 'Stopped at a quarter past three. Initials on the lid. The travelling peddler trades for these.', 0.1),
+('trinket_ring', 'Lost Wedding Ring', 20, 1, 'item_standard', 0, '{}', 'Thin gold, worn by years. Someone looked for this a long time. The travelling peddler trades for these.', 0.1),
+('trinket_doubloon', 'Spanish Gold Doubloon', 20, 1, 'item_standard', 0, '{}', 'Heavy gold from a far older treasure. Very rare. The travelling peddler trades for these.', 0.1),
+('curio_horseshoe', 'Copper Creek Founder''s Coin', 20, 1, 'item_standard', 0, '{}', 'Struck for the men who founded the territory. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_spurs', 'Silver Rider''s Chain', 20, 1, 'item_standard', 0, '{}', 'Worn by a rider no one ever caught. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_musicbox', 'Saint Denis Music Box', 20, 1, 'item_standard', 0, '{}', 'Plays a waltz from the old opera house. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_snakebrooch', 'Emerald Rattlesnake Pendant', 20, 1, 'item_standard', 0, '{}', 'Coiled gold round a green stone eye. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_bolo', 'Amethyst Jewel Case', 20, 1, 'item_standard', 0, '{}', 'A lady''s case, lined with violet silk. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_signet', 'Outlaw King''s Ruby Signet', 20, 1, 'item_standard', 0, '{}', 'Sealed a hundred bloody bargains. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_flask', 'Prospector''s Diamond Ring', 20, 1, 'item_standard', 0, '{}', 'Bought with the biggest strike the hills ever gave. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_buckle', 'Legend of the West Gold Piece', 20, 1, 'item_standard', 0, '{}', 'Minted for a legend, never spent. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_lanternpin', 'Ghost Train Diamond', 20, 1, 'item_standard', 0, '{}', 'Said to come from the train that never reached Saint Denis. Only the travelling peddler has them. He buys it back for gold.', 0.1),
+('curio_sundial', 'Golden Pocket Watch of Copper Creek', 20, 1, 'item_standard', 0, '{}', 'The finest piece in the territory, and still keeps time. Only the travelling peddler has them. He buys it back for gold.', 0.1);
